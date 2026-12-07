@@ -83,7 +83,6 @@ final class Movie_Writer extends Parent_Module implements Interface_Movie_Taxono
 			$count_jobs = isset( $item_results[ $i ]['jobs'] ) && count( $item_results[ $i ]['jobs'] ) > 0 ? count( $item_results[ $i ]['jobs'] ) : 0;
 			$second_column = '';
 			for ( $j = 0; $j < $count_jobs; $j++ ) {
-				// @phan-suppress-next-line PhanTypeArraySuspiciousNullable
 				$second_column .= sanitize_text_field( $item_results[ $i ]['jobs'][ $j ] );
 				if ( $j < ( $count_jobs - 1 ) ) {
 					$second_column .= ', ';
@@ -94,20 +93,17 @@ final class Movie_Writer extends Parent_Module implements Interface_Movie_Taxono
 			if (
 				$item_results[ $i ]['episode'] !== null
 				&& isset( $item_results[ $i ]['episode']['total'] )
-				// @phan-suppress-next-line PhanTypeArraySuspiciousNullable
 				&& $item_results[ $i ]['episode']['total'] !== 0
 			) {
-				// @phan-suppress-next-line PhanTypeArraySuspiciousNullable
 				$total = $item_results[ $i ]['episode']['total'] . ' ' . _n( 'episode', 'episodes', $item_results[ $i ]['episode']['total'], 'lumiere-movies' );
 				$year_from_or_in = isset( $item_results[ $i ]['episode']['endYear'] )
 					/* translators: "from" like in "from 2025" */
 					? _x( 'from', 'year', 'lumiere-movies' )
 					/* translators: "In" like in "in 2025" */
 					: _x( 'in', 'year', 'lumiere-movies' );
-				// @phan-suppress-next-line PhanTypeArraySuspiciousNullable
 				$year = isset( $item_results[ $i ]['episode']['year'] ) ? ' ' . $year_from_or_in . ' ' . $item_results[ $i ]['episode']['year'] : '';
 				/* translators: "To" like in "to 2025" */
-				$end_year = isset( $item_results[ $i ]['episode']['endYear'] ) ? ' ' . _x( 'to', 'year', 'lumiere-movies' ) . ' ' . $item_results[ $i ]['episode']['endYear'] : ''; // @phan-suppress-current-line PhanTypeArraySuspiciousNullable
+				$end_year = isset( $item_results[ $i ]['episode']['endYear'] ) ? ' ' . _x( 'to', 'year', 'lumiere-movies' ) . ' ' . $item_results[ $i ]['episode']['endYear'] : '';
 				$second_column .= ' (<i>' . $total . $year . $end_year . '</i>)';
 			}
 
@@ -206,10 +202,8 @@ final class Movie_Writer extends Parent_Module implements Interface_Movie_Taxono
 				if (
 					$item_results[ $i ]['episode'] !== null
 					&& isset( $item_results[ $i ]['episode']['total'] )
-					// @phan-suppress-next-line PhanTypeArraySuspiciousNullable
 					&& $item_results[ $i ]['episode']['total'] !== 0
 				) {
-					// @phan-suppress-next-line PhanTypeArraySuspiciousNullable
 					$total = $item_results[ $i ]['episode']['total'] > 0 ? $item_results[ $i ]['episode']['total'] . ' ' . _n( 'episode', 'episodes', $item_results[ $i ]['episode']['total'], 'lumiere-movies' ) : '';
 					$year_from_or_in = isset( $item_results[ $i ]['episode']['endYear'] )
 						/* translators: "from" like in "from 2025" */
@@ -221,13 +215,10 @@ final class Movie_Writer extends Parent_Module implements Interface_Movie_Taxono
 						? _x( 'to', 'year', 'lumiere-movies' )
 						/* translators: "In" like in "in 2025" */
 						: _x( 'in', 'year', 'lumiere-movies' );
-					// @phan-suppress-next-line PhanTypeArraySuspiciousNullable
 					$year = isset( $item_results[ $i ]['episode']['year'] ) ? ' ' . $year_from_or_in . ' ' . $item_results[ $i ]['episode']['year'] : '';
-					// @phan-suppress-next-line PhanTypeArraySuspiciousNullable
 					$end_year = isset( $item_results[ $i ]['episode']['endYear'] ) ? ' ' . $year_to_or_in . ' ' . $item_results[ $i ]['episode']['endYear'] : '';
 					$dates_episodes = strlen( $total . $year . $end_year ) > 0 ? ' (<i>' . $total . $year . $end_year . '</i>)' : '';
 				}
-				// @phan-suppress-next-line PhanTypeArraySuspiciousNullable
 				$jobs .= isset( $item_results[ $i ]['jobs'][ $j ] ) && strlen( $item_results[ $i ]['jobs'][ $j ] ) > 0 ? $item_results[ $i ]['jobs'][ $j ] . $dates_episodes : '';
 				if ( $j < ( $count_jobs - 1 ) ) {
 					$jobs .= ', ';

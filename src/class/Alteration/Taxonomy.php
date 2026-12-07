@@ -130,10 +130,11 @@ final class Taxonomy {
 
 			// Get all terms available for the old taxonomy.
 			$terms = get_terms( [ 'taxonomy' => $full_old_taxonomy ] );
+			$sanitized_old_taxonomy = sanitize_text_field( $full_old_taxonomy );
 
-			if ( ! $terms instanceof \WP_Error ) {
+			if ( ! $terms instanceof \WP_Error && $sanitized_old_taxonomy !== '' ) {
 				foreach ( $terms as $term ) {
-					$term_deleted = wp_delete_term( intval( $term->term_id ), sanitize_text_field( $full_old_taxonomy ), [ 'force_default' => true ] );
+					$term_deleted = wp_delete_term( intval( $term->term_id ), $sanitized_old_taxonomy, [ 'force_default' => true ] );
 					if ( $term_deleted === true ) {
 						$this->logger?->debug( '[Taxonomy][Update terms][Deleted] Term "' . $term->name . '" deleted from taxonomy "' . sanitize_text_field( $full_old_taxonomy . '"' ) );
 					}

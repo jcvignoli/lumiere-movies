@@ -34,9 +34,7 @@ use Lumiere\Tools\Files;
  * @phpstan-import-type OPTIONS_ADMIN from \Lumiere\Config\Settings
  * @phpstan-import-type OPTIONS_CACHE from \Lumiere\Config\Settings
  * @phpstan-import-type OPTIONS_DATA_MOVIE from \Lumiere\Config\Settings_Movie
- * @psalm-import-type OPTIONS_DATA_MOVIE_PSALM from \Lumiere\Config\Settings_Movie
  * @phpstan-import-type OPTIONS_DATA_PERSON from \Lumiere\Config\Settings_Person
- * @psalm-import-type OPTIONS_DATA_PERSON_PSALM from \Lumiere\Config\Settings_Person
  */
 final class Uninstall {
 
@@ -54,16 +52,12 @@ final class Uninstall {
 	/**
 	 * Data movie options
 	 * @phpstan-var null|OPTIONS_DATA_MOVIE
-	 * @psalm-var null|OPTIONS_DATA_MOVIE_PSALM
-	 * @phan-suppress PhanUndeclaredTypeProperty (?undeclared type \Lumiere\OPTIONS_DATA_MOVIE_PSALM)
 	 */
 	private ?array $imdb_data_values;
 
 	/**
 	 * Data options
 	 * @phpstan-var null|OPTIONS_DATA_PERSON
-	 * @psalm-var null|OPTIONS_DATA_PERSON_PSALM
-	 * @phan-suppress PhanUndeclaredTypeProperty (?undeclared type \Lumiere\OPTIONS_DATA_PERSON_PSALM)
 	 */
 	private ?array $imdb_data_person_values;
 
@@ -107,7 +101,6 @@ final class Uninstall {
 
 		// Keep the settings, exit at this point if 'imdbkeepsettings' is selected.
 		if (
-			/** @phpstan-ignore argument.type (Parameter #2 $array of function array_key_exists expects array, array<string, string>|null given) */
 			array_key_exists( 'imdbkeepsettings', $this->imdb_admin_values )
 			&& ( $this->imdb_admin_values['imdbkeepsettings'] === '1' )
 		) {
@@ -173,6 +166,11 @@ final class Uninstall {
 		foreach ( Data::lumiere_array_key_exists_wildcard( $this->imdb_data_values, 'imdbtaxonomy*', 'key-value' ) as $key => $value ) {
 
 			$filter_taxonomy = str_replace( 'imdbtaxonomy', '', $this->imdb_admin_values['imdburlstringtaxo'] . (string) $key );
+
+			if ( $filter_taxonomy === '' ) {
+				$this->logger->warning( '[uninstall][Taxonomy terms] Empty taxonomy name for key ' . (string) $key . ', skipping.' );
+				continue;
+			}
 
 			// Register taxonomy: must be registered in order to delete its terms.
 			register_taxonomy(
@@ -300,16 +298,16 @@ final class Uninstall {
 	private function delete_options(): void {
 
 		if ( delete_option( Get_Options::get_admin_tablename() ) === true ) {
-			$this->logger->error( '[uninstall][Options] Successfully deleted ' . Get_Options::get_admin_tablename() );
+			$this->logger->debug( '[uninstall][Options] Successfully deleted ' . Get_Options::get_admin_tablename() );
 		}
 		if ( delete_option( Get_Options_Movie::get_data_tablename() ) === true ) {
-			$this->logger->error( '[uninstall][Options] Successfully deleted ' . Get_Options_Movie::get_data_tablename() );
+			$this->logger->debug( '[uninstall][Options] Successfully deleted ' . Get_Options_Movie::get_data_tablename() );
 		}
 		if ( delete_option( Get_Options_Person::get_data_person_tablename() ) === true ) {
-			$this->logger->error( '[uninstall][Options] Successfully deleted ' . Get_Options_Person::get_data_person_tablename() );
+			$this->logger->debug( '[uninstall][Options] Successfully deleted ' . Get_Options_Person::get_data_person_tablename() );
 		}
 		if ( delete_option( Get_Options::get_cache_tablename() ) === true ) {
-			$this->logger->error( '[uninstall][Options] Successfully deleted ' . Get_Options::get_cache_tablename() );
+			$this->logger->debug( '[uninstall][Options] Successfully deleted ' . Get_Options::get_cache_tablename() );
 		}
 		$this->logger->debug( '[uninstall][Delete options] Lumière options deletion processed.' );
 	}

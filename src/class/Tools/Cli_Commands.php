@@ -124,8 +124,6 @@ final class Cli_Commands {
 			WP_CLI::error( "Missing or invalid option type. Usage:\nwp lum update_options admin|data_movie|data_person|cache --array_key=new_value" );
 		}
 
-		assert( is_string( $table_name ) );
-
 		if ( count( $dashed_extra_args ) === 0 ) {
 			WP_CLI::error( "At least one option argument is required. Usage:\nwp lum update_options admin|data_movie|data_person|cache --array_key=new_value" );
 		}

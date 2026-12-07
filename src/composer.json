@@ -51,15 +51,17 @@
         }
     },
     "scripts": {
-        "post-install-cmd": [
+         "mozart-compose": [
             "\"vendor/bin/mozart\" compose",
-            "composer dump-autoload",
-            "composer update --no-dev --no-scripts --optimize-autoloader"
+            "composer update --no-dev --no-scripts",
+            "rm -rf vendor/monolog vendor/psr vendor/duck7000",
+            "composer dump-autoload --no-dev --optimize"
+        ],
+        "post-install-cmd": [
+            "@mozart-compose"
         ],
         "post-update-cmd": [
-            "\"vendor/bin/mozart\" compose",
-            "composer dump-autoload",
-            "composer update --no-dev --no-scripts --optimize-autoloader"
+            "@mozart-compose"
         ]
     }
 }

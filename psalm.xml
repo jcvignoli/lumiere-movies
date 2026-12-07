@@ -88,6 +88,9 @@
 		<!-- $_SERVER['XXX'] are seen as string automatically, but not by phpstan -->
 		<RedundantCast>
 			<errorLevel type="suppress">
+				<file name="src/class/Admin/Metabox_Selection.php"/>
+				<file name="src/class/Admin/Save/Save_Options.php"/>
+				<file name="src/class/Admin/Search_Items.php"/>
 				<file name="src/class/Tools/Ban_Bots.php"/>
 				<file name="src/class/Frontend/Popups/Head_Popups.php"/>
 			</errorLevel>

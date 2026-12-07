@@ -5,6 +5,7 @@ const { execFileSync } = require( 'child_process' );
 /**
  * Custom plugin to create blocks-manifest.php in dist
  * Then move it to dist/assets/blocks/
+ * !!! Soon not in use anymore, path can be added https://github.com/WordPress/gutenberg/pull/83876
  */
 class blocksManifestPlugin {
 	apply( compiler ) {

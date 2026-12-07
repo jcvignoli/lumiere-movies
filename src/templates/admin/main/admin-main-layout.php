@@ -188,7 +188,7 @@ $lumiere_pics_url = $variables['lum_pics_url'];
 			</div>
 			<div class="lumiere_flex_container_content_thirty lumiere_padding_five" id="imdb_imdbcoversizewidth_id">
 
-				<label for="imdb_imdbcoversizewidth"><?php esc_html_e( 'Size', 'lumiere-movies' ); ?></label><br><br>
+				<label for="imdb_imdbcoversizewidth"><?php esc_html_e( 'Size', 'lumiere-movies' ); ?></label>
 
 				<input type="text" name="imdb_imdbcoversizewidth" id="imdb_imdbcoversizewidth" size="5" value="<?php echo esc_attr( strval( intval( $lumiere_imdb_admin_values['imdbcoversizewidth'] ) ) ); ?>" />
 

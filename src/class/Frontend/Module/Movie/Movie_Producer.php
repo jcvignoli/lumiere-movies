@@ -83,7 +83,6 @@ final class Movie_Producer extends Parent_Module implements Interface_Movie_Taxo
 			$second_column = '';
 			if ( $count_jobs > 0 ) {
 				for ( $j = 0; $j < $count_jobs; $j++ ) {
-					// @phan-suppress-next-line PhanTypeArraySuspiciousNullable
 					$second_column .= $item_results[ $i ]['jobs'][ $j ];
 					if ( $j < ( $count_jobs - 1 ) ) {
 						$second_column .= ', ';

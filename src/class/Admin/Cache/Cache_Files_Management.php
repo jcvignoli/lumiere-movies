@@ -256,24 +256,24 @@ final class Cache_Files_Management {
 
 				$item_id = $array_all_items[ $i ];
 
-				// If item's name/title wasn't found, delete and go next.
+				// If item's name/title wasn't found, keep cache intact, remove from queue and go next.
 				if ( ! $this->is_item_found( $movie_or_people_enum, $item_id ) ) {
 					$this->logger->info( '[Cache_Tools] Bypassing item *' . $movie_or_people . '* id: ' . $item_id . ' (not found in IMDb class)' );
-					$this->delete_file( $movie_or_people, esc_html( $item_id ) );
-					unset( $item_id );
+					unset( $array_all_items[ $i ] );
 					continue;
 				}
 
-				$this->logger->debug( '[Cache_Tools] Processed *' . $movie_or_people . '* id: ' . $item_id . ' (' . strval( count( $array_all_items ) ) . ' rows remaining)' ); // don't use $nb_remaining_rows, as it doesn't decrease.
+				$this->logger->debug( '[Cache_Tools] Processed *' . $movie_or_people . '* id: ' . $item_id . ' (' . strval( count( $array_all_items ) ) . ' rows remaining)' );
 
 				// Refresh (delete and get it again) the item.
-				$this->refresh_file( $movie_or_people, $item_id );
+				$this->refresh_file( $movie_or_people_enum, $item_id );
 
 				// Delete the row in the array we just processed so it won't be processed again.
-				unset( $item_id );
+				unset( $array_all_items[ $i ] );
 			}
-			// Set the transient with an updated array (processed lines were removed).
-			set_transient( 'lum_cache_cron_refresh_store_' . $movie_or_people, $array_all_items );
+
+			// Set the transient with an updated array (processed lines were removed and array re-indexed).
+			set_transient( 'lum_cache_cron_refresh_store_' . $movie_or_people, array_values( $array_all_items ) );
 		}
 	}
 
@@ -307,6 +307,12 @@ final class Cache_Files_Management {
 		// Pics are not included in fields. Need to generate both posters and thumbnails.
 		$movie->photoLocalurl( true );
 		$movie->photoLocalurl( false );
+
+		// Clean up cache files if movie has no title
+		$title = $movie->title();
+		if ( ! is_string( $title ) || trim( $title ) === '' ) {
+			$this->delete_file( Item_Type::MOVIE, esc_html( $id ) );
+		}
 	}
 
 	/**
@@ -341,6 +347,12 @@ final class Cache_Files_Management {
 		// Need to generate both posters and thumbnails.
 		$person->photoLocalurl( true );
 		$person->photoLocalurl( false );
+
+		// Clean up cache files if person has no name
+		$name = $person->name();
+		if ( ! is_string( $name ) || trim( $name ) === '' ) {
+			$this->delete_file( Item_Type::PERSON, esc_html( $id ) );
+		}
 	}
 
 	/**
@@ -557,9 +569,16 @@ final class Cache_Files_Management {
 
 			// Retrieve imdb id in file.
 			if ( preg_match( $patterns[ $movie_or_people_enum->value ]['preg'], basename( $file ), $match ) === 1 ) {
+				$imdb_id = $match[1];
+				// Check if item has a valid name/title. If not, remove the orphan file and skip it.
+				if ( ! $this->is_item_found( $movie_or_people_enum, $imdb_id ) ) {
+					$this->delete_file( $movie_or_people_enum, esc_html( $imdb_id ) );
+					continue;
+				}
+
 				// Do a query using imdb id but the method will depend on the category.
 				$method = $patterns[ $movie_or_people_enum->value ]['imdbphpmethod'];
-				$results[] = $this->imdbphp_class->$method( $match[1], $this->logger->log_null() /* keep it quiet, no logger */ );
+				$results[] = $this->imdbphp_class->$method( $imdb_id, $this->logger->log_null() /* keep it quiet, no logger */ );
 			}
 		}
 		return $results;

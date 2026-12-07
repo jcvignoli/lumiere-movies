@@ -83,7 +83,6 @@ final class Person_Credit extends Parent_Module {
 				}
 
 				if ( isset( $item_results[ $module ][ $i ]['characters'] ) && count( $item_results[ $module ][ $i ]['characters'] ) > 0 ) {
-					/** @phan-suppress-next-line PhanTypeArraySuspiciousNullable (I don't get the error) */
 					$output .= 'as <i>' . $item_results[ $module ][ $i ]['characters'][0] . '</i> ';
 				}
 
