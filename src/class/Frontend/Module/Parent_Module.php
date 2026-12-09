@@ -162,4 +162,28 @@ class Parent_Module implements Interface_Module {
 	public function get_module_popup( string $item_name, array $item_results, int $nb_total_items ): string {
 		return '';
 	}
+
+	/**
+	 * Flatten grouped keyword arrays into a list of keyword strings.
+	 *
+	 * @param array<mixed> $raw_keywords
+	 * @return list<string>
+	 */
+	protected function flatten_keyword_texts( array $raw_keywords ): array {
+		$flattened = [];
+
+		foreach ( $raw_keywords as $group ) {
+			if ( ! is_array( $group ) ) {
+				continue;
+			}
+
+			foreach ( $group as $entry ) {
+				if ( isset( $entry['text'] ) ) {
+					$flattened[] = $entry['text'];
+				}
+			}
+		}
+
+		return $flattened;
+	}
 }

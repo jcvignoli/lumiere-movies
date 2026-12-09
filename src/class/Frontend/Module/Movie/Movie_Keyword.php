@@ -51,7 +51,9 @@ final class Movie_Keyword extends Parent_Module implements Interface_Movie_Taxon
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
 
-		$item_results = $imdb_class->$item_name();
+		$raw_keywords = $imdb_class->$item_name();
+		$item_results = $this->flatten_keyword_texts( $raw_keywords );
+
 		$nb_total_items = count( $item_results );
 		$hard_limit_items = 10;
 
