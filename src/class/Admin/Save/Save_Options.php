@@ -17,12 +17,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use Lumiere\Admin\Cache\Cache_Files_Management;
+use Lumiere\Admin\Save\Save_Helper;
+use Lumiere\Alteration\Taxonomy;
 use Lumiere\Config\Get_Options;
 use Lumiere\Config\Get_Options_Movie;
 use Lumiere\Config\Get_Options_Person;
 use Lumiere\Config\Settings_Service;
 use Lumiere\Enums\Item_Type;
-use Lumiere\Admin\Save\Save_Helper;
 use Exception;
 
 /**
@@ -573,10 +574,20 @@ final class Save_Options extends Save_Helper {
 		 * New custom pages need a flush rewrite rules to make sure taxonomy pages are available.
 		 * Execute only if referer page is options data taxo page
 		 * Won't execute when copying taxonomy template
+		 * create_custom_taxonomy() reads the updated database options and updates WordPress's global $wp_taxonomies
+		 * array in memory for the remainder of the current request => ensure flush_rewrite_rules() is executed with a real outcome
 		 */
 		$last_url_piece = $get_referer !== false ? strrchr( $get_referer, '?' ) : false;
-		if ( $last_url_piece !== false && isset( $this->page_data_taxo ) && admin_url( 'admin.php' ) . $last_url_piece === $this->page_data_taxo ) {
-			flush_rewrite_rules();
+		if (
+			$last_url_piece !== false
+			&& isset( $this->page_data_taxo )
+			&& admin_url( 'admin.php' ) . $last_url_piece === $this->page_data_taxo
+		) {
+			// 1. Re-register taxonomies so $wp_taxonomies global contains the newly saved taxonomy
+			( new Taxonomy() )->create_custom_taxonomy();
+
+			// 2. Now flush the rewrite rules with the newly registered taxonomy in memory
+			flush_rewrite_rules( false );
 		}
 
 		if ( $get_referer !== false && wp_safe_redirect( $get_referer ) ) {

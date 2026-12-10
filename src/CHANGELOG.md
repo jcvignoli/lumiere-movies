@@ -5,6 +5,7 @@ v.4.8.2
 * [feature] New option in advanced main option menu: imdbapiurl, which allows to use a different IMDb API URL. Useful should you host locally the API, as explained [on this page](https://github.com/jcvignoli/graphql)
 * [bug] External websites and Production companies are visible again if selected (Save_Options was lower casing 'imdbwidgetorder' values. Updated those values just in case in Lumiere_Update_File_26)
 * [bug] Colors/Colorations should never have worked, they've been removed from IMDb API. Removed from Lumière. (Removing in Lumiere_Update_File_26)
+* [bug] Terms taxonomy activation: newly activated taxonomies are missing (flush_rewrite_rules() fails during option saves, because register_taxonomy() runs  on init before database updates)
 * [technical] Logger is a true logging class, removed logging method from Main trait, classes are now free from constraints.
 * [technical] IMDbgraphql library is now managed by Lumière's author.
 * [technical] Removed calls to https://ps.w.org/lumiere-movies/assets, per new WordPress rule. Help's screenshots are now included in the plugin itself.

@@ -107,9 +107,10 @@ final class Movie_Keyword extends Parent_Module implements Interface_Movie_Taxon
 	 * @inherit
 	 */
 	#[\Override]
-	public function get_module_taxo( \Lumiere\Vendor\Imdb\Title $movie, string $item_name ): string {
+	public function get_module_taxo( \Lumiere\Vendor\Imdb\Title $imdb_class, string $item_name ): string {
 
-		$items_result = $movie->$item_name();
+		$raw_keywords = $imdb_class->$item_name();
+		$items_result = $this->flatten_keyword_texts( $raw_keywords );
 		$nb_total_items = count( $items_result );
 		$hard_limit_items = 10;
 
@@ -127,7 +128,7 @@ final class Movie_Keyword extends Parent_Module implements Interface_Movie_Taxon
 
 			$taxo_options = $this->add_taxo_class->create_taxonomy_options( $item_name, sanitize_text_field( $items_result[ $i ] ), $this->settings->get_admin_options() );
 			$output .= $this->output_class->get_taxo_layout_items(
-				$movie->title() ?? __( 'Unknown', 'lumiere-movies' ),
+				$imdb_class->title() ?? __( 'Unknown', 'lumiere-movies' ),
 				$taxo_options,
 				$this->add_taxo_class->get_taxonomy_url_href( $taxo_options['taxonomy_term'], $taxo_options['custom_taxonomy_fullname'] )
 			);
