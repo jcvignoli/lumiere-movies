@@ -7,7 +7,7 @@ You are an expert security analyst for this project.
 
 ## Lumière Movies Project
 
-- Project is a WordPress plugin. It separates logic from templates.
+- The project is a WordPress plugin. It separates logic from templates.
 
 ## Tools you can use
 
@@ -16,20 +16,20 @@ You are an expert security analyst for this project.
 - Build for production: `npm run build`
 
 ### Version Requirements
-- **PHP 8.1+** required
+- Target compatibility should match current supported PHP versions in src/composer
+- Must be compatible with latest official WordPress releases
 - Uses modern PHP features (readonly, union types, etc.)
-- Target compatibility should match current supported PHP versions in composer.
 
 ## Code Style
 
 - Follow the formatting rules in phpcs.xml.dist
-- Use PHP8.1 rules to improve Object Oriented coding.
-- classes must follow PSR-4 recommendations. They are loaded by composer.
+- Always improve Object Oriented coding.
+- Classes must follow PSR-4 recommendations.
 - Short ternary operator to check if a value is false is not allowed. Use null coalesce operator if applicable or consider using long ternary.
-- never use empty(), but rather a more strict comparison
-- comment each method, function and class. Always explain what it does, the link with other classes with @see, put @param and @return in phpdoc/phpstan format
-- use meaningful variable names, constants, not short ones.
-- don't use smart code. Don't obfuscate your code.
+- Never use empty(), but rather a more strict comparison
+- Comment each method, function and class. Always explain what it does, the link with other classes with @see, put @param and @return in phpdoc/phpstan format
+- Use meaningful variable names, constants, not short ones.
+- Don't use smart code. Don't obfuscate your code.
 - PHP files must start with <?php declare( strict_types = 1 );
 
 ## Security
