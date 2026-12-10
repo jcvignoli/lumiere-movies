@@ -102,9 +102,9 @@ final class Movie_Genre extends Parent_Module implements Interface_Movie_Taxonom
 	 * @inherit
 	 */
 	#[\Override]
-	public function get_module_taxo( \Lumiere\Vendor\Imdb\Title $movie, string $item_name ): string {
+	public function get_module_taxo( \Lumiere\Vendor\Imdb\Title $imdb_class, string $item_name ): string {
 
-		$genre = $movie->$item_name();
+		$genre = $imdb_class->$item_name();
 		$nbtotalgenre = count( $genre ) > 0 ? count( $genre ) : 0;
 
 		if ( $nbtotalgenre === 0 ) {
@@ -124,7 +124,7 @@ final class Movie_Genre extends Parent_Module implements Interface_Movie_Taxonom
 
 			$taxo_options = $this->add_taxo_class->create_taxonomy_options( $item_name, $genre[ $i ]['mainGenre'], $this->settings->get_admin_options() );
 			$output .= $this->output_class->get_taxo_layout_items(
-				$movie->title() ?? __( 'Unknown', 'lumiere-movies' ),
+				$imdb_class->title() ?? __( 'Unknown', 'lumiere-movies' ),
 				$taxo_options,
 				$this->add_taxo_class->get_taxonomy_url_href( $taxo_options['taxonomy_term'], $taxo_options['custom_taxonomy_fullname'] )
 			);

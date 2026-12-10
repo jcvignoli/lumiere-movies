@@ -105,14 +105,20 @@ final class Taxonomy {
 			// Build taxonomy name from the Lumière option row.
 			$full_old_taxonomy = str_replace( 'imdbtaxonomy', '', esc_html( $old_taxonomy . $taxonomy_item ) );
 			$full_new_taxonomy = str_replace( 'imdbtaxonomy', '', esc_html( $new_taxonomy . $taxonomy_item ) );
+			$lowered_full_new_taxonomy = strtolower( $full_new_taxonomy );
+
+			if ( $lowered_full_new_taxonomy === '' || $lowered_full_new_taxonomy === '0' ) {
+				$this->logger?->warning( '[Taxonomy][Update terms] Taxonomy is empty.' );
+				continue;
+			}
 
 			// Register new taxonomy to make sure they are available to below functions.
-			register_taxonomy( $full_new_taxonomy, [ 'page', 'post' ], [ 'public' => true ] );
+			register_taxonomy( $lowered_full_new_taxonomy, [ 'page', 'post' ], [ 'public' => true ] );
 
 			// Run update query
 			$this->lum_query_update_taxo(
 				$full_old_taxonomy,
-				$full_new_taxonomy,
+				$lowered_full_new_taxonomy,
 				// Retrieve all posts with the old taxonomy.
 				[
 					'post_type'      => [ 'post', 'page' ],
@@ -140,7 +146,7 @@ final class Taxonomy {
 					}
 				}
 			}
-			$this->logger?->debug( '[Taxonomy][Update terms][Processed] Term "' . sanitize_text_field( $full_new_taxonomy ) );
+			$this->logger?->debug( '[Taxonomy][Update terms][Processed] Term "' . sanitize_text_field( $lowered_full_new_taxonomy ) );
 		}
 		$this->logger?->debug( '[Taxonomy][Update terms][End] taxonomy terms have been processed.' );
 	}
@@ -164,10 +170,16 @@ final class Taxonomy {
 		foreach ( $get_taxo_array as $taxonomy_name ) {
 
 			$taxonomy_item = str_replace( $this->imdb_admin_values['imdburlstringtaxo'], '', $taxonomy_name ); // Such as "director"
+			$lowered_taxonomy_name = strtolower( $taxonomy_name );
+
+			if ( $lowered_taxonomy_name === '' || $lowered_taxonomy_name === '0' ) {
+				$this->logger?->warning( '[Taxonomy][Update terms] Taxonomy is empty.' );
+				continue;
+			}
 
 			// Register activated taxonomies
 			register_taxonomy(
-				$taxonomy_name,
+				$lowered_taxonomy_name,
 				[ 'page', 'post' ],
 				[
 					/* remove metaboxes from edit interface, keep the menu of post */
@@ -189,8 +201,8 @@ final class Taxonomy {
 					'hierarchical'              => false,           /* Whether there is a relationship between added terms, it's true! */
 					'public'                    => true,
 					// These will allow to reach in URL ie /lumiere-director/stanley-kubrick/
-					'query_var'                 => $taxonomy_name,  /* Optional, use by default $taxonomy_name for ?query_var */
-					'rewrite'                   => true,            /* Optional, use by default $taxonomy_name as URL rewrite for slug */
+					'query_var'                 => $lowered_taxonomy_name,  /* Optional, use by default $lowered_taxonomy_name for ?query_var */
+					'rewrite'                   => true,            /* Optional, use by default $lowered_taxonomy_name as URL rewrite for slug */
 				]
 			);
 		}

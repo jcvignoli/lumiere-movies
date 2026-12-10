@@ -247,7 +247,7 @@ final class Metabox_Selection {
 
 		check_admin_referer( basename( __FILE__ ), 'lum_metabox_nonce' );
 
-		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		if ( ! current_user_can( 'edit_post', $post_id ) || $post_id < 1 ) {
 			return;
 		}
 

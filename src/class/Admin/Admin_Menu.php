@@ -61,6 +61,8 @@ class Admin_Menu {
 
 	/**
 	 * Id utilised to build functions and menu titles
+	 *
+	 * @var non-falsy-string
 	 */
 	protected string $menu_id;
 
@@ -262,46 +264,51 @@ class Admin_Menu {
 	 */
 	public function lumiere_add_left_menu(): void {
 
+		$menu_id = $this->menu_id;
+
 		// Menu inside settings
-		if ( $this->settings->get_admin_option( 'imdbwordpress_bigmenu' ) !== null && $this->settings->get_admin_option( 'imdbwordpress_bigmenu' ) === '0' ) {
+		if (
+			$this->settings->get_admin_option( 'imdbwordpress_bigmenu' ) !== null
+			&& $this->settings->get_admin_option( 'imdbwordpress_bigmenu' ) === '0'
+		) {
 
 			add_options_page(
 				'Lumière Options',
 				'<img src="' . Get_Options::LUM_PICS_URL . 'lumiere-ico13x13.png" align="absmiddle"> Lumière',
 				'manage_options',
-				$this->menu_id,
+				$menu_id,
 				[ $this, 'get_admin_submenu' ],
 			);
 			add_submenu_page(
-				$this->menu_id,
+				$menu_id,
 				esc_html__( 'Data management for movies', 'lumiere-movies' ),
 				esc_html__( 'Data movies', 'lumiere-movies' ),
 				'manage_options',
-				$this->menu_id . '_data_movie',
+				$menu_id . '_data_movie',
 				[ $this, 'get_admin_submenu' ],
 			);
 			add_submenu_page(
-				$this->menu_id,
+				$menu_id,
 				esc_html__( 'Data management for persons', 'lumiere-movies' ),
 				esc_html__( 'Data persons', 'lumiere-movies' ),
 				'manage_options',
-				$this->menu_id . '_data_person',
+				$menu_id . '_data_person',
 				[ $this, 'get_admin_submenu' ],
 			);
 			add_submenu_page(
-				$this->menu_id,
+				$menu_id,
 				esc_html__( 'Cache management options page', 'lumiere-movies' ),
 				esc_html__( 'Cache', 'lumiere-movies' ),
 				'manage_options',
-				$this->menu_id . '_cache',
+				$menu_id . '_cache',
 				[ $this, 'get_admin_submenu' ],
 			);
 			add_submenu_page(
-				$this->menu_id,
+				$menu_id,
 				esc_html__( 'Help page', 'lumiere-movies' ),
 				esc_html__( 'Help', 'lumiere-movies' ),
 				'manage_options',
-				$this->menu_id . '_help',
+				$menu_id . '_help',
 				[ $this, 'get_admin_submenu' ],
 			);
 
@@ -312,49 +319,49 @@ class Admin_Menu {
 				esc_html__( 'Lumière options page', 'lumiere-movies' ),
 				esc_html__( 'Lumière', 'lumiere-movies' ),
 				'manage_options',
-				$this->menu_id,
+				$menu_id,
 				[ $this, 'get_admin_submenu' ],
 				Get_Options::LUM_PICS_URL . 'lumiere-ico13x13.png',
 				65
 			);
 			add_submenu_page(
-				$this->menu_id,
+				$menu_id,
 				esc_html__( 'Lumière main page', 'lumiere-movies' ),
 				esc_html__( 'Main', 'lumiere-movies' ),
 				'manage_options',
-				$this->menu_id,
+				$menu_id,
 				[ $this, 'get_admin_submenu' ],
 			);
 			add_submenu_page(
-				$this->menu_id,
+				$menu_id,
 				esc_html__( 'Data management for movies', 'lumiere-movies' ),
 				esc_html__( 'Data movies', 'lumiere-movies' ),
 				'manage_options',
-				$this->menu_id . '_data_movie',
+				$menu_id . '_data_movie',
 				[ $this, 'get_admin_submenu' ],
 			);
 			add_submenu_page(
-				$this->menu_id,
+				$menu_id,
 				esc_html__( 'Data management for persons', 'lumiere-movies' ),
 				esc_html__( 'Data persons', 'lumiere-movies' ),
 				'manage_options',
-				$this->menu_id . '_data_person',
+				$menu_id . '_data_person',
 				[ $this, 'get_admin_submenu' ],
 			);
 			add_submenu_page(
-				$this->menu_id,
+				$menu_id,
 				esc_html__( 'Cache management options page', 'lumiere-movies' ),
 				esc_html__( 'Cache', 'lumiere-movies' ),
 				'manage_options',
-				$this->menu_id . '_cache',
+				$menu_id . '_cache',
 				[ $this, 'get_admin_submenu' ],
 			);
 			add_submenu_page(
-				$this->menu_id,
+				$menu_id,
 				esc_html__( 'Help page', 'lumiere-movies' ),
 				esc_html__( 'Help', 'lumiere-movies' ),
 				'manage_options',
-				$this->menu_id . '_help',
+				$menu_id . '_help',
 				[ $this, 'get_admin_submenu' ],
 			);
 		}

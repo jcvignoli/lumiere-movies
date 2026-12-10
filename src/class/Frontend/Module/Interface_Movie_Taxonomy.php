@@ -24,8 +24,8 @@ interface Interface_Movie_Taxonomy {
 	/**
 	 * Display taxonomy
 	 *
-	 * @param \Lumiere\Vendor\Imdb\Title $movie IMDbPHP title class
+	 * @param \Lumiere\Vendor\Imdb\Title $imdb_class IMDbPHP title class
 	 * @param string $item_name The name of the item, ie 'director', 'writer'
 	 */
-	public function get_module_taxo( \Lumiere\Vendor\Imdb\Title $movie, string $item_name ): string;
+	public function get_module_taxo( \Lumiere\Vendor\Imdb\Title $imdb_class, string $item_name ): string;
 }

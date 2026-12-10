@@ -165,9 +165,10 @@ final class Uninstall {
 
 		foreach ( Data::lumiere_array_key_exists_wildcard( $this->imdb_data_values, 'imdbtaxonomy*', 'key-value' ) as $key => $value ) {
 
-			$filter_taxonomy = str_replace( 'imdbtaxonomy', '', $this->imdb_admin_values['imdburlstringtaxo'] . (string) $key );
+			$raw_taxonomy = str_replace( 'imdbtaxonomy', '', $this->imdb_admin_values['imdburlstringtaxo'] . (string) $key );
+			$filter_taxonomy = strtolower( $raw_taxonomy );
 
-			if ( $filter_taxonomy === '' ) {
+			if ( $filter_taxonomy === '' || $filter_taxonomy === '0' ) {
 				$this->logger->warning( '[uninstall][Taxonomy terms] Empty taxonomy name for key ' . (string) $key . ', skipping.' );
 				continue;
 			}

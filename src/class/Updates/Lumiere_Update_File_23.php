@@ -195,13 +195,17 @@ final class Lumiere_Update_File_23 extends \Lumiere\Updates {
 		$posts_array = get_posts( $args_lumiere_widget_movieid_page );
 		/** @psalm-var \WP_Post $post -- due to the $args passed (not using 'fields' in get_posts()), always return \WP_Post */
 		foreach ( $posts_array as $post ) {
-			$meta_value = get_post_meta( $post->ID, 'lumiere_widget_movieid', true );
-			if ( $meta_value !== false && add_post_meta( $post->ID, '_lum_form_type_query', 'lum_movie_id' ) !== false ) {
-				add_post_meta( $post->ID, '_lum_movie_id_widget', $meta_value );
-				delete_post_meta( $post->ID, 'lumiere_widget_movieid' );
-				$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Successfully updated *lumiere_widget_movieid* in Page postID $post->ID to *lum_movie_id*" );
+			$post_id = $post->ID;
+			if ( $post_id < 1 ) {
+				continue;
+			}
+			$meta_value = get_post_meta( $post_id, 'lumiere_widget_movieid', true );
+			if ( $meta_value !== false && add_post_meta( $post_id, '_lum_form_type_query', 'lum_movie_id' ) !== false ) {
+				add_post_meta( $post_id, '_lum_movie_id_widget', $meta_value );
+				delete_post_meta( $post_id, 'lumiere_widget_movieid' );
+				$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Successfully updated *lumiere_widget_movieid* in Page postID $post_id to *lum_movie_id*" );
 			} else {
-				$this->logger->error( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Error, couldn't update 'lumiere_widget_movieid' in Page postID $post->ID" );
+				$this->logger->error( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Error, couldn't update 'lumiere_widget_movieid' in Page postID $post_id" );
 			}
 		}
 
@@ -232,13 +236,17 @@ final class Lumiere_Update_File_23 extends \Lumiere\Updates {
 		$posts_array = get_posts( $args_lumiere_widget_movietitle_page );
 		/** @psalm-var \WP_Post $post -- due to the $args passed (not using 'fields' in get_posts()), always return \WP_Post */
 		foreach ( $posts_array as $post ) {
-			$meta_value = get_post_meta( $post->ID, 'lumiere_widget_movietitle', true );
-			if ( $meta_value !== false && add_post_meta( $post->ID, '_lum_form_type_query', 'lum_movie_title' ) !== false ) {
-				add_post_meta( $post->ID, '_lum_movie_title_widget', $meta_value );
-				delete_post_meta( $post->ID, 'lumiere_widget_movietitle' );
-				$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Successfully updated *lumiere_widget_movietitle* in Page postID $post->ID to *lum_movie_title*" );
+			$post_id = $post->ID;
+			if ( $post_id < 1 ) {
+				continue;
+			}
+			$meta_value = get_post_meta( $post_id, 'lumiere_widget_movietitle', true );
+			if ( $meta_value !== false && add_post_meta( $post_id, '_lum_form_type_query', 'lum_movie_title' ) !== false ) {
+				add_post_meta( $post_id, '_lum_movie_title_widget', $meta_value );
+				delete_post_meta( $post_id, 'lumiere_widget_movietitle' );
+				$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Successfully updated *lumiere_widget_movietitle* in Page postID $post_id to *lum_movie_title*" );
 			} else {
-				$this->logger->error( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Error, couldn't update 'lumiere_widget_movietitle' in Page postID $post->ID" );
+				$this->logger->error( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Error, couldn't update 'lumiere_widget_movietitle' in Page postID $post_id" );
 			}
 		}
 
@@ -269,13 +277,17 @@ final class Lumiere_Update_File_23 extends \Lumiere\Updates {
 		$posts_array = get_posts( $args_lumiere_widget_personname_page );
 		/** @psalm-var \WP_Post $post -- due to the $args passed (not using 'fields' in get_posts()), always return \WP_Post */
 		foreach ( $posts_array as $post ) {
-			$meta_value = get_post_meta( $post->ID, 'lumiere_widget_personname', true );
-			if ( $meta_value !== false && add_post_meta( $post->ID, '_lum_form_type_query', 'lum_person_name' ) !== false ) {
-				add_post_meta( $post->ID, '_lum_person_name_widget', $meta_value );
-				delete_post_meta( $post->ID, 'lumiere_widget_personname' );
-				$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Successfully updated *lumiere_widget_personname* in Page postID $post->ID to *lum_person_name*" );
+			$post_id = $post->ID;
+			if ( $post_id < 1 ) {
+				continue;
+			}
+			$meta_value = get_post_meta( $post_id, 'lumiere_widget_personname', true );
+			if ( $meta_value !== false && add_post_meta( $post_id, '_lum_form_type_query', 'lum_person_name' ) !== false ) {
+				add_post_meta( $post_id, '_lum_person_name_widget', $meta_value );
+				delete_post_meta( $post_id, 'lumiere_widget_personname' );
+				$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Successfully updated *lumiere_widget_personname* in Page postID $post_id to *lum_person_name*" );
 			} else {
-				$this->logger->error( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Error, couldn't update 'lumiere_widget_personname' in Page postID $post->ID" );
+				$this->logger->error( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Error, couldn't update 'lumiere_widget_personname' in Page postID $post_id" );
 			}
 		}
 
@@ -306,13 +318,17 @@ final class Lumiere_Update_File_23 extends \Lumiere\Updates {
 		$posts_array = get_posts( $args_lumiere_widget_personid_page );
 		/** @psalm-var \WP_Post $post -- due to the $args passed (not using 'fields' in get_posts()), always return \WP_Post */
 		foreach ( $posts_array as $post ) {
-			$meta_value = get_post_meta( $post->ID, 'lumiere_widget_personid', true );
-			if ( $meta_value !== false && add_post_meta( $post->ID, '_lum_form_type_query', 'lum_person_id' ) !== false ) {
-				add_post_meta( $post->ID, '_lum_person_id_widget', $meta_value );
-				delete_post_meta( $post->ID, 'lumiere_widget_personid' );
-				$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Successfully updated *lumiere_widget_personid* in Page postID $post->ID to *lum_person_id*" );
+			$post_id = $post->ID;
+			if ( $post_id < 1 ) {
+				continue;
+			}
+			$meta_value = get_post_meta( $post_id, 'lumiere_widget_personid', true );
+			if ( $meta_value !== false && add_post_meta( $post_id, '_lum_form_type_query', 'lum_person_id' ) !== false ) {
+				add_post_meta( $post_id, '_lum_person_id_widget', $meta_value );
+				delete_post_meta( $post_id, 'lumiere_widget_personid' );
+				$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Successfully updated *lumiere_widget_personid* in Page postID $post_id to *lum_person_id*" );
 			} else {
-				$this->logger->error( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Error, couldn't update 'lumiere_widget_personid' in Page postID $post->ID" );
+				$this->logger->error( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Error, couldn't update 'lumiere_widget_personid' in Page postID $post_id" );
 			}
 		}
 
@@ -345,15 +361,19 @@ final class Lumiere_Update_File_23 extends \Lumiere\Updates {
 		$posts_array = get_posts( $args_lumiere_autotitlewidget_perpost_page );
 		/** @psalm-var \WP_Post $post -- due to the $args passed (not using 'fields' in get_posts()), always return \WP_Post */
 		foreach ( $posts_array as $post ) {
-			$meta_value = get_post_meta( $post->ID, 'lumiere_autotitlewidget_perpost', true );
-			if ( $meta_value === 'enabled' && add_post_meta( $post->ID, '_lum_autotitle_perpost', '0' ) !== false ) {
-				delete_post_meta( $post->ID, 'lumiere_autotitlewidget_perpost' );
-				$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Successfully updated *lumiere_autotitlewidget_perpost* in Page postID $post->ID to *_lum_autotitle_perpost*" );
-			} elseif ( $meta_value === 'disabled' && add_post_meta( $post->ID, '_lum_autotitle_perpost', '1' ) !== false ) {
-				delete_post_meta( $post->ID, 'lumiere_autotitlewidget_perpost' );
-				$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Successfully updated 'lumiere_autotitlewidget_perpost' in Page postID $post->ID" );
+			$post_id = $post->ID;
+			if ( $post_id < 1 ) {
+				continue;
+			}
+			$meta_value = get_post_meta( $post_id, 'lumiere_autotitlewidget_perpost', true );
+			if ( $meta_value === 'enabled' && add_post_meta( $post_id, '_lum_autotitle_perpost', '0' ) !== false ) {
+				delete_post_meta( $post_id, 'lumiere_autotitlewidget_perpost' );
+				$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Successfully updated *lumiere_autotitlewidget_perpost* in Page postID $post_id to *_lum_autotitle_perpost*" );
+			} elseif ( $meta_value === 'disabled' && add_post_meta( $post_id, '_lum_autotitle_perpost', '1' ) !== false ) {
+				delete_post_meta( $post_id, 'lumiere_autotitlewidget_perpost' );
+				$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Successfully updated 'lumiere_autotitlewidget_perpost' in Page postID $post_id" );
 			} else {
-				$this->logger->error( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Error, couldn't update 'lumiere_autotitlewidget_perpost' in Page postID $post->ID" );
+				$this->logger->error( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Error, couldn't update 'lumiere_autotitlewidget_perpost' in Page postID $post_id" );
 			}
 		}
 
@@ -371,8 +391,12 @@ final class Lumiere_Update_File_23 extends \Lumiere\Updates {
 		$posts_array = get_posts( $args_lumiere_autowidget_perpost );
 		/** @psalm-var \WP_Post $post_array -- due to the $args passed (not using 'fields' in get_posts()), always return \WP_Post */
 		foreach ( $posts_array as $post_array ) {
-			delete_post_meta( $post_array->ID, 'lumiere_autowidget_perpost' );
-			$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Successfully deleted *lumiere_autowidget_perpost* in postID $post_array->ID" );
+			$post_id = $post_array->ID;
+			if ( $post_id < 1 ) {
+				continue;
+			}
+			delete_post_meta( $post_id, 'lumiere_autowidget_perpost' );
+			$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] Successfully deleted *lumiere_autowidget_perpost* in postID $post_id" );
 		}
 
 		/** ------------------------- Editing part (end) --------------

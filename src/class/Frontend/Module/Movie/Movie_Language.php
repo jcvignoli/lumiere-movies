@@ -104,9 +104,9 @@ final class Movie_Language extends Parent_Module implements Interface_Movie_Taxo
 	 * @inherit
 	 */
 	#[\Override]
-	public function get_module_taxo( \Lumiere\Vendor\Imdb\Title $movie, string $item_name ): string {
+	public function get_module_taxo( \Lumiere\Vendor\Imdb\Title $imdb_class, string $item_name ): string {
 
-		$item_results = $movie->$item_name();
+		$item_results = $imdb_class->$item_name();
 		$nb_total_items = count( $item_results );
 
 		if ( $nb_total_items === 0 ) {
@@ -121,7 +121,7 @@ final class Movie_Language extends Parent_Module implements Interface_Movie_Taxo
 		for ( $i = 0; $i < $nb_total_items; $i++ ) {
 			$taxo_options = $this->add_taxo_class->create_taxonomy_options( $item_name, $item_results[ $i ], $this->settings->get_admin_options() );
 			$output .= $this->output_class->get_taxo_layout_items(
-				$movie->title() ?? __( 'Unknown', 'lumiere-movies' ),
+				$imdb_class->title() ?? __( 'Unknown', 'lumiere-movies' ),
 				$taxo_options,
 				$this->add_taxo_class->get_taxonomy_url_href(
 					$taxo_options['taxonomy_term'],

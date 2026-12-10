@@ -107,12 +107,12 @@ final class Movie_Cinematographer extends Parent_Module implements Interface_Mov
 	/**
 	 * Display the Popup version of the module, displaying all results on two columns
 	 *
-	 * @param \Lumiere\Vendor\Imdb\Title $movie IMDbPHP title class
+	 * @param \Lumiere\Vendor\Imdb\Title $imdb_class IMDbPHP title class
 	 * @param 'cinematographer' $item_name The name of the item
 	 */
-	public function get_module_popup_two_columns( \Lumiere\Vendor\Imdb\Title $movie, string $item_name ): string {
+	public function get_module_popup_two_columns( \Lumiere\Vendor\Imdb\Title $imdb_class, string $item_name ): string {
 
-		$item_results = $movie->$item_name();
+		$item_results = $imdb_class->$item_name();
 		$nb_total_items = count( $item_results );
 
 		// if no result, exit.
@@ -143,9 +143,9 @@ final class Movie_Cinematographer extends Parent_Module implements Interface_Mov
 	 * @inherit
 	 */
 	#[\Override]
-	public function get_module_taxo( \Lumiere\Vendor\Imdb\Title $movie, string $item_name ): string {
+	public function get_module_taxo( \Lumiere\Vendor\Imdb\Title $imdb_class, string $item_name ): string {
 
-		$item_results = $movie->$item_name();
+		$item_results = $imdb_class->$item_name();
 		$nb_total_items = count( $item_results );
 
 		// if no result, exit.
@@ -161,7 +161,7 @@ final class Movie_Cinematographer extends Parent_Module implements Interface_Mov
 		for ( $i = 0; $i < $nb_total_items; $i++ ) {
 			$taxo_options = $this->add_taxo_class->create_taxonomy_options( 'cinematographer', $item_results[ $i ]['name'], $this->settings->get_admin_options() );
 			$output .= $this->output_class->get_taxo_layout_items(
-				$movie->title() ?? __( 'Unknown', 'lumiere-movies' ),
+				$imdb_class->title() ?? __( 'Unknown', 'lumiere-movies' ),
 				$taxo_options,
 				$this->add_taxo_class->get_taxonomy_url_href( $taxo_options['taxonomy_term'], $taxo_options['custom_taxonomy_fullname'] )
 			);
