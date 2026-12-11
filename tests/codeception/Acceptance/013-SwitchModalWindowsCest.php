@@ -51,8 +51,8 @@ class SwitchModalWindowsCest {
 		$I->seeInPageSource( 'lumiere_style_main-css' );
 		$I->seeInPageSource( 'lumiere_highslide_core-js' );
 		$I->seeInPageSource( 'lumiere_highslide_options-js' );
-		$I->seeInPageSource( '<a class="lum_link add_cursor lum_link_make_popup lum_link_with_people highslide" id="link-0227759" data-modal_window_nonce="' );
-		$I->seeInPageSource( 'data-modal_window_people="0227759" data-target="#theModal0227759" title="Open a new window with IMDb informations for Peter Dinklage">Peter Dinklage</a>' );
+		$I->seeElement( 'a#link-0227759.lum_link_make_popup.lum_link_with_people.highslide[data-modal_window_people="0227759"][data-target="#theModal0227759"]' );
+		$I->seeInPageSource( 'data-modal_window_people="0227759" data-target="#theModal0227759" id="link-0227759" title="Open a new window with IMDb informations for Peter Dinklage">Peter Dinklage</a>' );
 		$I->amOnPage( AcceptanceSettings::TESTING_PAGE_TAXONOMY_URL );# Check taxonomy page
 		$I->seeInPageSource( 'lumiere_highslide_core_style-css' );
 		$I->seeInPageSource( 'lumiere_style_main-css' );
@@ -65,10 +65,7 @@ class SwitchModalWindowsCest {
 		$I->seeInPageSource( 'lumiere_highslide_core-js' );
 		$I->seeInPageSource( 'lumiere_highslide_options-js' );
 
-		$I->seeInPageSource(
-			'Ellen Burstyn</a>, 
-						<a rel="nofollow" class="lum_popup_internal_link lum_add_spinner" title="internal link Matthew McConaughey" href="' . $I->getCustomBaseUrl() . '/en/lumiere/person/?mid=0000190'
-		);
+		$I->seeElement( 'a.lum_popup_internal_link.lum_add_spinner[rel="nofollow"][title="internal link Matthew McConaughey"][href*="/en/lumiere/person/?mid=0000190"]' );
 
 		// Switch To Bootstrap
 		$I->comment( Helper\Color::set( 'Check if Bootstrap modal window works', 'italic+bold+cyan' ) );
@@ -77,8 +74,8 @@ class SwitchModalWindowsCest {
 
 		$I->amOnPage( AcceptanceSettings::TESTING_PAGE_BASE_URL );# Check regular page
 		$I->seeInPageSource( 'lumiere_bootstrap_custom-css' );
-		$I->seeInPageSource( '<a class="lum_link add_cursor lum_link_make_popup lum_link_with_people" id="link-0227759" data-modal_window_nonce="' );
-		$I->seeInPageSource( 'data-modal_window_people="0227759" data-target="#theModal0227759" title="Open a new window with IMDb informations for Peter Dinklage">Peter Dinklage</a>' );
+		$I->seeInPageSource( '<a class="lum_link add_cursor lum_link_make_popup lum_link_with_people" data-modal_window_nonce="' );
+		$I->seeInPageSource( 'data-modal_window_people="0227759" data-target="#theModal0227759" id="link-0227759" title="Open a new window with IMDb informations for Peter Dinklage">Peter Dinklage</a>' );
 		$I->amOnPage( AcceptanceSettings::TESTING_PAGE_TAXONOMY_URL );# Check taxonomy page
 		$I->seeInPageSource( 'lumiere_bootstrap_custom-css' );
 		$I->seeInPageSource( 'Stanley Kubrick was born' );
@@ -86,10 +83,7 @@ class SwitchModalWindowsCest {
 		$I->amOnPage( AcceptanceSettings::TESTING_PAGE_POPUP_FILM_URL );# Check popup movie
 		$I->seeInPageSource( 'lumiere_bootstrap_custom-css' );
 		$I->seeInPageSource( 'lumiere_bootstrap_core-js' );
-		$I->seeInPageSource(
-			'Ellen Burstyn</a>, 
-					<a rel="nofollow" class="lum_popup_internal_link lum_add_spinner" title="internal link Matthew McConaughey" href="' . $I->getCustomBaseUrl() . '/en/lumiere/person/?mid=0000190'
-		);
+		$I->seeElement( 'a.lum_popup_internal_link.lum_add_spinner[rel="nofollow"][title="internal link Matthew McConaughey"][href*="/en/lumiere/person/?mid=0000190"]' );
 
 		// Switch To Classic modal
 		$I->comment( Helper\Color::set( 'Check if Classic modal window works', 'italic+bold+cyan' ) );
@@ -97,8 +91,8 @@ class SwitchModalWindowsCest {
 		$I->waitPageLoad();
 		$I->amOnPage( AcceptanceSettings::TESTING_PAGE_BASE_URL );# Check regular page
 		$I->seeInPageSource( 'lumiere_classic_links-js' );
-		$I->seeInPageSource( '<a class="lum_link add_cursor lum_link_make_popup lum_link_with_people" id="link-0227759" data-modal_window_nonce="' );
-		$I->seeInPageSource( 'data-modal_window_people="0227759" data-target="#theModal0227759" title="Open a new window with IMDb informations for Peter Dinklage">Peter Dinklage</a>' );
+		$I->seeElement( 'a#link-0227759.lum_link_make_popup.lum_link_with_people[data-modal_window_people="0227759"][data-target="#theModal0227759"]' );
+		$I->seeInPageSource( 'data-modal_window_people="0227759" data-target="#theModal0227759" id="link-0227759" title="Open a new window with IMDb informations for Peter Dinklage">Peter Dinklage</a>' );
 		$I->amOnPage( AcceptanceSettings::TESTING_PAGE_TAXONOMY_URL );# Check taxonomy page
 		$I->seeInPageSource( 'lumiere_classic_links-js' );
 		$I->seeInPageSource( 'lumiere_style_main-css' );
@@ -106,10 +100,7 @@ class SwitchModalWindowsCest {
 		$I->amOnPage( AcceptanceSettings::TESTING_PAGE_POPUP_FILM_URL );# Check popup movie
 		$I->seeInPageSource( 'lumiere_classic_links-js' );
 		$I->seeInPageSource( 'lumiere_style_main-css' );
-		$I->seeInPageSource(
-			'Ellen Burstyn</a>, 
-						<a rel="nofollow" class="lum_popup_internal_link lum_add_spinner" title="internal link Matthew McConaughey" href="' . $I->getCustomBaseUrl() . '/en/lumiere/person/?mid=0000190'
-		);
+		$I->seeElement( 'a.lum_popup_internal_link.lum_add_spinner[rel="nofollow"][title="internal link Matthew McConaughey"][href*="/en/lumiere/person/?mid=0000190"]' );
 
 		// Check AMP
 		$I->comment( Helper\Color::set( 'Check if AMP class works', 'italic+bold+cyan' ) );
@@ -117,18 +108,15 @@ class SwitchModalWindowsCest {
 		$I->amOnPage( AcceptanceSettings::TESTING_PAGE_BASE_URL . '?amp' );# Check regular page
 		$I->waitForText( 'test codeception', 15 ); // wait up to 15 seconds
 		$I->seeInPageSource( '<link rel="preconnect" href="https://cdn.ampproject.org">' );
-		$I->seeInPageSource( '<a class="lum_link add_cursor lum_link_no_popup" id="link-0227759" data-modal_window_nonce="' );
-		$I->seeInPageSource( 'data-modal_window_people="0227759" data-target="#theModal0227759" title="Open a new window with IMDb informations for Peter Dinklage" href="' . $I->getCustomBaseUrl() . '/lumiere/person/?mid=0227759&amp;' );
-		$I->seeInPageSource( '&amp;amp">Peter Dinklage</a>' );
+		$I->seeElement( 'a#link-0227759.lum_link_no_popup[data-modal_window_people="0227759"][data-target="#theModal0227759"][href*="mid=0227759"][href*="&amp"]' );
+		$I->seeInPageSource( 'data-modal_window_people="0227759" data-target="#theModal0227759" href="' . $I->getCustomBaseUrl() . '/lumiere/person/?mid=0227759&amp;' );
+		$I->seeInPageSource( '&amp;amp" id="link-0227759" title="Open a new window with IMDb informations for Peter Dinklage">Peter Dinklage</a>' );
 		$I->amOnPage( AcceptanceSettings::TESTING_PAGE_TAXONOMY_URL . '?amp' );# Check taxonomy page
 		$I->seeInPageSource( '<link rel="preconnect" href="https://cdn.ampproject.org">' );
 		$I->seeInPageSource( 'Stanley Kubrick was born' );
 		$I->amOnPage( AcceptanceSettings::TESTING_PAGE_POPUP_FILM_URL . '&amp' );# Check popup movie
 		$I->seeInPageSource( '<link rel="preconnect" href="https://cdn.ampproject.org">' );
-		$I->seeInPageSource(
-			'Ellen Burstyn</a>, 
-						<a rel="nofollow" class="lum_popup_internal_link lum_add_spinner" title="internal link Matthew McConaughey" href="' . $I->getCustomBaseUrl() . '/en/lumiere/person/?mid=0000190'
-		);
+		$I->seeElement( 'a.lum_popup_internal_link.lum_add_spinner[rel="nofollow"][title="internal link Matthew McConaughey"][href*="/en/lumiere/person/?mid=0000190"]' );
 
 		// Check NoLinks class
 		$I->comment( Helper\Color::set( 'Check if No Links works', 'italic+bold+cyan' ) );
@@ -164,10 +152,7 @@ class SwitchModalWindowsCest {
 		$I->dontSeeInPageSource( 'lumiere_bootstrap_core-js' );
 		$I->dontSeeInPageSource( 'lumiere_highslide_core-js' );
 		$I->dontSeeInPageSource( 'lumiere_highslide_options-js' );
-		$I->seeInPageSource(
-			'Ellen Burstyn</a>, 
-						<a rel="nofollow" class="lum_popup_internal_link lum_add_spinner" title="internal link Matthew McConaughey" href="' . $I->getCustomBaseUrl() . '/en/lumiere/person/?mid=0000190'
-		); // There are links in no class popups
+		$I->seeElement( 'a.lum_popup_internal_link.lum_add_spinner[rel="nofollow"][title="internal link Matthew McConaughey"][href*="/en/lumiere/person/?mid=0000190"]' );
 
 		// End, Switch back To Highslide, remove kill imdb links
 		$I->SwitchModalWindow( 'Highslide' );

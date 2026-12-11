@@ -72,9 +72,9 @@ class PolylangCest {
 		$I->amOnPage( AcceptanceSettings::TESTING_PAGE_BASE_URL );
 		$I->scrollTo( 'span[id=title_Werewolf1995]' );
 		$I->wait( 1 );
-		$I->click( 'Tony Zarindast' );
+		$I->click( [ 'id' => 'link_taxo_werewolf_en_lumiere_director_tony_zarindast' ] );
 
-		$I->seeInPageSource( '<form method="get" id="lang_form" name="lang_form" action="#lang_form">' );
+		$I->seeElement( 'form#lang_form[method="get"][name="lang_form"][action="#lang_form"]' );
 		$I->seeInPageSource( '<option value="es">Español</option>' );
 		$I->seeInPageSource( '<option value="en">English</option>' );
 		$I->seeInPageSource( '<option value="fr">Français</option>' );
@@ -87,9 +87,9 @@ class PolylangCest {
 		$I->amOnPage( AcceptanceSettings::TESTING_PAGE_BASE_URL );
 		$I->scrollTo( 'span[id=title_Werewolf1995]' );
 		$I->wait( 1 );
-		$I->click( 'Tony Zarindast' );
+		$I->click( [ 'id' => 'link_taxo_werewolf_en_lumiere_director_tony_zarindast' ] );
 
-		$I->dontSeeInPageSource( '<form method="get" id="lang_form" name="lang_form" action="#lang_form">' );
+		$I->dontSeeElement( 'form#lang_form[method="get"][name="lang_form"][action="#lang_form"]' );
 		$I->dontSeeInPageSource( '<option value="es">Español</option>' );
 		$I->dontSeeInPageSource( '<option value="fr">Français</option>' );
 		$I->dontSeeInPageSource( '<option value="en">English</option>' );

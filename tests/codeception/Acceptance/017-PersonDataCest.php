@@ -112,7 +112,7 @@ class PersonCest {
 		$I->amOnPage( AcceptanceSettings::TESTING_PAGE_BASE_PERSON );
 		$I->waitPageLoad();
 		$I->dontSee( 'Marques de fabrique:' );
-		$I->dontSee( 'Nouvelles:' );
+		$I->dontSee( 'Actualités:' );
 		$I->dontSee( 'Films biographiques:' );
 		$I->dontSee( 'Christiane Kubrick (14 April 1958' );
 		$I->dontSee( 'Stanley Kubrick was born' );
@@ -121,7 +121,7 @@ class PersonCest {
 		$I->see( 'Stanley Kubrick' );
 		$I->see( 'Chuck Palahniuk' );
 		$I->see( 'David Fincher' );
-		$I->see( 'Notation:' );
+		$I->see( 'Évaluation:' );
 	}
 
 	/**
@@ -195,7 +195,7 @@ class PersonCest {
 		$I->waitPageLoad();
 		$I->see( 'Anecdotes:' );
 		$I->see( 'Marques de fabrique:' );
-		$I->see( 'Nouvelles:' );
+		$I->see( 'Actualités:' );
 		$I->see( 'Christiane Kubrick (14 April 1958' );
 		$I->see( 'Stanley Kubrick was born' );
 		$I->see( 'Chuck Palahniuk' );

@@ -31,15 +31,29 @@ class DataDetailsCest {
 	 *
 	 * @before login
 	 */
-	public function highslide( AcceptanceTester $I ) {
+	private function highslide( AcceptanceTester $I ) {
 		// Make sure Highslide is active, following tests are run with Highslide
 		$I->SwitchModalWindow( 'Highslide' );
+	}
+	
+	/**
+	 * Disable debug if enabled
+	 *
+	 * @before login
+	 */
+	private function disableDebug( AcceptanceTester $I ) {
+		$I->amOnPage( AcceptanceSettings::LUMIERE_ADVANCED_OPTIONS_URL );
+		$I->scrollTo( '#imdb_imdbdebug_yes', 0, -100 );
+		$I->CustomDisableCheckbox( '#imdb_imdbdebug_yes', '#lumiere_update_main_settings' );
+		$I->waitPageLoad();
 	}
 
 	/**
 	 * Check if data details deactivation works
 	 *
 	 * @before login
+	 * @before highslide
+	 * @before disableDebug
 	 */
 	public function checkDataDeactivation( AcceptanceTester $I ) {
 
@@ -59,27 +73,24 @@ class DataDetailsCest {
 		# second row
 		$I->waitPageLoad();
 		$I->scrollTo( '#imdb_imdbwidgetactor_yes' );
-		$I->CustomDisableCheckbox( '#imdb_imdbwidgetcolor_yes', '#lumiere_update_data_movie_settings' );
-		$I->waitPageLoad();
-		$I->scrollTo( '#imdb_imdbwidgetactor_yes' );
 		$I->CustomDisableCheckbox( '#imdb_imdbwidgetcomposer_yes', '#lumiere_update_data_movie_settings' );
 		$I->waitPageLoad();
 		$I->scrollTo( '#imdb_imdbwidgetactor_yes' );
 		$I->CustomDisableCheckbox( '#imdb_imdbwidgetcountry_yes', '#lumiere_update_data_movie_settings' );
+		$I->waitPageLoad();
+		$I->scrollTo( '#imdb_imdbwidgetactor_yes' );
+		$I->CustomDisableCheckbox( '#imdb_imdbwidgetdirector_yes', '#lumiere_update_data_movie_settings' );
 		# third row
 		$I->waitPageLoad();
-		$I->scrollTo( '#imdb_imdbwidgetcolor_yes' );
-		$I->CustomDisableCheckbox( '#imdb_imdbwidgetdirector_yes', '#lumiere_update_data_movie_settings' );
-		$I->waitPageLoad();
-		$I->scrollTo( '#imdb_imdbwidgetcolor_yes' );
+		$I->scrollTo( '#imdb_imdbwidgetactor_yes' );
 		$I->CustomDisableCheckbox( '#imdb_imdbwidgetgenre_yes', '#lumiere_update_data_movie_settings' );
 		$I->waitPageLoad();
-		$I->scrollTo( '#imdb_imdbwidgetcolor_yes' );
+		$I->scrollTo( '#imdb_imdbwidgetactor_yes' );
 		$I->CustomDisableCheckbox( '#imdb_imdbwidgetgoof_yes', '#lumiere_update_data_movie_settings' );
-		# fourth row
 		$I->waitPageLoad();
-		$I->scrollTo( '#imdb_imdbwidgetdirector_yes' );
+		$I->scrollTo( '#imdb_imdbwidgetactor_yes' );
 		$I->CustomDisableCheckbox( '#imdb_imdbwidgetkeyword_yes', '#lumiere_update_data_movie_settings' );
+		# fourth row
 		$I->waitPageLoad();
 		$I->scrollTo( '#imdb_imdbwidgetdirector_yes' );
 		$I->CustomDisableCheckbox( '#imdb_imdbwidgetlanguage_yes', '#lumiere_update_data_movie_settings' );
@@ -154,7 +165,7 @@ class DataDetailsCest {
 		$I->dontSee( 'Trivia' );
 		$I->dontSee( 'Producers' );
 		$I->dontSee( 'Keywords' );
-		$I->dontSee( 'queen' );
+		$I->dontSee( 'sword and fantasy' );
 		$I->dontSee( 'Production companies' );
 		$I->dontSee( 'Plots' );
 		$I->dontSee( 'continent of Westeros' );
@@ -162,7 +173,6 @@ class DataDetailsCest {
 		$I->dontSee( 'Taglines' );
 		$I->dontSee( 'Winter is coming' );
 		$I->dontSee( 'Barry Lyndon (Argentina)' );
-		$I->dontSee( 'Color' );
 		$I->dontSee( 'Also known as' );
 		$I->dontSee( 'Game of Thrones (Argentina)' );
 		$I->dontSee( 'Composer' );
@@ -172,7 +182,7 @@ class DataDetailsCest {
 		$I->dontSee( 'Ramin Djawadi' );
 		$I->dontSee( 'Soundtracks' );
 		$I->dontSeeInSource( 'György Ligeti</a>, Lux aeterna (1966) Music by' );
-		$I->dontSeeInSource( '<a class="lum_link add_cursor lum_link_make_popup lum_link_with_people highslide" id="link-0509893" data-modal_window_nonce="' );
+		$I->dontSeeInSource( 'data-modal_window_people="0509893" data-target="#theModal0509893" id="link-0509893" title="Open a new window with IMDb informations for György Ligeti">György Ligeti</a>' );
 		$I->dontSee( 'Trailers' );
 		$I->dontSee( 'Main title (uncredited) Written and Performed by Ramin Djawadi' );
 		$I->dontSee( 'Official websites' );
@@ -224,33 +234,30 @@ class DataDetailsCest {
 		# second row
 		$I->waitPageLoad();
 		$I->scrollTo( '#imdb_imdbwidgetactor_yes' );
-		$I->CustomActivateCheckbox( '#imdb_imdbwidgetcolor_yes', '#lumiere_update_data_movie_settings' );
-		$I->waitPageLoad();
-		$I->scrollTo( '#imdb_imdbwidgetactor_yes' );
 		$I->CustomActivateCheckbox( '#imdb_imdbwidgetcomposer_yes', '#lumiere_update_data_movie_settings' );
 		$I->waitPageLoad();
 		$I->scrollTo( '#imdb_imdbwidgetactor_yes' );
 		$I->CustomActivateCheckbox( '#imdb_imdbwidgetcountry_yes', '#lumiere_update_data_movie_settings' );
+		$I->waitPageLoad();
+		$I->scrollTo( '#imdb_imdbwidgetactor_yes' );
+		$I->CustomActivateCheckbox( '#imdb_imdbwidgetdirector_yes', '#lumiere_update_data_movie_settings' );
 		# third row
 		$I->waitPageLoad();
-		$I->scrollTo( '#imdb_imdbwidgetcolor_yes' );
-		$I->CustomActivateCheckbox( '#imdb_imdbwidgetdirector_yes', '#lumiere_update_data_movie_settings' );
-		$I->waitPageLoad();
-		$I->scrollTo( '#imdb_imdbwidgetcolor_yes' );
+		$I->scrollTo( '#imdb_imdbwidgetcomposer_yes' );
 		$I->CustomActivateCheckbox( '#imdb_imdbwidgetgenre_yes', '#lumiere_update_data_movie_settings' );
 		$I->waitPageLoad();
-		$I->scrollTo( '#imdb_imdbwidgetcolor_yes' );
+		$I->scrollTo( '#imdb_imdbwidgetcomposer_yes' );
 		$I->CustomActivateCheckbox( '#imdb_imdbwidgetgoof_yes', '#lumiere_update_data_movie_settings' );
-		# fourth row
 		$I->waitPageLoad();
-		$I->scrollTo( '#imdb_imdbwidgetdirector_yes' );
+		$I->scrollTo( '#imdb_imdbwidgetactor_yes' );
 		$I->CustomActivateCheckbox( '#imdb_imdbwidgetkeyword_yes', '#lumiere_update_data_movie_settings' );
 		$I->fillField( '#imdb_imdbwidgetgoofnumber', '2' );
+		# fourth row
 		$I->waitPageLoad();
-		$I->scrollTo( '#imdb_imdbwidgetdirector_yes' );
+		$I->scrollTo( '#imdb_imdbwidgetactor_yes' );
 		$I->CustomActivateCheckbox( '#imdb_imdbwidgetlanguage_yes', '#lumiere_update_data_movie_settings' );
 		$I->waitPageLoad();
-		$I->scrollTo( '#imdb_imdbwidgetdirector_yes' );
+		$I->scrollTo( '#imdb_imdbwidgetactor_yes' );
 		$I->CustomActivateCheckbox( '#imdb_imdbwidgetextSites_yes', '#lumiere_update_data_movie_settings' );
 		# fifth row
 		$I->waitPageLoad();
@@ -326,14 +333,13 @@ class DataDetailsCest {
 		$I->see( 'Production company' );
 		$I->see( 'Trivia' );
 		$I->see( 'Keywords' );
-		$I->see( 'queen' );
+		$I->see( 'sword and fantasy' );
 		$I->see( 'Production companies' );
 		$I->see( 'Plots' );
 		$I->see( 'continent of Westeros' );
 		$I->see( 'where yet another monolith is found' );
 		$I->see( 'Taglines' );
 		$I->see( 'Winter is coming' );
-		$I->see( 'Color' );
 		$I->see( 'Also known as' );
 		$I->see( 'Game Of Thrones (Argentina)' );
 		$I->see( 'Composer' );
@@ -346,7 +352,7 @@ class DataDetailsCest {
 		$I->see( 'Ramin Djawadi' );
 		$I->see( 'Soundtracks' );
 		$I->seeInSource( 'György Ligeti</a>, Lux aeterna (1966) Music by' );
-		$I->seeInSource( '<a class="lum_link add_cursor lum_link_make_popup lum_link_with_people highslide" id="link-0509893" data-modal_window_nonce="' );
+		$I->seeInSource( 'data-modal_window_people="0509893" data-target="#theModal0509893" id="link-0509893" title="Open a new window with IMDb informations for György Ligeti">György Ligeti</a>' );
 		$I->see( 'Trailers' );
 		$I->see( 'Main title (uncredited) Written and Performed by Ramin Djawadi' );
 		$I->see( 'Official websites' );

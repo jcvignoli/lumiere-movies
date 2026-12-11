@@ -44,7 +44,7 @@ trait AcceptanceTrait {
 			$this->click( "$submit" );
 			$this->comment( "[Action] Checkbox $element was activated, it has been disabled" );
 		} catch ( \PHPUnit_Framework_AssertionFailedError | \NoSuchElementException | \Exception $f ) {
-			$this->comment( "[No Action] Checkbox $element was already disabled" );
+			$this->comment( "[No Action] Checkbox $element was already disabled, exception: " . $f->getMessage() );
 		}
 	}
 

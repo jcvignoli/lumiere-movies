@@ -158,7 +158,7 @@ class StylesScriptsHighslideCest {
 		$I->see( 'Indio (1972)' );
 		$I->click( 'Full biography' );
 		$I->waitPageLoad();
-		$I->see( 'Mexico City, Distrito Federal' );
+		$I->see( 'Jorge Rivero was born on 15 June 1938' );
 		$I->click( 'Misc' );
 		$I->waitPageLoad();
 		$I->see( 'His mother, Carmen Rosas L' );

@@ -105,84 +105,79 @@ class TaxonomyCest {
 	 * @before login
 	 * @example ["director", "composer"]
 	 */
-	public function checkTaxonomyPeopleTemplateSystem( AcceptanceTester $I, \Codeception\Example $example, \Codeception\Module\Cli $shell ) {
+	 public function checkTaxonomyPeopleTemplateSystem( AcceptanceTester $I, \Codeception\Example $example, \Codeception\Module\Cli $shell ) {
+  
+            // Make local connexion                                                                               
+            $shell->runShellCommand( 'touch ' . $I->getCustomBasePath() . '/wp-content/cache/testcodeception.txt' );                                                            
+  
+            $I->wantTo( 'Check if Taxonomy template system works' );                                              
+  
+            $this->maybeEnableTaxonomy( $I );                                                                     
+  
+            // Delete Lumière taxonomy template in theme folder if it exists                                      
+            $I->customThemeFileExistsDelete( self::THEME_NAME . '/taxonomy-lumiere-' . $example[0] . '.php');                                                                                                    
+  
+            // Activate $item in 'what to display'                                                                
+            $I->amOnPage( AcceptanceSettings::LUMIERE_DATA_OPTIONS_DATA_MOVIE_URL );                              
+            $I->scrollTo( '#imdb_imdbwidget' . $example[0] . '_yes', 0, -100 ); 
+            $I->CustomActivateCheckbox( '#imdb_imdbwidget' . $example[0] . '_yes', '#lumiere_update_data_movie_settings' );
+            $I->waitPageLoad();                                                                                   
+  
+            // Activate $item in 'Taxonomy'                                                                       
+            $I->amOnPage( AcceptanceSettings::LUMIERE_DATA_OPTIONS_TAXO_URL );                                    
+            $I->scrollTo( '#imdb_imdbtaxonomy' . $example[0] . '_yes', 0, -100 );                                          
+            $I->CustomActivateCheckbox( '#imdb_imdbtaxonomy' . $example[0] . '_yes', '#lumiere_update_data_movie_settings' );
+            $I->waitPageLoad();                                                                                   
+                                                                                                           
+            // Copy Lumière taxonomy template to theme folder                                                     
+            $I->maybeCopyThemeFile( $example[0] );                                                                
+            $I->amOnPage( AcceptanceSettings::ADMIN_PERMALINK_URL );                                              
+            $I->wait( 2 );                                                                                        
+            $I->amOnPage( AcceptanceSettings::ADMIN_PERMALINK_URL );                                              
+            $I->wait( 2 );                                                                                        
+                                                                                                           
+            // Check that the template has been successfully implemented                                          
+            $I->amOnPage( AcceptanceSettings::TESTING_PAGE_BASE_URL );                                            
+            $I->scrollTo( [ 'id' => 'title_Werewolf1995' ] );                                                     
+            $I->wait( 1 );                                                                                        
+            $I->click( [ 'id' => 'link_taxo_werewolf_en_lumiere_director_tony_zarindast' ] );                     
+            $I->wait( 2 );                                                                                        
+            $I->see( 'Tehran' );                                                                                  
+                                                                                                           
+            // Disable $item in 'what to display'                                                                 
+            $I->amOnPage( AcceptanceSettings::LUMIERE_DATA_OPTIONS_DATA_MOVIE_URL );                              
+            $I->scrollTo( '#imdb_imdbwidget' . $example[0] . '_yes', 0, -100 );                                            
+            $I->CustomDisableCheckbox( '#imdb_imdbwidget' . $example[0] . '_yes', '#lumiere_update_data_movie_settings' );
+            $I->waitPageLoad();                                                                                   
+            $I->amOnPage( AcceptanceSettings::LUMIERE_DATA_OPTIONS_DATA_MOVIE_URL );                              
+            $I->scrollTo( '#taxodetails' );                                                                       
+            $I->CustomDisableCheckbox( '#imdb_imdbwidgetactor_yes', '#lumiere_update_data_movie_settings');
+            $I->waitPageLoad();                                                                                   
+            $I->amOnPage( AcceptanceSettings::LUMIERE_DATA_OPTIONS_DATA_MOVIE_URL );                              
+            $I->scrollTo( '#imdb_imdbwidgetsoundtrack_yes' );                                                     
+            $I->CustomDisableCheckbox( '#imdb_imdbwidgetwriter_yes', '#lumiere_update_data_movie_settings');
+            $I->waitPageLoad();                                                                                   
+                                                                                                           
+            // Check that the template has been successfully removed                                              
+            $I->amOnPage( AcceptanceSettings::TESTING_PAGE_BASE_URL );                                            
+            $I->dontSee( 'Director:' );                                                                           
+                                                                                                           
+            // Re-activate $item in 'what to display'                                                             
+            $I->amOnPage( AcceptanceSettings::LUMIERE_DATA_OPTIONS_DATA_MOVIE_URL );                              
+            $I->scrollTo( '#imdb_imdbwidget' . $example[0] . '_yes', 0, -100 );                                         
+            $I->CustomActivateCheckbox( '#imdb_imdbwidget' . $example[0] . '_yes', '#lumiere_update_data_movie_settings' );
+            $I->waitPageLoad();                                                                                   
+            $I->amOnPage( AcceptanceSettings::LUMIERE_DATA_OPTIONS_DATA_MOVIE_URL );                              
+            $I->scrollTo( '#taxodetails' );                                                                       
+            $I->CustomActivateCheckbox( '#imdb_imdbwidgetactor_yes', '#lumiere_update_data_movie_settings' );
+            $I->waitPageLoad();                                                                                   
+            $I->amOnPage( AcceptanceSettings::LUMIERE_DATA_OPTIONS_DATA_MOVIE_URL );                              
+            $I->scrollTo( '#imdb_imdbwidgetsoundtrack_yes' );                                                     
+            $I->CustomActivateCheckbox( '#imdb_imdbwidgetwriter_yes', '#lumiere_update_data_movie_settings');
+            $I->waitPageLoad();
+  
+        }
 
-		// Make local connexion
-		$shell->runShellCommand( 'touch ' . $I->getCustomBasePath() . '/wp-content/cache/testcodeception.txt' );
-
-		$I->wantTo( 'Check if Taxonomy template system works' );
-
-		$this->maybeEnableTaxonomy( $I );
-
-		// Delete Lumière taxonomy template in theme folder if it exists
-		$I->customThemeFileExistsDelete( self::THEME_NAME . '/taxonomy-lumiere-' . $example[0] . '.php' );
-
-		// Activate $item in 'what to display'
-		$I->amOnPage( AcceptanceSettings::LUMIERE_DATA_OPTIONS_DATA_MOVIE_URL );
-		$I->scrollTo( '#imdb_imdbwidget' . $example[1] . '_yes' );
-		/*	Conditional checkbox activation (in _support/AcceptanceTrait.php)
-			Avoid to throw error if untrue, normal behaviour of codeception
-			If $element is disabled, check it and then click $submit (form) */
-		$I->CustomActivateCheckbox( '#imdb_imdbwidget' . $example[0] . '_yes', '#lumiere_update_data_movie_settings' );
-
-		// Activate $item in 'Taxonomy'
-		$I->amOnPage( AcceptanceSettings::LUMIERE_DATA_OPTIONS_TAXO_URL );
-		$I->scrollTo( '#imdb_imdbtaxonomy' . $example[1] . '_yes' );
-		/*	Conditional checkbox activation (in _support/AcceptanceTrait.php)
-			Avoid to throw error if untrue, normal behaviour of codeception
-			If $element is disabled, check it and then click $submit (form) */
-		$I->CustomActivateCheckbox( '#imdb_imdbtaxonomy' . $example[0] . '_yes', '#lumiere_update_data_movie_settings' );
-		/*	Conditional click to copy if the theme is found (in _support/AcceptanceTrait.php)
-			Avoid to throw error if untrue, normal behaviour of codeception
-			If $element is disabled, check it and then click $submit (form) */
-
-		// Copy Lumière taxonomy template to theme folder
-		$I->maybeCopyThemeFile( $example[0] );
-		$I->amOnPage( AcceptanceSettings::ADMIN_PERMALINK_URL );
-		$I->wait( 2 );
-		$I->amOnPage( AcceptanceSettings::ADMIN_PERMALINK_URL );
-		$I->wait( 2 );
-
-		// Check that the template has been successfully implemented
-		$I->amOnPage( AcceptanceSettings::TESTING_PAGE_BASE_URL );
-		$I->scrollTo( [ 'id' => 'title_Werewolf1995' ] );
-		$I->wait( 1 );
-		$I->click( 'Tony Zarindast' );
-		$I->wait( 2 );
-		$I->see( 'Tehran' );
-
-		// Disable $item in 'what to display'
-		$I->amOnPage( AcceptanceSettings::LUMIERE_DATA_OPTIONS_DATA_MOVIE_URL );
-		$I->scrollTo( '#imdb_imdbwidget' . $example[1] . '_yes' );
-		$I->CustomDisableCheckbox( '#imdb_imdbwidget' . $example[0] . '_yes', '#lumiere_update_data_movie_settings' );
-		$I->amOnPage( AcceptanceSettings::LUMIERE_DATA_OPTIONS_DATA_MOVIE_URL );
-		$I->scrollTo( '#taxodetails' );
-		$I->CustomDisableCheckbox( '#imdb_imdbwidgetactor_yes', '#lumiere_update_data_movie_settings' );
-		$I->waitPageLoad();
-		$I->amOnPage( AcceptanceSettings::LUMIERE_DATA_OPTIONS_DATA_MOVIE_URL );
-		$I->scrollTo( '#imdb_imdbwidgetsoundtrack_yes' );
-		$I->CustomDisableCheckbox( '#imdb_imdbwidgetwriter_yes', '#lumiere_update_data_movie_settings' );
-
-		// Check that the template has been successfully removed
-		$I->amOnPage( AcceptanceSettings::TESTING_PAGE_BASE_URL );
-		$I->dontSee( 'Director:' );
-
-		// Re-activate $item in 'what to display'
-		$I->amOnPage( AcceptanceSettings::LUMIERE_DATA_OPTIONS_DATA_MOVIE_URL );
-		$I->scrollTo( '#imdb_imdbwidget' . $example[1] . '_yes' );
-		/*	Conditional checkbox activation (in _support/AcceptanceTrait.php)
-			Avoid to throw error if untrue, normal behaviour of codeception
-			If $element is disabled, check it and then click $submit (form) */
-		$I->CustomActivateCheckbox( '#imdb_imdbwidget' . $example[0] . '_yes', '#lumiere_update_data_movie_settings' );
-		$I->amOnPage( AcceptanceSettings::LUMIERE_DATA_OPTIONS_DATA_MOVIE_URL );
-		$I->scrollTo( '#taxodetails' );
-		$I->CustomActivateCheckbox( '#imdb_imdbwidgetactor_yes', '#lumiere_update_data_movie_settings' );
-		$I->waitPageLoad();
-		$I->amOnPage( AcceptanceSettings::LUMIERE_DATA_OPTIONS_DATA_MOVIE_URL );
-		$I->scrollTo( '#imdb_imdbwidgetsoundtrack_yes' );
-		$I->CustomActivateCheckbox( '#imdb_imdbwidgetwriter_yes', '#lumiere_update_data_movie_settings' );
-
-	}
 
 	/**
 	 * Make sure we have a template for genre

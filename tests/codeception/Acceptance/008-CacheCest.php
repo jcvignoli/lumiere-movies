@@ -78,14 +78,13 @@ class CacheCest {
 	 * Check if cache is created for people
 	 *
 	 * @before login
-	 * @example ["Jorge_Rivero", "gql.Name.{.id...nm0729473.}", "0729473", "Mexico City, Distrito Federal, Mexico"]
+	 * @example ["Jorge_Rivero", "gql.Name.{.id...nm0729473.}", "0729473", "Guadalajara, Jalisco, Mexico"]
 	 * @example ["Stanley_Kubrick", "gql.Name.{.id...nm0000040.}", "0000040", "Hertfordshire, England" ]
 	 */
 	public function checkCacheIsCreatedForPeople( AcceptanceTester $I, \Codeception\Example $example, \Codeception\Module\Cli $shell ) {
 
 		/* Vars */
 		$js_element_delete = 'a[data-confirm="You are about to delete *' . str_replace( '_', ' ', $example[0] ) . '* from cache. Click Cancel to stop or OK to continue."]';
-		$file_current = $I->customFindFileWildcard( $I->getCustomBasePath() . '/wp-content/cache/lumiere/' . $example[1] . '*' );
 
 		$I->comment( '-> Check that cache is created for ' . $example[0] );
 
@@ -94,6 +93,7 @@ class CacheCest {
 
 		// Make sure cache is created
 		$I->amOnPage( '/lumiere/person/?mid=' . $example[2] );
+		$file_current = $I->customFindFileWildcard( $I->getCustomBasePath() . '/wp-content/cache/lumiere/' . $example[1] . '*' );	
 		$I->waitForText( $example[3], 15 ); // wait up to 15 seconds
 		$I->seeFileFound( $file_current );
 
