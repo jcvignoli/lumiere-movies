@@ -212,7 +212,7 @@ class UninstallCest {
 		$I->scrollTo( '#deactivate-lumiere-movies' );
 		$I->executeJS( "return jQuery('#deactivate-lumiere-movies').get(0).click()" );
 		$I->wait( 2 );
-		$I->acceptPopup(); # Are you sure you want to remove the plugin?
+		$I->acceptPopup(); // Are you sure you want to remove the plugin?
 	}
 
 	/**
@@ -224,7 +224,8 @@ class UninstallCest {
 		$I->scrollTo( '#delete-lumiere-movies' );
 		$I->executeJS( "return jQuery('#delete-lumiere-movies').get(0).click()" );
 		$I->wait( 2 );
-		$I->acceptPopup(); # Are you sure you want to remove the plugin?
+		$I->acceptPopup(); // Are you sure you want to remove the plugin?
+		$I->waitPageLoad( 30 ); // this avoids the uninstall to fails
 		$I->comment( Helper\Color::set( '**Lumière plugin deleted**', 'italic+bold+cyan' ) );
 	}
 }

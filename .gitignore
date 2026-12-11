@@ -8,5 +8,6 @@ src/*vendor*
 *.vscode*
 *.env*
 .todo
+agy
 package-lock.json
 composer.lock
