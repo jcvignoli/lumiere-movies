@@ -472,5 +472,96 @@ if ( ! isset( $GLOBALS['wp_filesystem'] ) ) {
 		public function is_writable( $path ) { return true; }
 		public function is_readable( $path ) { return true; }
 		public function chmod( $path, $mode ) { return true; }
+		public function is_file( $path ) { return false; }
+		public function put_contents( $file, $contents ) { return true; }
+		public function dirlist( $path ) { return []; }
+		public function delete( $file, $recursive = false ) { return true; }
 	};
+}
+
+if ( ! function_exists( 'wp_slash' ) ) {
+	function wp_slash( $value ) {
+		return is_string( $value ) ? addslashes( $value ) : $value;
+	}
+}
+
+if ( ! function_exists( 'sanitize_file_name' ) ) {
+	function sanitize_file_name( $filename ) {
+		$sanitized = preg_replace( '/[^A-Za-z0-9._+&;#-]/', '', (string) $filename );
+		return $sanitized ?? '';
+	}
+}
+
+if ( ! function_exists( 'check_admin_referer' ) ) {
+	function check_admin_referer( $action = -1, $query_arg = '_wpnonce' ) {
+		$nonce = $_REQUEST[ $query_arg ] ?? ( $_POST[ $query_arg ] ?? '' );
+		if ( ( ( $GLOBALS['wp_nonces'] ?? [] )[ $nonce ] ?? null ) !== $action ) {
+			wp_die( 'Invalid nonce' );
+		}
+		return 1;
+	}
+}
+
+if ( ! function_exists( 'wp_kses' ) ) {
+	function wp_kses( $string, $allowed_html ) {
+		return (string) $string;
+	}
+}
+
+if ( ! function_exists( 'get_query_var' ) ) {
+	function get_query_var( $query_var, $default = '' ) {
+		return ( $GLOBALS['wp_query_vars'] ?? [] )[ $query_var ] ?? $default;
+	}
+}
+
+if ( ! function_exists( 'has_filter' ) ) {
+	function has_filter( $hook_name, $callback = false ) {
+		return ( $GLOBALS['wp_filters'] ?? [] )[ $hook_name ] ?? false;
+	}
+}
+
+if ( ! function_exists( 'add_rewrite_rule' ) ) {
+	function add_rewrite_rule( $regex, $query, $after = 'bottom' ) {
+		if ( ! isset( $GLOBALS['wp_rewrite_rules_added'] ) ) {
+			$GLOBALS['wp_rewrite_rules_added'] = [];
+		}
+		$GLOBALS['wp_rewrite_rules_added'][ $regex ] = [
+			'query' => $query,
+			'after' => $after,
+		];
+	}
+}
+
+if ( ! function_exists( 'flush_rewrite_rules' ) ) {
+	function flush_rewrite_rules( $hard = true ) {
+		$GLOBALS['wp_rewrite_flushed'] = true;
+	}
+}
+
+if ( ! class_exists( 'WP_Rewrite' ) ) {
+	class WP_Rewrite {
+		public array $rules = [];
+	}
+}
+
+if ( ! function_exists( 'wp_get_referer' ) ) {
+	function wp_get_referer() {
+		return $GLOBALS['wp_referer'] ?? false;
+	}
+}
+
+if ( ! function_exists( 'admin_url' ) ) {
+	function admin_url( $path = '', $scheme = 'admin' ) {
+		return 'https://example.org/wp-admin/' . ltrim( (string) $path, '/' );
+	}
+}
+
+if ( ! function_exists( 'add_query_arg' ) ) {
+	function add_query_arg( $args, $url = '' ) {
+		if ( is_array( $args ) ) {
+			$query = http_build_query( $args );
+			return $query !== '' ? $url . '?' . $query : $url;
+		}
+		return $url;
+	}
 }
