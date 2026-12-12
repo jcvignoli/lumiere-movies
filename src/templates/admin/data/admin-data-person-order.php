@@ -55,13 +55,13 @@ $lumiere_perso_list = Get_Options_Person::get_all_person_fields();
 				<select id="person_order" name="person_order[]" class="person_order" size="<?php echo ( count( $lumiere_calling_class->settings->get_person_option( 'order' ) ) / 2 ); ?>" multiple><?php
 
 				foreach ( $lumiere_calling_class->settings->get_person_option( 'order' ) as $lumiere_key => $lumiere_value ) {
-					// Do not use unactivated functions. Those methods do not exists in \IMDB\Name, but exist as modules.
-					if ( in_array( $lumiere_key, Get_Options_Person::LUM_DATA_PERSON_NO_METHOD, true ) ) {
+					// Skip items that have no display module (keep 'title' and 'pic' so they are not dropped on save).
+					if ( in_array( $lumiere_key, [ 'birthname', 'name' ], true ) ) {
 						continue;
 					}
 					echo "\n\t\t\t\t<option value='" . esc_attr( $lumiere_key ) . "'";
 
-					if ( $lumiere_calling_class->settings->get_person_option( 'activated' )[ $lumiere_key . '_active' ] !== '1' ) {
+					if ( ( $lumiere_calling_class->settings->get_person_option( 'activated' )[ $lumiere_key . '_active' ] ?? '0' ) !== '1' ) {
 						echo ' label="' . esc_attr( $lumiere_key ) . ' (' . esc_html__( 'unactivated', 'lumiere-movies' ) . ')">' . esc_html( $lumiere_key );
 					} else {
 						echo ' label="' . esc_attr( $lumiere_perso_list [ $lumiere_key ] ?? '' ) . '">' . esc_html( $lumiere_key );

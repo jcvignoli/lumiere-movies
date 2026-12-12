@@ -21,6 +21,10 @@ require_once plugin_dir_path( __FILE__ ) . 'vendor/autoload.php';
 use Lumiere\Config\Get_Options;
 use Lumiere\Config\Get_Options_Movie;
 use Lumiere\Config\Get_Options_Person;
+use Lumiere\Config\Options\Admin_Options;
+use Lumiere\Config\Options\Cache_Options;
+use Lumiere\Config\Options\Movie_Options;
+use Lumiere\Config\Options\Person_Options;
 use Lumiere\Plugins\Logger;
 use Lumiere\Tools\Data;
 use Lumiere\Tools\Files;
@@ -31,10 +35,6 @@ use Lumiere\Tools\Files;
  * Custom metadatas (Settings::define_lum_all_type_search() and '_lum_autotitle_perpost') are not removed, even if imdbkeepsettings is set
  *
  * @since 4.0 option properties can be null and construct is different.
- * @phpstan-import-type OPTIONS_ADMIN from \Lumiere\Config\Settings
- * @phpstan-import-type OPTIONS_CACHE from \Lumiere\Config\Settings
- * @phpstan-import-type OPTIONS_DATA_MOVIE from \Lumiere\Config\Settings_Movie
- * @phpstan-import-type OPTIONS_DATA_PERSON from \Lumiere\Config\Settings_Person
  */
 final class Uninstall {
 
@@ -45,27 +45,23 @@ final class Uninstall {
 
 	/**
 	 * Admin options
-	 * @phpstan-var null|OPTIONS_ADMIN
 	 */
-	private ?array $imdb_admin_values;
+	private ?Admin_Options $imdb_admin_values;
 
 	/**
 	 * Data movie options
-	 * @phpstan-var null|OPTIONS_DATA_MOVIE
 	 */
-	private ?array $imdb_data_values;
+	private ?Movie_Options $imdb_data_values;
 
 	/**
 	 * Data options
-	 * @phpstan-var null|OPTIONS_DATA_PERSON
 	 */
-	private ?array $imdb_data_person_values;
+	private ?Person_Options $imdb_data_person_values;
 
 	/**
 	 * Cache options
-	 * @phpstan-var null|OPTIONS_CACHE
 	 */
-	private ?array $imdb_cache_values;
+	private ?Cache_Options $imdb_cache_values;
 
 	/**
 	 * Constructor
@@ -73,10 +69,15 @@ final class Uninstall {
 	public function __construct(
 		private Logger $logger = new Logger( 'uninstallClass', false )
 	) {
-		$this->imdb_admin_values = get_option( Get_Options::get_admin_tablename(), null );
-		$this->imdb_data_values = get_option( Get_Options_Movie::get_data_tablename(), null );
-		$this->imdb_data_person_values = get_option( Get_Options_Person::get_data_person_tablename(), null );
-		$this->imdb_cache_values = get_option( Get_Options::get_cache_tablename(), null );
+		$admin_raw = get_option( Get_Options::get_admin_tablename(), null );
+		$data_raw = get_option( Get_Options_Movie::get_data_tablename(), null );
+		$person_raw = get_option( Get_Options_Person::get_data_person_tablename(), null );
+		$cache_raw = get_option( Get_Options::get_cache_tablename(), null );
+
+		$this->imdb_admin_values = is_array( $admin_raw ) ? Admin_Options::from_array( $admin_raw ) : null;
+		$this->imdb_data_values = is_array( $data_raw ) ? Movie_Options::from_array( $data_raw ) : null;
+		$this->imdb_data_person_values = is_array( $person_raw ) ? Person_Options::from_array( $person_raw ) : null;
+		$this->imdb_cache_values = is_array( $cache_raw ) ? Cache_Options::from_array( $cache_raw ) : null;
 	}
 
 	/**
@@ -101,7 +102,7 @@ final class Uninstall {
 
 		// Keep the settings, exit at this point if 'imdbkeepsettings' is selected.
 		if (
-			array_key_exists( 'imdbkeepsettings', $this->imdb_admin_values )
+			isset( $this->imdb_admin_values['imdbkeepsettings'] )
 			&& ( $this->imdb_admin_values['imdbkeepsettings'] === '1' )
 		) {
 			$this->logger->info( '[uninstall] Lumière uninstall: keep settings selected, process finished.' );
@@ -163,7 +164,7 @@ final class Uninstall {
 			return;
 		}
 
-		foreach ( Data::lumiere_array_key_exists_wildcard( $this->imdb_data_values, 'imdbtaxonomy*', 'key-value' ) as $key => $value ) {
+		foreach ( Data::lumiere_array_key_exists_wildcard( $this->imdb_data_values->to_array(), 'imdbtaxonomy*', 'key-value' ) as $key => $value ) {
 
 			$raw_taxonomy = str_replace( 'imdbtaxonomy', '', $this->imdb_admin_values['imdburlstringtaxo'] . (string) $key );
 			$filter_taxonomy = strtolower( $raw_taxonomy );

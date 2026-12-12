@@ -17,6 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use Lumiere\Config\Get_Options;
+use Lumiere\Config\Options\Cache_Options;
 use Lumiere\Admin\Cache\Cache_Files_Management;
 use Lumiere\Admin\Copy_Templates\Auto_Update_Theme;
 use Lumiere\Plugins\Logger;
@@ -27,8 +28,6 @@ use Lumiere\Updates;
  *
  * @see \Lumiere\Core This class is called in a hook
  * @since 4.0 add/remove cache cron moved from class cache to here
- *
- * @phpstan-import-type OPTIONS_CACHE from \Lumiere\Config\Settings
  */
 final class Cron {
 
@@ -38,10 +37,9 @@ final class Cron {
 	public const CACHE_DAYS_AUTO_REFRESH_ROUND = 1209600; // 14 * 24 * 60 * 60
 
 	/**
-	 * @var array<string, string>
-	 * @phpstan-var OPTIONS_CACHE
+	 * Cache options DTO.
 	 */
-	private array $imdb_cache_values;
+	private Cache_Options $imdb_cache_values;
 
 	/**
 	 * Return the default suggested privacy policy content.
@@ -52,7 +50,8 @@ final class Cron {
 		private Logger $logger = new Logger( 'cronClass' ),
 	) {
 
-		$this->imdb_cache_values = get_option( Get_Options::get_cache_tablename() );
+		$raw_cache = get_option( Get_Options::get_cache_tablename(), [] );
+		$this->imdb_cache_values = Cache_Options::from_array( is_array( $raw_cache ) ? $raw_cache : [] );
 	}
 
 	/**

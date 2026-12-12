@@ -284,7 +284,7 @@ final class Save_Options extends Save_Helper {
 			}
 		}
 
-		update_option( Get_Options::get_admin_tablename(), $imdb_admin_values );
+		$this->settings->update_admin_options( $imdb_admin_values );
 
 		set_transient( 'notice_lumiere_msg', 'options_updated', 30 );
 		if ( $get_referer !== false && wp_safe_redirect( esc_url_raw( $get_referer ) ) ) {
@@ -354,7 +354,7 @@ final class Save_Options extends Save_Helper {
 			}
 		}
 
-		update_option( Get_Options::get_cache_tablename(), $imdb_cache_values );
+		$this->settings->update_cache_options( $imdb_cache_values );
 
 		set_transient( 'notice_lumiere_msg', 'options_updated', 30 );
 
@@ -568,7 +568,7 @@ final class Save_Options extends Save_Helper {
 			}
 		}
 
-		update_option( Get_Options_Movie::get_data_tablename(), $imdb_data_values );
+		$this->settings->update_movie_options( $imdb_data_values );
 
 		/**
 		 * New custom pages need a flush rewrite rules to make sure taxonomy pages are available.
@@ -626,24 +626,33 @@ final class Save_Options extends Save_Helper {
 			if ( str_contains( $key, '_active' ) ) {
 				$key_san = sanitize_key( $key );
 				$val_san = is_string( $post_value ) ? strval( absint( $post_value ) ) : '';
-				$imdb_data_person_values['activated'][ $key_san ] = $val_san;
+				$imdb_data_person_values->activated[ $key_san ] = $val_san;
 			} elseif ( str_contains( $key, '_number' ) ) {
 				$key_san = sanitize_key( $key );
 				$val_san = is_string( $post_value ) ? sanitize_text_field( $post_value ) : '';
-				$imdb_data_person_values['number'][ $key_san ] = $val_san;
+				$imdb_data_person_values->number[ $key_san ] = $val_san;
 			} elseif ( $key === 'person_order' && is_array( $post_value ) ) {
 				$post_value_san = map_deep( $post_value, 'sanitize_key' );
-				$key_final = 'order';
+				$existing_order = $imdb_data_person_values->order;
 				$val_final = [];
-				foreach ( $post_value_san as $val_array_key => $val_array_value ) {
-					// use the row number as value; add one since it's supposed to start at 1 in Settings.
-					$val_final[ $val_array_value ] = strval( $val_array_key + 1 );
+				$position = 1;
+				foreach ( $post_value_san as $val_array_value ) {
+					// Use the row number as value; start at 1 as expected by Settings.
+					$val_final[ $val_array_value ] = strval( $position );
+					$position++;
 				}
-				$imdb_data_person_values[ $key_final ] = $val_final;
+				// Preserve hidden order keys (e.g. birthname, name, or omitted modules) so they are never wiped out.
+				foreach ( array_keys( $existing_order ) as $existing_key ) {
+					if ( ! isset( $val_final[ $existing_key ] ) ) {
+						$val_final[ $existing_key ] = strval( $position );
+						$position++;
+					}
+				}
+				$imdb_data_person_values->order = $val_final;
 			}
 		}
 
-		update_option( Get_Options_Person::get_data_person_tablename(), $imdb_data_person_values );
+		$this->settings->update_person_options( $imdb_data_person_values );
 
 		if ( $get_referer !== false && wp_safe_redirect( $get_referer ) ) {
 			set_transient( 'notice_lumiere_msg', 'options_updated', 30 );

@@ -17,6 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use Lumiere\Config\Get_Options;
+use Lumiere\Config\Options\Admin_Options;
 use Lumiere\Plugins\Logger;
 use Exception;
 use WP_Query;
@@ -26,15 +27,13 @@ use WP_Query;
  * 1/ Taxonomy terms are made available
  * 2/ Once taxonomy is registered, by visiting a post/page the terms are saved in db
  * 2/ URL based on taxonomy  Taxonomy Pages names are added to the database
- *
- * @phpstan-import-type OPTIONS_ADMIN from \Lumiere\Config\Settings
  */
 final class Taxonomy {
 
 	/**
-	 * @phpstan-var OPTIONS_ADMIN $imdb_admin_values
+	 * Admin options DTO.
 	 */
-	private array $imdb_admin_values;
+	private Admin_Options $imdb_admin_values;
 
 	/**
 	 * Constructor
@@ -45,7 +44,8 @@ final class Taxonomy {
 		private string $action = '',
 		private ?Logger $logger = new Logger( 'Taxonomy' ), // Can be null for certain functions that execute early.
 	) {
-		$this->imdb_admin_values = get_option( Get_Options::get_admin_tablename(), [] );
+		$raw_admin = get_option( Get_Options::get_admin_tablename(), [] );
+		$this->imdb_admin_values = Admin_Options::from_array( is_array( $raw_admin ) ? $raw_admin : [] );
 	}
 
 	/**

@@ -67,7 +67,6 @@ final class Lumiere_Update_File_21 extends \Lumiere\Updates {
 		/** ------------------------- Editing part (beginning) --------------
 		 */
 
-		/** @var array<string, string> $imdb_data_options Reinitialize the var that is not certain */
 		$imdb_data_options = $this->settings->get_movie_options();
 
 		/**
@@ -124,7 +123,6 @@ final class Lumiere_Update_File_21 extends \Lumiere\Updates {
 		}
 		// Update imdbwidgetorder officialsites to extSites
 		$order_value = $imdb_data_options['imdbwidgetorder'] ?? false;
-		/** @phpstan-ignore offsetAccess.nonOffsetAccessible, isset.offset, booleanAnd.alwaysFalse */
 		$order_value['extSites'] = $order_value !== false && isset( $order_value['officialsites'] ) ? $order_value['officialsites'] : false;
 		unset( $order_value['officialsites'] );
 		if ( true === $this->lumiere_update_options( Get_Options_Movie::get_data_tablename(), 'imdbwidgetorder', $order_value ) ) {
@@ -156,7 +154,6 @@ final class Lumiere_Update_File_21 extends \Lumiere\Updates {
 		}
 		// Update imdbwidgetorder creator to cinematographer
 		$order_value = $imdb_data_options['imdbwidgetorder'] ?? false;
-		/** @phpstan-ignore offsetAccess.nonOffsetAccessible, isset.offset, booleanAnd.alwaysFalse */
 		$order_value['cinematographer'] = $order_value !== false && isset( $order_value['creator'] ) ? $order_value['creator'] : '18';
 		unset( $order_value['creator'] );
 		if ( $order_value !== false && true === $this->lumiere_update_options( Get_Options_Movie::get_data_tablename(), 'imdbwidgetorder', $order_value ) ) {
@@ -205,7 +202,6 @@ final class Lumiere_Update_File_21 extends \Lumiere\Updates {
 		}
 		// Create imdbwidgetorder with trivia if doesn't exist (it shouldn't)
 		$order_value = $imdb_data_options['imdbwidgetorder'] ?? false;
-		/** @phpstan-ignore offsetAccess.nonOffsetAccessible, isset.offset, booleanAnd.alwaysFalse */
 		$order_value['cinematographer'] = $order_value !== false && isset( $order_value['trivia'] ) ? $order_value['trivia'] : '27';
 		if ( $order_value !== false && true === $this->lumiere_update_options( Get_Options_Movie::get_data_tablename(), 'imdbwidgetorder', $order_value ) ) {
 			$text = 'Lumière option imdbwidgetorder (trivia) successfully updated.';

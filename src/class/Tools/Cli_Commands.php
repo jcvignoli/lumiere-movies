@@ -21,6 +21,7 @@ use Lumiere\Admin\Copy_Templates\Copy_Theme;
 use Lumiere\Admin\Crons\Cron;
 use Lumiere\Enums\Item_Type;
 use Lumiere\Config\Get_Options;
+use Lumiere\Config\Options\Admin_Options;
 use Lumiere\Config\Get_Options_Movie;
 use Lumiere\Config\Get_Options_Person;
 use WP_CLI;
@@ -36,10 +37,6 @@ use ReflectionMethod;
  *
  * @since 4.1.2
  * @see \WP_CLI the wp-cli methods
- * @phpstan-import-type OPTIONS_ADMIN from \Lumiere\Config\Settings
- * @phpstan-import-type OPTIONS_CACHE from \Lumiere\Config\Settings
- * @phpstan-import-type OPTIONS_DATA_MOVIE from \Lumiere\Config\Settings_Movie
- * @phpstan-import-type OPTIONS_DATA_PERSON from \Lumiere\Config\Settings_Person
  */
 final class Cli_Commands {
 
@@ -49,18 +46,16 @@ final class Cli_Commands {
 	use Files;
 
 	/**
-	 * Admin options vars
-	 * @var array<string, mixed>
-	 * @phpstan-var OPTIONS_ADMIN $imdb_admin_values
+	 * Admin options DTO.
 	 */
-	private array $imdb_admin_values;
+	private Admin_Options $imdb_admin_values;
 
 	/**
 	 * Constructor
 	 */
 	public function __construct() {
 		$admin_options = get_option( Get_Options::get_admin_tablename(), [] );
-		$this->imdb_admin_values = is_array( $admin_options ) ? $admin_options : [];
+		$this->imdb_admin_values = Admin_Options::from_array( is_array( $admin_options ) ? $admin_options : [] );
 	}
 
 	/**

@@ -29,7 +29,6 @@ use Lumiere\Tools\Files;
  * Calling all actions and filters
  * Hooks for automatic and manual updates and cron_exec_once are available in Hooks_Updates class
  *
- * @phpstan-import-type OPTIONS_ADMIN from \Lumiere\Config\Settings
  * @since 4.1.2 WP Cli commands compatible
  * @since 4.6.1 Moved update-related hooks to a parent class Hooks_Updates
  */
@@ -128,8 +127,6 @@ final class Core extends \Lumiere\Hooks_Updates {
 
 			/**
 			 * Get options.
-			 *
-			 * @psalm-var OPTIONS_ADMIN $imdb_admin_values
 			 */
 			$imdb_admin_values = $this->settings->get_admin_options();
 

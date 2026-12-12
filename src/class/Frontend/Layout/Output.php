@@ -16,11 +16,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	wp_die( 'Lumière Movies: You can not call directly this page' );
 }
 
+use Lumiere\Config\Options\Admin_Options;
+
 /**
  * Layouts
  *
  * @since 4.4 Class created, using methods that were in Front_Parser
- * @phpstan-import-type OPTIONS_ADMIN from \Lumiere\Config\Settings
  */
 class Output {
 
@@ -85,13 +86,12 @@ class Output {
 	 * Make sure the theme selected in admin options is used
 	 * @see \Lumiere\Frontend\Movie\Movie_Factory::factory_items_methods()
 	 *
-	 * @param string $text The text to be embeded with the layout
-	 * @param string $item The item to transform, such as director, title, etc
-	 * @param array<string, string> $imdb_admin_values
-	 * @phpstan-param OPTIONS_ADMIN $imdb_admin_values
+	 * @param string                             $text              The text to be embeded with the layout
+	 * @param string                             $item              The item to transform, such as director, title, etc
+	 * @param Admin_Options|array<string, mixed> $imdb_admin_values Admin options DTO or array.
 	 * @return string
 	 */
-	public function front_item_wrapper( string $text, string $item, array $imdb_admin_values ): string {
+	public function front_item_wrapper( string $text, string $item, Admin_Options|array $imdb_admin_values ): string {
 
 		$item = sanitize_text_field( $item );
 		$item_caps = strtoupper( $item );
@@ -117,12 +117,11 @@ class Output {
 	 * Make sure the theme selected in admin options is used
 	 * @see \Lumiere\Frontend\Movie\Front_Parser::lum_display_movies_box()
 	 *
-	 * @param array<string, string> $imdb_admin_values
-	 * @phpstan-param OPTIONS_ADMIN $imdb_admin_values
-	 * @param string $text The text to be embeded with the layout
+	 * @param Admin_Options|array<string, mixed> $imdb_admin_values Admin options DTO or array.
+	 * @param string                             $text              The text to be embeded with the layout
 	 * @return string
 	 */
-	public function front_main_wrapper( array $imdb_admin_values, string $text ): string {
+	public function front_main_wrapper( Admin_Options|array $imdb_admin_values, string $text ): string {
 		return "\n\t\t\t\t\t\t\t\t\t<!-- Lumière! movies plugin -->\n\t<div class=\"lum_results_frame lum_results_frame_" . esc_attr( $imdb_admin_values['imdbintotheposttheme'] ) . '">' . wp_kses_post( $text ) . "\n\t</div>\n\t\t\t\t\t\t\t\t\t<!-- /Lumière! movies plugin -->";
 	}
 

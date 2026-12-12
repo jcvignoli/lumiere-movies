@@ -22,14 +22,6 @@ if ( ! defined( 'WPINC' ) ) { // Don't check for Settings class since it's Setti
  * If a new IMDB field is created it will automatically create new fields, be it in database and in the admin panel options
  * IMDB fields are automatically translated if plural
  *
- * @phpstan-type OPTIONS_DATA_PERSON_ORDER array{ order: array{ 'title': numeric-string, 'pic': numeric-string, 'bio': numeric-string, 'nickname': numeric-string, 'spouse': numeric-string, 'children': numeric-string, 'credit': numeric-string, 'news': numeric-string, 'pubinterview': numeric-string, 'pubmovies': numeric-string, 'pubportrayal': numeric-string, 'pubprints': numeric-string, 'quotes': numeric-string, 'trivia': numeric-string, 'trademark': numeric-string, 'award': numeric-string, 'birthname': numeric-string, 'born': numeric-string, 'died': numeric-string, 'name': numeric-string } }
- * @phpstan-type OPTIONS_DATA_PERSON_ACTIVATED array{ activated: array{ title_active: '1', pic_active: '1', bio_active: '0'|'1', nickname_active: '0'|'1', spouse_active?: '0'|'1', children_active?: '0'|'1', credit_active?: '0'|'1', news_active?: '0'|'1', pubinterview_active?: '0'|'1', pubmovies_active?: '0'|'1', pubportrayal_active?: '0'|'1', pubprints_active?: '0'|'1', quotes_active?: '0'|'1', trivia_active?: '0'|'1', trademark_active?: '0'|'1', award_active?: '0'|'1' } }
- * @phpstan-type OPTIONS_DATA_PERSON_NUMBER array{ number: array{award_number: numeric-string, credit_number: numeric-string, news_number: numeric-string, pubinterview_number: numeric-string, pubmovies_number: numeric-string, pubportrayal_number: numeric-string, pubprints_number: numeric-string, quotes_number: numeric-string, trivia_number: numeric-string, trademark_number: numeric-string} }
- *
- * // Final list of options
- * @phpstan-type OPTIONS_DATA_PERSON \Union<OPTIONS_DATA_PERSON_ORDER, OPTIONS_DATA_PERSON_ACTIVATED, OPTIONS_DATA_PERSON_NUMBER>
- * @psalm-type OPTIONS_DATA_PERSON_PSALM OPTIONS_DATA_PERSON_ORDER|OPTIONS_DATA_PERSON_ACTIVATED|OPTIONS_DATA_PERSON_NUMBER
- *
  * @since 4.6 class created
  * @see \Lumiere\Vendor\Imdb\Name Function and constants here are related to data coming from there
  */

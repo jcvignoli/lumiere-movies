@@ -19,6 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Lumiere libraries.
 use Lumiere\Tools\Data;
 use Lumiere\Tools\Files;
+use Lumiere\Config\Options\Admin_Options;
 use Lumiere\Config\Settings_Service;
 
 // Monolog/Psr libraries.
@@ -39,8 +40,6 @@ use Stringable;
  *
  * Handles logging configuration, file streaming, on-screen output,
  * and context processor registration based on plugin settings.
- *
- * @phpstan-import-type OPTIONS_ADMIN from \Lumiere\Config\Settings
  */
 final class Logger extends AbstractLogger {
 
@@ -106,9 +105,8 @@ final class Logger extends AbstractLogger {
 	 * @return void
 	 */
 	private function configure_logger( bool $screen_output, Settings_Service $settings ): void {
-		/** @phpstan-param OPTIONS_ADMIN $admin_options */
 		$admin_options = $settings->get_admin_options();
-		$is_debug_enabled = ( $admin_options['imdbdebug'] ?? '0' ) === '1';
+		$is_debug_enabled = ( $admin_options->imdbdebug ?? '0' ) === '1';
 
 		if ( ! $is_debug_enabled ) {
 			$this->logger->pushHandler( new NullHandler() );
@@ -116,7 +114,9 @@ final class Logger extends AbstractLogger {
 		}
 
 		$this->logger->setTimezone( wp_timezone() );
-		$verbosity = MonologLogger::toMonologLevel( $admin_options['imdbdebuglevel'] );
+		/** @var 'DEBUG'|'INFO'|'NOTICE'|'WARNING'|'ERROR'|'CRITICAL'|'ALERT'|'EMERGENCY' $debug_level */
+		$debug_level = $admin_options->imdbdebuglevel ?? 'DEBUG';
+		$verbosity = MonologLogger::toMonologLevel( $debug_level );
 
 		$this->attach_file_handler( $admin_options, $verbosity );
 
@@ -131,12 +131,11 @@ final class Logger extends AbstractLogger {
 	 * Attaches WebProcessor and IntrospectionProcessor for extra context (URL, line, class, method).
 	 * Falls back to NullHandler if the log file path cannot be created or written to.
 	 *
-	 * @param array<string, string> $admin_options Admin configuration settings.
-	 * @phpstan-param OPTIONS_ADMIN $admin_options
-	 * @param Level                 $verbosity Minimum Monolog logging level threshold.
+	 * @param Admin_Options $admin_options Admin configuration settings.
+	 * @param Level         $verbosity     Minimum Monolog logging level threshold.
 	 * @return void
 	 */
-	private function attach_file_handler( array $admin_options, Level $verbosity ): void {
+	private function attach_file_handler( Admin_Options $admin_options, Level $verbosity ): void {
 		if ( ( $admin_options['imdbdebuglog'] ) !== '1' ) {
 			return;
 		}
@@ -173,13 +172,12 @@ final class Logger extends AbstractLogger {
 	 * Will abort attachment if screen logging is disabled in settings, disallowed by
 	 * $screen_output, or if the current execution context is within an editor screen.
 	 *
-	 * @param array<string, string> $admin_options       Admin configuration settings.
-	 * @phpstan-param OPTIONS_ADMIN $admin_options
-	 * @param Level                 $verbosity     Minimum Monolog logging level threshold.
-	 * @param bool                  $screen_output Flag indicating whether on-screen printing is enabled.
+	 * @param Admin_Options $admin_options Admin configuration settings.
+	 * @param Level         $verbosity     Minimum Monolog logging level threshold.
+	 * @param bool          $screen_output Flag indicating whether on-screen printing is enabled.
 	 * @return void
 	 */
-	private function attach_screen_handler( array $admin_options, Level $verbosity, bool $screen_output ): void {
+	private function attach_screen_handler( Admin_Options $admin_options, Level $verbosity, bool $screen_output ): void {
 		if ( ( $admin_options['imdbdebugscreen'] ) !== '1' || $screen_output === false ) {
 			return;
 		}

@@ -27,8 +27,6 @@ use Lumiere\Config\Settings_Service;
  * Detect if new templates templates are available, or templates should be installed
  * Taxonomy theme pages copy class is called here
  *
- * @phpstan-import-type OPTIONS_ADMIN from \Lumiere\Config\Settings
- * @phpstan-import-type OPTIONS_DATA_MOVIE from \Lumiere\Config\Settings_Movie
  * @since 4.1
  */
 final class Detect_New_Theme {

@@ -22,7 +22,6 @@ use Lumiere\Frontend\Layout\Output;
  * Layouts for Link_Maker system
  *
  * @see \Lumiere\Frontend\Link_Maker\Implement_Link_Maker calling class
- * @phpstan-import-type OPTIONS_ADMIN from \Lumiere\Config\Settings
  * @since 4.5
  * @since 4.6.1 Removed everything about bootstrap_modal() function, taken care in lumiere-bootstrap-links.js
  */

@@ -51,7 +51,7 @@ final class Dataperson extends Admin_Menu {
 		if (
 			$this->settings->get_admin_option( 'imdbdebug' ) !== null && $this->settings->get_admin_option( 'imdbdebug' ) === '1'
 		) {
-			Debug::display_lum_vars( $this->settings->get_person_options(), 'no_var_dump', null );
+			Debug::display_lum_vars( $this->settings->get_person_options()->to_array(), 'no_var_dump', null );
 		}
 
 		// Display submenu

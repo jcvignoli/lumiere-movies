@@ -47,16 +47,6 @@ if ( ! defined( 'LUMIERE_WP_PATH' ) ) {
  * @see \Lumiere\Config\Settings_Movie complement this class
  * @see \Lumiere\Config\Settings_Person complement this class
  * @see \Lumiere\Config\Settings_Popup complement this class
- *
- * @phpstan-type DEBUG_LEVEL 'DEBUG'|'INFO'|'NOTICE'|'WARNING'|'ERROR'|'CRITICAL'|'ALERT'|'EMERGENCY'
- * @phpstan-type OPTIONS_ADMIN array{imdbHowManyUpdates: numeric-string, imdbapiurl: string, imdbautopostwidget: '0'|'1'|string, imdbcoversize: '0'|'1'|string, imdbcoversizewidth: numeric-string, imdbdebug?: '0'|'1'|string, imdbdebuglevel: DEBUG_LEVEL, imdbdebuglog: '0'|'1'|string, imdbdebuglogpath: mixed, imdbdebugscreen:'0'|'1'|string, imdbdelayimdbrequest: string, imdbintotheposttheme: string, imdbirpdisplay: '0'|'1'|string, imdbkeepsettings: '0'|'1'|string, imdblanguage: string, imdblinkingkill: '0'|'1'|string, imdbmaxresults: string, imdbplugindirectory: string, imdbplugindirectory_partial: string, imdbpluginpath: mixed, imdbpopup_modal_window: 'bootstrap'|'highslide'|'classic', imdbpopuplarg: string, imdbpopuplong: string, imdbpopuptheme: string, imdbseriemovies: 'movies'|'series'|'movies+series'|'videogames', imdbtaxonomy: '0'|'1'|string, imdburlpopups: string, imdburlstringtaxo: string, imdbwordpress_bigmenu: '0'|'1'|string, imdbwordpress_tooladminmenu: '0'|'1'|string}
- *
- * @phpstan-type OPTIONS_CACHE array{ 'imdbcacheautorefreshcron': string, 'imdbcachedetailsshort': string, 'imdbcachedir': string, 'imdbcachedir_partial': string, 'imdbcacheexpire': string, 'imdbcachekeepsizeunder': string, 'imdbcachekeepsizeunder_sizelimit': string, 'imdbphotodir': string, 'imdbphotoroot': string, 'imdbusecache': string, 'imdbcachedetailshidden': string}
- *
- * @phpstan-import-type OPTIONS_DATA_MOVIE from \Lumiere\Config\Settings_Movie
- * @psalm-import-type OPTIONS_DATA_MOVIE_PSALM from \Lumiere\Config\Settings_Movie
- * @phpstan-import-type OPTIONS_DATA_PERSON from \Lumiere\Config\Settings_Person
- * @psalm-import-type OPTIONS_DATA_PERSON_PSALM from \Lumiere\Config\Settings_Person
  */
 class Settings extends Settings_Helper {
 
@@ -309,8 +299,7 @@ class Settings extends Settings_Helper {
 	/**
 	 * Return default ADMIN options
 	 *
-	 * @phpstan-return OPTIONS_ADMIN
-	 * @return array<string, string|array<string, string>>
+	 * @return array<string, mixed>
 	 */
 	private function get_default_admin_option(): array {
 
@@ -379,8 +368,7 @@ class Settings extends Settings_Helper {
 	/**
 	 * Return default CACHE options
 	 *
-	 * @phpstan-return OPTIONS_CACHE
-	 * @return array<string, string|array<string, string>>
+	 * @return array<string, string>
 	 */
 	private function get_default_cache_option(): array {
 		return [
@@ -407,9 +395,6 @@ class Settings extends Settings_Helper {
 	 * @see Settings_Helper::get_data_rows_widget() Import 'imdbwidget...' array
 	 * @see Settings_Helper::get_data_rows_imdbwidgetorder() Import 'imdbwidgetorder' array
 	 *
-	 * @phpstan-return OPTIONS_DATA_MOVIE
-	 * @phan-suppress PhanTypeMismatchDeclaredReturn (?undeclared type \Lumiere\OPTIONS_DATA_MOVIE_PSALM)
-	 * @psalm-return OPTIONS_DATA_MOVIE_PSALM
 	 * @return array<string, string|array<string, string>>
 	 */
 	private function get_default_data_movie_option(): array {
@@ -429,9 +414,6 @@ class Settings extends Settings_Helper {
 	 * @see Settings_Helper::get_data_person_activated() Import person activated array
 	 *
 	 * @return array<string, array<string, string>>
-	 * @phpstan-return OPTIONS_DATA_PERSON (use of Union)
-	 * @phan-suppress PhanTypeMismatchDeclaredReturn (?undeclared type \Lumiere\OPTIONS_DATA_MOVIE_PSALM)
-	 * @psalm-return OPTIONS_DATA_PERSON_PSALM
 	 */
 	private function get_default_data_person_option(): array {
 		return [

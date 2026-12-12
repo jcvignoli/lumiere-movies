@@ -17,6 +17,7 @@ if ( ! defined( 'WPINC' ) ) { // Don't check for Lumiere\Config\Settings class, 
 }
 
 use Lumiere\Config\Get_Options;
+use Lumiere\Config\Options\Admin_Options;
 use RecursiveIteratorIterator;
 use RecursiveDirectoryIterator;
 use Exception;
@@ -24,7 +25,6 @@ use Exception;
 /**
  * Trait for files operations
  * @since 4.0.1 Trait created
- * @phpstan-import-type OPTIONS_ADMIN from \Lumiere\Config\Settings
  */
 trait Files {
 
@@ -144,8 +144,7 @@ trait Files {
 	 * Make sure debug log exists and is writable
 	 * Create debug log if it doesn't exist
 	 *
-	 * @param array<string, string> $imdb_admin_values Log file with the full path
-	 * @phpstan-param OPTIONS_ADMIN $imdb_admin_values
+	 * @param Admin_Options|array<string, mixed> $imdb_admin_values Log file with the full path
 	 * @param bool $second_try Whether the function is called a second time
 	 * @return null|string Null if log creation was unsuccessful, Log full path file if successfull
 	 *
@@ -154,7 +153,7 @@ trait Files {
 	 * @since 4.6 Moved from Logger class to here
 	 * @see \Lumiere\Plugins\Logger::set_logger()
 	 */
-	public function maybe_create_log( array $imdb_admin_values, bool $second_try = false ): ?string {
+	public function maybe_create_log( Admin_Options|array $imdb_admin_values, bool $second_try = false ): ?string {
 
 		global $wp_filesystem;
 		$log_file = $imdb_admin_values['imdbdebuglogpath'];

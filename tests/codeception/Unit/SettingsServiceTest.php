@@ -2,6 +2,8 @@
 
 namespace Tests\Unit;
 
+use Lumiere\Config\Options\Admin_Options;
+use Lumiere\Config\Options\Movie_Options;
 use Lumiere\Config\Settings_Service;
 
 class SettingsServiceTest extends \Codeception\Test\Unit {
@@ -15,7 +17,9 @@ class SettingsServiceTest extends \Codeception\Test\Unit {
 		$GLOBALS['wp_options']['lumiere_admin_options'] = $admin_options;
 
 		$service = new Settings_Service();
-		$this->assertEquals( $admin_options, $service->get_admin_options() );
+		$this->assertInstanceOf( Admin_Options::class, $service->get_admin_options() );
+		$this->assertEquals( $admin_options, $service->get_admin_options()->to_array() );
+		$this->assertSame( 'custom-', $service->get_admin_options()->imdburlstringtaxo );
 	}
 
 	public function test_get_admin_option_returns_default(): void {
@@ -43,19 +47,21 @@ class SettingsServiceTest extends \Codeception\Test\Unit {
 	public function test_update_admin_options_updates_db_and_local(): void {
 		$service = new Settings_Service();
 		$new_options = [ 'new_key' => 'new_value' ];
-		
+
 		$service->update_admin_options( $new_options );
-		
-		$this->assertEquals( $new_options, $service->get_admin_options() );
+
+		$this->assertEquals( $new_options, $service->get_admin_options()->to_array() );
 		$this->assertEquals( $new_options, $GLOBALS['wp_options']['lumiere_admin_options'] );
 	}
-	
+
 	public function test_get_movie_options(): void {
 		$movie_options = [ 'imdbwidgetdirector' => '1' ];
 		$GLOBALS['wp_options']['lumiere_data_options'] = $movie_options;
-		
+
 		$service = new Settings_Service();
-		$this->assertEquals( $movie_options, $service->get_movie_options() );
-		$this->assertEquals( '1', $service->get_movie_option('imdbwidgetdirector') );
+		$this->assertInstanceOf( Movie_Options::class, $service->get_movie_options() );
+		$this->assertEquals( $movie_options, $service->get_movie_options()->to_array() );
+		$this->assertSame( '1', $service->get_movie_options()->imdbwidgetdirector );
+		$this->assertEquals( '1', $service->get_movie_option( 'imdbwidgetdirector' ) );
 	}
 }

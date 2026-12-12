@@ -27,15 +27,6 @@ use Lumiere\Tools\Data;
  * Includes functions needed by Settings to build its values
  *
  * @since 4.4 Created
- *
- * @phpstan-type ARRAY_WITHNUMBERS array{imdbwidgetactornumber?: string, imdbwidgetalsoknownumber?: string, imdbwidgetconnectionnumber?: string, imdbwidgetgoofnumber?: string, imdbwidgetplotnumber?: string, imdbwidgetproducernumber?: string, imdbwidgetquotenumber?: string, imdbwidgetsoundtracknumber?: string, imdbwidgettaglinenumber?: string, imdbwidgettrailernumber?: string, imdbwidgettrivianumber?: string, imdbwidgetwriternumber?: string}
- *
- * @phpstan-import-type OPTIONS_DATA_ORDER from \Lumiere\Config\Settings_Movie
- * @phpstan-import-type OPTIONS_DATA_TAXO from \Lumiere\Config\Settings_Movie
- * @phpstan-import-type OPTIONS_DATA_WIDGET from \Lumiere\Config\Settings_Movie
- * @phpstan-import-type OPTIONS_DATA_PERSON_ORDER from \Lumiere\Config\Settings_Person
- * @phpstan-import-type OPTIONS_DATA_PERSON_ACTIVATED from \Lumiere\Config\Settings_Person
- * @phpstan-import-type OPTIONS_DATA_PERSON_NUMBER from \Lumiere\Config\Settings_Person
  */
 class Settings_Helper {
 
@@ -73,7 +64,6 @@ class Settings_Helper {
 	 *
 	 * @param list<string>|null $activated List of taxonomy to activate by default
 	 * @return array<string, string>
-	 * @phpstan-return OPTIONS_DATA_WIDGET
 	 */
 	protected function get_data_rows_taxo( ?array $activated ): array {
 		$taxonomy_keys = [
@@ -88,10 +78,6 @@ class Settings_Helper {
 			}
 			$array_taxonomy[ 'imdbtaxonomy' . $taxonomy_key ] = '0';
 		}
-		/**
-		 * @psalm-var OPTIONS_DATA_WIDGET $array_taxonomy Dunno why psalm needs this
-		 * @phpstan-ignore varTag.nativeType (is not subtype of native type array<non-falsy-string, '0'|'1'>)
-		 */
 		return $array_taxonomy;
 	}
 
@@ -102,7 +88,6 @@ class Settings_Helper {
 	 *
 	 * @param list<string>|null $activated List of taxonomy to activate by default
 	 * @return array<string, string>
-	 * @phpstan-return OPTIONS_DATA_TAXO
 	 */
 	protected function get_data_rows_widget( ?array $activated ): array {
 		$widget_keys = [
@@ -118,7 +103,6 @@ class Settings_Helper {
 			}
 			$array_widget[ 'imdbwidget' . $widget_key ] = '0';
 		}
-		/** @psalm-var OPTIONS_DATA_TAXO $array_widget Dunno why psalm needs this */
 		return $array_widget;
 	}
 
@@ -129,7 +113,6 @@ class Settings_Helper {
 	 * @see Settings::get_default_data_option() Meant to be used there
 	 *
 	 * @return array{imdbwidgetorder:array<string,string>}
-	 * @phpstan-return OPTIONS_DATA_ORDER
 	 */
 	protected function get_data_rows_imdbwidgetorder(): array {
 		$widget_keys = [
@@ -138,7 +121,7 @@ class Settings_Helper {
 			...array_keys( Get_Options_Movie::get_list_items_taxo() ),
 		];
 
-		$array_imdbwidgetorder = [];
+		$array_imdbwidgetorder = [ 'imdbwidgetorder' => [] ];
 		$i = 0;
 
 		// Build an associative array added to 'imdbwidgetorder' column.
@@ -148,19 +131,16 @@ class Settings_Helper {
 		}
 
 		// Reorder by swapping two columns.
-		if ( isset( $array_imdbwidgetorder['imdbwidgetorder'] ) ) {
-			$array_imdbwidgetorder['imdbwidgetorder'] = Data::array_multiassoc_swap_values( $array_imdbwidgetorder['imdbwidgetorder'], 'runtime', 'director' );
-			$array_imdbwidgetorder['imdbwidgetorder'] = Data::array_multiassoc_swap_values( $array_imdbwidgetorder['imdbwidgetorder'], 'alsoknow', 'tagline' );
-			$array_imdbwidgetorder['imdbwidgetorder'] = Data::array_multiassoc_swap_values( $array_imdbwidgetorder['imdbwidgetorder'], 'rating', 'actor' );
-			$array_imdbwidgetorder['imdbwidgetorder'] = Data::array_multiassoc_swap_values( $array_imdbwidgetorder['imdbwidgetorder'], 'connection', 'genre' );
-			$array_imdbwidgetorder['imdbwidgetorder'] = Data::array_multiassoc_swap_values( $array_imdbwidgetorder['imdbwidgetorder'], 'prodCompany', 'alsoknow' );
-			$array_imdbwidgetorder['imdbwidgetorder'] = Data::array_multiassoc_swap_values( $array_imdbwidgetorder['imdbwidgetorder'], 'goof', 'rating' );
-			$array_imdbwidgetorder['imdbwidgetorder'] = Data::array_multiassoc_swap_values( $array_imdbwidgetorder['imdbwidgetorder'], 'plot', 'writer' );
-			$array_imdbwidgetorder['imdbwidgetorder'] = Data::array_multiassoc_swap_values( $array_imdbwidgetorder['imdbwidgetorder'], 'extSites', 'keyword' );
-			$array_imdbwidgetorder['imdbwidgetorder'] = Data::array_multiassoc_swap_values( $array_imdbwidgetorder['imdbwidgetorder'], 'source', 'country' );
-			$array_imdbwidgetorder['imdbwidgetorder'] = Data::array_multiassoc_swap_values( $array_imdbwidgetorder['imdbwidgetorder'], 'color', 'source' );
-		}
-		/** @psalm-var OPTIONS_DATA_ORDER $array_imdbwidgetorder Dunno why psalm needs this */
+		$array_imdbwidgetorder['imdbwidgetorder'] = Data::array_multiassoc_swap_values( $array_imdbwidgetorder['imdbwidgetorder'], 'runtime', 'director' );
+		$array_imdbwidgetorder['imdbwidgetorder'] = Data::array_multiassoc_swap_values( $array_imdbwidgetorder['imdbwidgetorder'], 'alsoknow', 'tagline' );
+		$array_imdbwidgetorder['imdbwidgetorder'] = Data::array_multiassoc_swap_values( $array_imdbwidgetorder['imdbwidgetorder'], 'rating', 'actor' );
+		$array_imdbwidgetorder['imdbwidgetorder'] = Data::array_multiassoc_swap_values( $array_imdbwidgetorder['imdbwidgetorder'], 'connection', 'genre' );
+		$array_imdbwidgetorder['imdbwidgetorder'] = Data::array_multiassoc_swap_values( $array_imdbwidgetorder['imdbwidgetorder'], 'prodCompany', 'alsoknow' );
+		$array_imdbwidgetorder['imdbwidgetorder'] = Data::array_multiassoc_swap_values( $array_imdbwidgetorder['imdbwidgetorder'], 'goof', 'rating' );
+		$array_imdbwidgetorder['imdbwidgetorder'] = Data::array_multiassoc_swap_values( $array_imdbwidgetorder['imdbwidgetorder'], 'plot', 'writer' );
+		$array_imdbwidgetorder['imdbwidgetorder'] = Data::array_multiassoc_swap_values( $array_imdbwidgetorder['imdbwidgetorder'], 'extSites', 'keyword' );
+		$array_imdbwidgetorder['imdbwidgetorder'] = Data::array_multiassoc_swap_values( $array_imdbwidgetorder['imdbwidgetorder'], 'source', 'country' );
+		$array_imdbwidgetorder['imdbwidgetorder'] = Data::array_multiassoc_swap_values( $array_imdbwidgetorder['imdbwidgetorder'], 'color', 'source' );
 		return $array_imdbwidgetorder;
 	}
 
@@ -171,7 +151,6 @@ class Settings_Helper {
 	 *
 	 * @param array<string, string>|null $activated List of taxonomy to activate by default
 	 * @return array<string, string>
-	 * @phpstan-return ARRAY_WITHNUMBERS
 	 */
 	protected function get_data_rows_withnumbers( ?array $activated ): array {
 		$array_with_numbers = [];
@@ -198,8 +177,7 @@ class Settings_Helper {
 	 *
 	 * @see Settings::get_default_data_person_option() Meant to be used there
 	 *
-	 * @return array<array-key, array<string, string>>
-	 * @phpstan-return OPTIONS_DATA_PERSON_ORDER
+	 * @return array<string, array<string, string>>
 	 */
 	protected function get_data_person_order(): array {
 		$data = [];
@@ -209,10 +187,6 @@ class Settings_Helper {
 			$data['order'][ $value ] = (string) $i;
 			$i++;
 		}
-		/**
-		 * @psalm-var OPTIONS_DATA_PERSON_ORDER $data (says return is less specific otherwise)
-		 * @phpstan-ignore varTag.nativeType (PHPDoc tag @var with type array{order: array{title: numeric-string...} is not subtype of native type array{order:non-empty-array<lowercase-string&non-falsy-string&numeric-string&uppercase-string>})
-		 */
 		return $data;
 	}
 
@@ -221,8 +195,7 @@ class Settings_Helper {
 	 *
 	 * @see Settings::get_default_data_person_option() Meant to be used there
 	 *
-	 * @return array<array-key, array<string, string>>
-	 * @phpstan-return OPTIONS_DATA_PERSON_ACTIVATED
+	 * @return array<string, array<string, string>>
 	 */
 	protected function get_data_person_activated(): array {
 		$data = [];
@@ -234,7 +207,6 @@ class Settings_Helper {
 			}
 			$data['activated'][ $value . '_active' ] = '0';
 		}
-		/** @psalm-var OPTIONS_DATA_PERSON_ACTIVATED $data */
 		return $data;
 	}
 
@@ -243,18 +215,13 @@ class Settings_Helper {
 	 *
 	 * @see Settings::get_default_data_person_option() Meant to be used there
 	 *
-	 * @return array<array-key, array<string, string>>
-	 * @phpstan-return OPTIONS_DATA_PERSON_NUMBER
+	 * @return array<string, array<string, string>>
 	 */
 	protected function get_data_person_number(): array {
 		$data = [];
 		foreach ( Get_Options_Person::LUM_DATA_PERSON_DEFAULT_WITHNUMBER as $key => $number ) {
 			$data['number'][ $key . '_number' ] = $number;
 		}
-		/**
-		 * @psalm-var OPTIONS_DATA_PERSON_NUMBER $data
-		 * @phpstan-ignore varTag.nativeType
-		 */
 		return $data;
 	}
 }

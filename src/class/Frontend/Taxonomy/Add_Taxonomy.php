@@ -16,13 +16,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	wp_die( 'Lumière Movies: You can not call directly this page' );
 }
 
+use Lumiere\Config\Options\Admin_Options;
 use Lumiere\Plugins\Logger;
 
 /**
  * The class is meant to deal with taxonomy
  *
  * @since 4.4 Class created, using methods that were in Front_Parser
- * @phpstan-import-type OPTIONS_ADMIN from \Lumiere\Config\Settings
  */
 final class Add_Taxonomy {
 
@@ -36,14 +36,13 @@ final class Add_Taxonomy {
 	 * @since 4.0 Rewritten taxonomy system, not using Polylang anymore, links between languages created, hierarchical taxonomy terms
 	 * @since 4.4 Splitted Taxonomy from layout, now the method is meant to create and get taxonomy details only
 	 *
-	 * @param string $type_item The general category of the item, ie 'director', 'color'
-	 * @param string $taxonomy_term The name of the first string to display, ie "Stanley Kubrick"
-	 * @param array<string, string> $imdb_admin_values
-	 * @phpstan-param OPTIONS_ADMIN $imdb_admin_values
+	 * @param string                             $type_item         The general category of the item, ie 'director', 'color'
+	 * @param string                             $taxonomy_term     The name of the first string to display, ie "Stanley Kubrick"
+	 * @param Admin_Options|array<string, mixed> $imdb_admin_values Admin options DTO or array.
 	 * @return array<string, string>
 	 * @phpstan-return array{'custom_taxonomy_fullname': string, 'taxonomy_term': string}
 	 */
-	public function create_taxonomy_options( string $type_item, string $taxonomy_term, array $imdb_admin_values ): array {
+	public function create_taxonomy_options( string $type_item, string $taxonomy_term, Admin_Options|array $imdb_admin_values ): array {
 
 		$taxonomy_term = esc_html( $taxonomy_term );
 		$custom_taxonomy_fullname = esc_html( $imdb_admin_values['imdburlstringtaxo'] . $type_item ); // ie 'lumiere-director'

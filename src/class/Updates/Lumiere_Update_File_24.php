@@ -66,7 +66,6 @@ final class Lumiere_Update_File_24 extends \Lumiere\Updates {
 		/** ------------------------- Editing part (beginning) --------------
 		 */
 
-		/** @var array<string, string> $imdb_admin_options Reinitialize the var that is not certain */
 		$imdb_admin_options = $this->settings->get_admin_options();
 
 		/**
