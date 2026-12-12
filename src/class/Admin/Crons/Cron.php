@@ -221,7 +221,6 @@ final class Cron {
 		) {
 			// Cron running every day
 			$starting_time = strtotime( '+1 hours', time() );
-			/** @psalm-suppress InvalidArgument -- With time(), it's always int! */
 			wp_schedule_event( $starting_time, 'hourly', 'lumiere_cron_autofreshcache' );
 			$this->logger->debug( '[Cron] Cron lumiere_cron_autofreshcache added' );
 

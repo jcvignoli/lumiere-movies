@@ -278,7 +278,6 @@ final class Search_Items {
 			echo "\n" . '<div class="lumiere_container lum_search_container">';
 			// ---- Movie title results
 			$maybe_year = isset( $res['year'] ) && $first_column_header === 'title' ? ' (' . esc_html( strval( $res['year'] ) ) . ')' : '';
-			/** @psalm-suppress PossiblyInvalidArgument */
 			$res_first_column_header = $res[ $first_column_header ] ?? null;
 			echo isset( $res_first_column_header )
 				? "\n\t<div class='lumiere_container_flex50 lumiere_italic lum_search_results'>" . esc_html( $res_first_column_header ) . esc_html( $maybe_year ) . '</div>'
@@ -287,7 +286,6 @@ final class Search_Items {
 			// ---- IMDb id results
 			echo "\n\t<div class='lumiere_container_flex50 lumiere_align_center lum_search_results'>";
 			echo "\n\t\t<span class='lumiere_bold'>" . esc_html__( 'IMDb ID:', 'lumiere-movies' ) . '</span> ';
-			/** @psalm-suppress PossiblyInvalidArgument */
 			$res_scd_column_header = $res[ $second_column_header ] ?? null;
 			echo isset( $res_scd_column_header )
 				/** @phan-suppress-next-line PhanTypeMismatchArgumentNullable (PHPStan says otherwise) */

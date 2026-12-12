@@ -37,7 +37,6 @@ $lumiere_imdb_admin_values = get_option( \Lumiere\Config\Get_Options::get_admin_
 				<select id="imdb_imdblanguage" name="imdb_imdblanguage"><?php
 				// Depending on the environnement, wp_get_available_translations() is not available, so include it.
 				if ( ! function_exists( 'wp_get_available_translations' ) ) {
-					/** @psalm-suppress MissingFile */
 					require_once ABSPATH . 'wp-admin/includes/translation-install.php';
 				}
 				$lumiere_lang_translations = wp_get_available_translations();       // All WordPress languages with translation.

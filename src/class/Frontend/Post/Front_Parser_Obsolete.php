@@ -293,7 +293,6 @@ final class Front_Parser_Obsolete {
 		if ( isset( $filmid ) && strlen( $filmid ) > 0 ) {
 			$imdb_id_or_title[]['bymid'] = esc_html( $filmid );
 		}
-		/** @psalm-suppress InvalidArgument */
 		return $this->display_movies( $imdb_id_or_title );
 	}
 }

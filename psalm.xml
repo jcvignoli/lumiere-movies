@@ -43,14 +43,15 @@
 		<var name="_POST" type="array{ imdb_imdburlstringtaxo: string, imdb_imdburlpopups: string, lum_widget_movieid: string,  lum_widget_movietitle: string, lum_form_type_query: string, lum_form_query_value: string, _lum_autotitle_perpost: string, lum_metabox_nonce: string, lumiere_update_main_settings: string|null, '_nonce_main_settings': string, lumiere_reset_main_settings: string|null, lumiere_update_cache_settings: string, lumiere_update_data_movie_settings: string, '_nonce_cache_settings': string, lumiere_reset_cache_settings: string, lumiere_update_data_settings: string, '_nonce_data_settings': string, lumiere_reset_data_movie_settings: string, imdbwidgetorder: string, imdbwidgetorderContainer: array{string}|null, imdb_cachedeletefor_movies: array|null, imdb_cachedeletefor_people: array|null, imdb_imdbcacheautorefreshcron: string, imdb_imdbcachekeepsizeunder: string, delete_ticked_cache: string, delete_query_cache: string, delete_all_cache: string, _nonce_cache_all_and_query_check: string, _wpnonce_lum_taxo_polylangform: string, imdbpopup_modal_window: string, imdb_imdburlstringtaxo_terms: string, imdb_imdbtaxonomy: string, refresh_ticked_cache: string, lumiere_update_data_person_settings: string, _nonce_data_person_settings: string, lumiere_reset_data_person_settings: string, person_order: string }"/>
 	</globals>
 	<issueHandlers>
+		<InvalidDocblock>
+			<errorLevel type="suppress">
+				<file name="vendor/php-stubs/wordpress-stubs/wordpress-stubs.php"/>
+				<directory name="vendor/php-stubs/wp-cli-stubs"/>
+			</errorLevel>
+		</InvalidDocblock>
+
 		<!-- Remove the include error, since the includes for webserver are different from local -->
 		<UnresolvableInclude errorLevel="suppress"/>
-		<MissingFile>
-			<errorLevel type="suppress">
-				<!-- This included file is in wp-admin  -->
-				<file name="src/class/Tools/Files.php"/>
-			</errorLevel>
-		</MissingFile>
 		<!-- Remove can't concatenate with null, it's actually untrue since PHP automatically transforms null to empty -->
 		<PossiblyNullOperand errorLevel="suppress"/>
 		<!-- Lumiere is poorly written, I know -->

@@ -90,7 +90,6 @@ final class Movie_Goof extends Parent_Module {
 		$overall_loop = 1;
 
 		foreach ( Get_Options_Movie::get_list_goof_cat() as $category => $data_translated ) {
-			/** @psalm-suppress InvalidArrayOffset */
 			if ( ! isset( $item_results[ $category ] ) ) {
 				continue;
 			}
