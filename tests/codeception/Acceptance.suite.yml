@@ -74,10 +74,13 @@ env:
                      browser: chrome
                      window_size: false # passed below
                      port: 4444
+                     request_timeout: 60 # fail fast if chromedriver/Chrome hangs on a WebDriver request instead of blocking indefinitely
                      capabilities:
                        goog:chromeOptions:
                             # "--window-position=-2400,-2400" prevents a temporary chrome bug when removing headless
-                            args: ["-window-size=1024,768", "--headless", "--window-position=-2400,-2400", "--disable-extensions", "--user-agent=wp-browser", "allow-insecure-localhost",  "--ignore-certificate-errors"]
+                            # "--disable-gpu" and "--disable-dev-shm-usage" prevent headless Chrome renderer/GPU hangs across long suites
+                            # "--window-size=1024,768" and "--allow-insecure-localhost" fixed to use double-dash CLI flags
+                            args: ["--window-size=1024,768", "--headless", "--disable-gpu", "--disable-dev-shm-usage", "--window-position=-2400,-2400", "--disable-extensions", "--user-agent=wp-browser", "--allow-insecure-localhost", "--ignore-certificate-errors"]
 # Add Codeception\Step\Retry trait to AcceptanceTester to enable retries
 step_decorators:
     - Codeception\Step\ConditionalAssertion
