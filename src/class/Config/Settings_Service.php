@@ -97,7 +97,7 @@ final class Settings_Service {
 	 * @return mixed
 	 */
 	public function get_admin_option( string $key, mixed $default = null ): mixed {
-		return $this->admin_options[ $key ] ?? $default;
+		return $this->admin_options->get( $key ) ?? $default;
 	}
 
 	/**
@@ -117,7 +117,7 @@ final class Settings_Service {
 	 * @return mixed
 	 */
 	public function get_cache_option( string $key, mixed $default = null ): mixed {
-		return $this->cache_options[ $key ] ?? $default;
+		return $this->cache_options->get( $key ) ?? $default;
 	}
 
 	/**
@@ -137,7 +137,7 @@ final class Settings_Service {
 	 * @return mixed
 	 */
 	public function get_movie_option( string $key, mixed $default = null ): mixed {
-		return $this->movie_options[ $key ] ?? $default;
+		return $this->movie_options->get( $key ) ?? $default;
 	}
 
 	/**
@@ -157,7 +157,7 @@ final class Settings_Service {
 	 * @return mixed
 	 */
 	public function get_person_option( string $key, mixed $default = null ): mixed {
-		return $this->person_options[ $key ] ?? $default;
+		return $this->person_options->get( $key ) ?? $default;
 	}
 
 	/**

@@ -16,17 +16,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 	wp_die( 'Lumière Movies: You can not call directly this page' );
 }
 
+use ReflectionProperty;
+use ReflectionNamedType;
+
 /**
  * Base class for typed WordPress option DTOs.
  *
- * Provides ArrayAccess backwards-compatibility, round-trip array hydration/serialization,
+ * Provides round-trip array hydration/serialization, dynamic key accessors,
  * and empty-state tracking while exposing strongly typed properties on subclasses.
  *
  * @see \Lumiere\Config\Settings_Service
- * @implements \ArrayAccess<string, mixed>
  * @phpstan-consistent-constructor
  */
-abstract class Abstract_Options implements \ArrayAccess {
+abstract class Abstract_Options {
 
 	/**
 	 * Final constructor so static instantiation via from_array() is safe.
@@ -34,7 +36,7 @@ abstract class Abstract_Options implements \ArrayAccess {
 	final public function __construct() {}
 
 	/**
-	 * Tracks keys explicitly present during hydration or offsetSet().
+	 * Tracks keys explicitly present during hydration or set().
 	 *
 	 * @var array<string, bool>
 	 */
@@ -43,7 +45,7 @@ abstract class Abstract_Options implements \ArrayAccess {
 	/**
 	 * Stores dynamic or legacy keys not mapped to declared properties.
 	 *
-	 * @var array<string, mixed>
+	 * @var array<string, string|int|float|bool|array<array-key, mixed>|null>
 	 */
 	protected array $extra = [];
 
@@ -57,7 +59,10 @@ abstract class Abstract_Options implements \ArrayAccess {
 		/** @phpstan-ignore new.staticInAbstractClassStaticMethod */
 		$instance = new static(); // @phan-suppress-current-line PhanTypeInstantiateAbstractStatic
 		foreach ( $data as $key => $value ) {
-			$instance->offsetSet( is_string( $key ) ? $key : (string) $key, $value );
+			if ( ! is_scalar( $value ) && ! is_array( $value ) && $value !== null ) {
+				$value = null;
+			}
+			$instance->set( is_string( $key ) ? $key : (string) $key, $value );
 		}
 		return $instance;
 	}
@@ -65,7 +70,7 @@ abstract class Abstract_Options implements \ArrayAccess {
 	/**
 	 * Serialize the DTO back to an associative array for WordPress update_option().
 	 *
-	 * @return array<string, mixed>
+	 * @return array<string, string|int|float|bool|array<array-key, mixed>|null>
 	 */
 	public function to_array(): array {
 		$result = [];
@@ -95,72 +100,60 @@ abstract class Abstract_Options implements \ArrayAccess {
 	/**
 	 * Check whether an option key exists.
 	 *
-	 * @param mixed $offset Option key name.
+	 * @param string $key Option key name.
 	 * @return bool
 	 */
-	#[\Override]
-	public function offsetExists( mixed $offset ): bool {
-		if ( ! is_string( $offset ) ) {
-			return false;
-		}
-		if ( $offset !== 'set_keys' && $offset !== 'extra' && property_exists( $this, $offset ) ) {
+	public function has( string $key ): bool {
+		if ( $key !== 'set_keys' && $key !== 'extra' && property_exists( $this, $key ) ) {
 			/** @phpstan-ignore property.dynamicName */
-			return isset( $this->$offset ) || isset( $this->set_keys[ $offset ] );
+			return isset( $this->$key ) || isset( $this->set_keys[ $key ] );
 		}
-		return array_key_exists( $offset, $this->extra );
+		return array_key_exists( $key, $this->extra );
 	}
 
 	/**
 	 * Get an option value by key.
 	 *
-	 * @param mixed $offset Option key name.
-	 * @return mixed
+	 * @param string $key Option key name.
+	 * @return string|int|float|bool|array<array-key, mixed>|null
 	 */
-	#[\Override]
-	public function offsetGet( mixed $offset ): mixed {
-		if ( ! is_string( $offset ) ) {
-			return null;
-		}
-		if ( $offset !== 'set_keys' && $offset !== 'extra' && property_exists( $this, $offset ) ) {
+	public function get( string $key ): string|int|float|bool|array|null {
+		if ( $key !== 'set_keys' && $key !== 'extra' && property_exists( $this, $key ) ) {
 			/** @phpstan-ignore property.dynamicName */
-			return $this->$offset;
+			return $this->$key;
 		}
-		return $this->extra[ $offset ] ?? null;
+		return $this->extra[ $key ] ?? null;
 	}
 
 	/**
 	 * Set an option value by key.
 	 *
-	 * @param mixed $offset Option key name.
-	 * @param mixed $value  Option value.
+	 * @param string                                             $key   Option key name.
+	 * @param string|int|float|bool|array<array-key, mixed>|null $value Option value.
 	 * @return void
 	 */
-	#[\Override]
-	public function offsetSet( mixed $offset, mixed $value ): void {
-		if ( ! is_string( $offset ) ) {
-			return;
-		}
-		if ( $offset !== 'set_keys' && $offset !== 'extra' && property_exists( $this, $offset ) ) {
-			$value = $this->normalize_value_for_property( $offset, $value );
+	public function set( string $key, string|int|float|bool|array|null $value ): void {
+		if ( $key !== 'set_keys' && $key !== 'extra' && property_exists( $this, $key ) ) {
+			$value = $this->normalize_value_for_property( $key, $value );
 			/** @phpstan-ignore property.dynamicName */
-			$this->$offset = $value;
-			$this->set_keys[ $offset ] = true;
+			$this->$key = $value;
+			$this->set_keys[ $key ] = true;
 			return;
 		}
-		$this->extra[ $offset ] = $value;
+		$this->extra[ $key ] = $value;
 	}
 
 	/**
 	 * Coerce legacy WordPress option values (e.g. int/bool stored in wp_options) to match the declared property type.
 	 *
-	 * @param string $property Property name on the concrete DTO.
-	 * @param mixed  $value    Raw value from wp_options or caller.
-	 * @return mixed
+	 * @param string                                             $property Property name on the concrete DTO.
+	 * @param string|int|float|bool|array<array-key, mixed>|null $value    Raw value from wp_options or caller.
+	 * @return string|int|float|bool|array<array-key, mixed>|null
 	 */
-	private function normalize_value_for_property( string $property, mixed $value ): mixed {
-		$reflection = new \ReflectionProperty( $this, $property );
+	private function normalize_value_for_property( string $property, string|int|float|bool|array|null $value ): string|int|float|bool|array|null {
+		$reflection = new ReflectionProperty( $this, $property );
 		$type = $reflection->getType();
-		if ( ! $type instanceof \ReflectionNamedType ) {
+		if ( ! $type instanceof ReflectionNamedType ) {
 			return $value;
 		}
 		$type_name = $type->getName();
@@ -183,22 +176,18 @@ abstract class Abstract_Options implements \ArrayAccess {
 	/**
 	 * Unset an option key.
 	 *
-	 * @param mixed $offset Option key name.
+	 * @param string $key Option key name.
 	 * @return void
 	 */
-	#[\Override]
-	public function offsetUnset( mixed $offset ): void {
-		if ( ! is_string( $offset ) ) {
+	public function remove( string $key ): void {
+		if ( $key !== 'set_keys' && $key !== 'extra' && property_exists( $this, $key ) ) {
+			unset( $this->set_keys[ $key ] );
+			/** @phpstan-ignore property.dynamicName */
+			$current = $this->$key;
+			/** @phpstan-ignore property.dynamicName */
+			$this->$key = is_array( $current ) ? [] : null;
 			return;
 		}
-		if ( $offset !== 'set_keys' && $offset !== 'extra' && property_exists( $this, $offset ) ) {
-			unset( $this->set_keys[ $offset ] );
-			/** @phpstan-ignore property.dynamicName */
-			$current = $this->$offset;
-			/** @phpstan-ignore property.dynamicName */
-			$this->$offset = is_array( $current ) ? [] : null;
-			return;
-		}
-		unset( $this->extra[ $offset ] );
+		unset( $this->extra[ $key ] );
 	}
 }

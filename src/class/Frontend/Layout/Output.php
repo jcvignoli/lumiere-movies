@@ -104,7 +104,10 @@ class Output {
 			$output .= 'lumiere-lines-common ';
 		}
 
-		$output .= 'lumiere-lines-common_' . esc_attr( $imdb_admin_values['imdbintotheposttheme'] ) . ' imdbelement' . esc_attr( $item_caps ) . '_' . esc_attr( $imdb_admin_values['imdbintotheposttheme'] );
+		$theme = $imdb_admin_values instanceof Admin_Options
+			? (string) $imdb_admin_values->imdbintotheposttheme
+			: (string) ( $imdb_admin_values['imdbintotheposttheme'] ?? '' );
+		$output .= 'lumiere-lines-common_' . esc_attr( $theme ) . ' imdbelement' . esc_attr( $item_caps ) . '_' . esc_attr( $theme );
 		$output .= '">';
 		$output .= wp_kses_post( $text );
 		$output .= "\n\t\t" . '</div>';
@@ -122,7 +125,10 @@ class Output {
 	 * @return string
 	 */
 	public function front_main_wrapper( Admin_Options|array $imdb_admin_values, string $text ): string {
-		return "\n\t\t\t\t\t\t\t\t\t<!-- Lumière! movies plugin -->\n\t<div class=\"lum_results_frame lum_results_frame_" . esc_attr( $imdb_admin_values['imdbintotheposttheme'] ) . '">' . wp_kses_post( $text ) . "\n\t</div>\n\t\t\t\t\t\t\t\t\t<!-- /Lumière! movies plugin -->";
+		$theme = $imdb_admin_values instanceof Admin_Options
+			? (string) $imdb_admin_values->imdbintotheposttheme
+			: (string) ( $imdb_admin_values['imdbintotheposttheme'] ?? '' );
+		return "\n\t\t\t\t\t\t\t\t\t<!-- Lumière! movies plugin -->\n\t<div class=\"lum_results_frame lum_results_frame_" . esc_attr( $theme ) . '">' . wp_kses_post( $text ) . "\n\t</div>\n\t\t\t\t\t\t\t\t\t<!-- /Lumière! movies plugin -->";
 	}
 
 	/**

@@ -35,10 +35,10 @@ class OptionsDtoTest extends \Codeception\Test\Unit {
 		$this->assertSame( '1', $dto->imdbdebug );
 		$this->assertSame( '25', $dto->imdbHowManyUpdates );
 		$this->assertNull( $dto->imdbapiurl );
-		$this->assertTrue( isset( $dto['imdbdebug'] ) );
-		$this->assertTrue( isset( $dto['legacy_extra_key'] ) );
-		$this->assertFalse( isset( $dto['imdbapiurl'] ) );
-		$this->assertSame( 'extra_value', $dto['legacy_extra_key'] );
+		$this->assertTrue( $dto->has( 'imdbdebug' ) );
+		$this->assertTrue( $dto->has( 'legacy_extra_key' ) );
+		$this->assertFalse( $dto->has( 'imdbapiurl' ) );
+		$this->assertSame( 'extra_value', $dto->get( 'legacy_extra_key' ) );
 		$this->assertEquals(
 			[
 				'imdburlstringtaxo'  => 'lumiere-',
@@ -49,7 +49,9 @@ class OptionsDtoTest extends \Codeception\Test\Unit {
 			$dto->to_array()
 		);
 
-		unset( $dto['imdbdebug'], $dto['imdbHowManyUpdates'], $dto['legacy_extra_key'] );
+		$dto->remove( 'imdbdebug' );
+		$dto->remove( 'imdbHowManyUpdates' );
+		$dto->remove( 'legacy_extra_key' );
 		$this->assertNull( $dto->imdbdebug );
 		$this->assertSame( [ 'imdburlstringtaxo' => 'lumiere-' ], $dto->to_array() );
 	}
@@ -82,7 +84,7 @@ class OptionsDtoTest extends \Codeception\Test\Unit {
 
 		$this->assertSame( '1', $dto->imdbwidgetdirector );
 		$this->assertSame( [ 'title' => '0', 'director' => '1' ], $dto->imdbwidgetorder );
-		$this->assertSame( '1', $dto['imdbwidgetcustom'] );
+		$this->assertSame( '1', $dto->get( 'imdbwidgetcustom' ) );
 		$this->assertEquals( $raw, $dto->to_array() );
 	}
 

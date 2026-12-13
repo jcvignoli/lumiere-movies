@@ -280,7 +280,7 @@ final class Save_Options extends Save_Helper {
 					$val_final = strval( absint( $postvalue ) );
 				}
 
-				$imdb_admin_values[ $key_final ] = $val_final;
+				$imdb_admin_values->set( $key_final, $val_final );
 			}
 		}
 
@@ -345,12 +345,12 @@ final class Save_Options extends Save_Helper {
 
 				// Dirty code that should be in Settings: Relative cache paths to be updated if 'imdbcachedir_partial' is updated.
 				if ( $key_final === 'imdbcachedir_partial' ) {
-					$imdb_cache_values['imdbcachedir']  = WP_CONTENT_DIR . $val_final;
-					$imdb_cache_values['imdbphotoroot'] = WP_CONTENT_DIR . $val_final . 'images/';
-					$imdb_cache_values['imdbphotodir']  = content_url() . $val_final . 'images/';
+					$imdb_cache_values->imdbcachedir  = WP_CONTENT_DIR . $val_final;
+					$imdb_cache_values->imdbphotoroot = WP_CONTENT_DIR . $val_final . 'images/';
+					$imdb_cache_values->imdbphotodir  = content_url() . $val_final . 'images/';
 				}
 
-				$imdb_cache_values[ $key_final ] = $val_final;
+				$imdb_cache_values->set( $key_final, $val_final );
 			}
 		}
 
@@ -564,7 +564,7 @@ final class Save_Options extends Save_Helper {
 			}
 
 			if ( isset( $key_final ) && isset( $val_final ) ) {
-				$imdb_data_values[ $key_final ] = $val_final;
+				$imdb_data_values->set( $key_final, $val_final );
 			}
 		}
 

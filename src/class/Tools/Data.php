@@ -55,11 +55,11 @@ final class Data {
 	 * Function lumiere_array_key_exists_wildcard
 	 * Search with a wildcard in $keys of an array
 	 *
-	 * @param array<string, array<int|string>|bool|int|string> $array The array to be searched in
+	 * @param array<string, array<array-key, mixed>|bool|float|int|string|null> $array The array to be searched in
 	 * @param string $search The text that is searched for
 	 * @param string $return text 'key-value' can be passed to get simpler array of results
 	 *
-	 * @return array<int<0, max>|string, array<array-key, int|string>|bool|int|string>
+	 * @return array<int<0, max>|string, array<array-key, mixed>|bool|float|int|string|null>
 	 *
 	 * @credit: https://magp.ie/2013/04/17/search-associative-array-with-wildcard-in-php/
 	 */

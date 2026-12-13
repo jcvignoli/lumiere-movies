@@ -71,7 +71,7 @@ final class Lumiere_Update_File_24 extends \Lumiere\Updates {
 		/**
 		 * Change the language format, get rid of the "US" which is wrong
 		 */
-		$data_lang = $imdb_admin_options['imdblanguage'] ?? false;
+		$data_lang = $imdb_admin_options->imdblanguage ?? false;
 		if ( $data_lang === false || $data_lang === 'US' ) {
 			$this->lumiere_update_options( Get_Options::get_admin_tablename(), 'imdblanguage', 'en_GB' );
 			$text = 'Lumière option imdblanguage did not exist or was set on "US", successfully updated to "en_GB".';

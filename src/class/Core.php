@@ -133,9 +133,8 @@ final class Core extends \Lumiere\Hooks_Updates {
 			// Create the debug file if WP_DEBUG and 'imdbdebug' are defined.
 			if (
 				defined( 'WP_DEBUG' )
-				&& isset( $imdb_admin_values['imdbdebug'] )
-				&& $imdb_admin_values['imdbdebug'] === '1'
-				&& isset( $imdb_admin_values['imdbdebuglogpath'] )
+				&& $imdb_admin_values->imdbdebug === '1'
+				&& isset( $imdb_admin_values->imdbdebuglogpath )
 			) {
 				$this->maybe_create_log( $imdb_admin_values ); // in Files trait.
 			}
@@ -182,8 +181,8 @@ final class Core extends \Lumiere\Hooks_Updates {
 
 		// Reset options related to crons, since we removed them.
 		$current_cache = $this->settings->get_cache_options();
-		$current_cache['imdbcacheautorefreshcron'] = '0';
-		$current_cache['imdbcachekeepsizeunder'] = '0';
+		$current_cache->imdbcacheautorefreshcron = '0';
+		$current_cache->imdbcachekeepsizeunder = '0';
 		$this->settings->update_cache_options( $current_cache );
 
 		$logger->info( '[coreClass][deactivation] Lumière deactivated' );

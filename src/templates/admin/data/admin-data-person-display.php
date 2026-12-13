@@ -56,7 +56,7 @@ $lumiere_comments_fields = Get_Options_Person::get_items_person_details_comments
 			echo "\n\t\t\t\t" . '<div class="lumiere_flex_container_content_thirty lumiere_padding_ten lumiere_align_center">';
 
 			// Add extra color through span if the item is selected
-			if ( isset( $lumiere_imdb_data_values['activated'][ $lumiere_item . '_active' ] ) && $lumiere_imdb_data_values['activated'][ $lumiere_item . '_active' ] === '1' ) {
+			if ( isset( $lumiere_imdb_data_values->activated[ $lumiere_item . '_active' ] ) && $lumiere_imdb_data_values->activated[ $lumiere_item . '_active' ] === '1' ) {
 				echo "\n\t\t\t\t\t" . '<span class="admin-option-selected">' . esc_html( ucfirst( $lumiere_item_translated ) ) . '</span>';
 			} else {
 				echo esc_html( ucfirst( $lumiere_item_translated ) );
@@ -71,7 +71,7 @@ $lumiere_comments_fields = Get_Options_Person::get_items_person_details_comments
 				' name="' . esc_attr( $lumiere_item ) . '_active" value="1"';
 
 			// Add checked if the item is selected
-			if ( isset( $lumiere_imdb_data_values['activated'][ $lumiere_item . '_active' ] ) && $lumiere_imdb_data_values['activated'][ $lumiere_item . '_active' ] === '1' ) {
+			if ( isset( $lumiere_imdb_data_values->activated[ $lumiere_item . '_active' ] ) && $lumiere_imdb_data_values->activated[ $lumiere_item . '_active' ] === '1' ) {
 				echo ' checked="checked"';
 			}
 
@@ -89,9 +89,9 @@ $lumiere_comments_fields = Get_Options_Person::get_items_person_details_comments
 
 				echo "\n\t\t\t\t\t\t" . '<div class="lumiere_flex_container_content_twenty">';
 				echo "\n\t\t\t\t\t\t\t" . '<input type="text" class="lumiere_width_two_em" name="' . esc_attr( $lumiere_item ) . '_number" id="' . esc_attr( $lumiere_item ) . '_number" size="3"';
-				$lumiere_imdb_data_item = $lumiere_imdb_data_values['number'][ $lumiere_item . '_number' ];
+				$lumiere_imdb_data_item = $lumiere_imdb_data_values->number[ $lumiere_item . '_number' ] ?? '';
 				echo is_string( $lumiere_imdb_data_item ) ? ' value="' . esc_attr( $lumiere_imdb_data_item ) . '" ' : ' value="" ';
-				echo $lumiere_imdb_data_values['number'][ $lumiere_item . '_number' ] === 0 ? ' disabled="disabled"' : '';
+				echo $lumiere_imdb_data_item === '' ? ' disabled="disabled"' : '';
 
 				echo ' />';
 				echo "\n\t\t\t\t\t\t" . '</div>';

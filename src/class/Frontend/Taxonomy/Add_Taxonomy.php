@@ -45,7 +45,10 @@ final class Add_Taxonomy {
 	public function create_taxonomy_options( string $type_item, string $taxonomy_term, Admin_Options|array $imdb_admin_values ): array {
 
 		$taxonomy_term = esc_html( $taxonomy_term );
-		$custom_taxonomy_fullname = esc_html( $imdb_admin_values['imdburlstringtaxo'] . $type_item ); // ie 'lumiere-director'
+		$url_string_taxo = $imdb_admin_values instanceof Admin_Options
+			? (string) $imdb_admin_values->imdburlstringtaxo
+			: (string) ( $imdb_admin_values['imdburlstringtaxo'] ?? '' );
+		$custom_taxonomy_fullname = esc_html( $url_string_taxo . $type_item ); // ie 'lumiere-director'
 		$page_id = get_the_ID();
 
 		/**

@@ -73,7 +73,7 @@ final class Lumiere_Update_File_21 extends \Lumiere\Updates {
 		 * Change 'prodcompany' to 'prodCompany' to LUM_DATA_OPTIONS
 		 * Change the name var to match imdbphp library method names, retrieving the saved value and setting the new value with it
 		 */
-		$prodcompany_value = $imdb_data_options['imdbwidgetprodcompany'] ?? false;
+		$prodcompany_value = $imdb_data_options->get( 'imdbwidgetprodcompany' ) ?? false;
 		if ( $prodcompany_value !== false && true === $this->lumiere_remove_options( Get_Options_Movie::get_data_tablename(), 'imdbwidgetprodcompany' ) ) {
 			$text = 'Lumière option imdbwidgetprodcompany successfully removed.';
 			$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] $text" );
@@ -89,12 +89,15 @@ final class Lumiere_Update_File_21 extends \Lumiere\Updates {
 			$this->logger->error( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] $text" );
 		}
 		// Update imdbwidgetorder prodcompany
-		/** @var string|false $order_value Reinitialize the var that is not certain */
-		$order_value = $imdb_data_options['imdbwidgetorder'] ?? false;
-		/** @phpstan-ignore offsetAccess.nonOffsetAccessible, isset.offset, booleanAnd.alwaysFalse */
-		$order_value['prodCompany'] = $order_value !== false && isset( $order_value['prodcompany'] ) ? $order_value['prodcompany'] : false;
-		unset( $order_value['prodcompany'] );
-		if ( $order_value['prodCompany'] !== false && true === $this->lumiere_update_options( Get_Options_Movie::get_data_tablename(), 'imdbwidgetorder', $order_value ) ) {
+		$order_value = $imdb_data_options->imdbwidgetorder;
+		if ( isset( $order_value['prodcompany'] ) ) {
+			$order_value['prodCompany'] = $order_value['prodcompany'];
+			unset( $order_value['prodcompany'] );
+			$prod_company_updated = $this->lumiere_update_options( Get_Options_Movie::get_data_tablename(), 'imdbwidgetorder', $order_value );
+		} else {
+			$prod_company_updated = false;
+		}
+		if ( true === $prod_company_updated ) {
 			$text = 'Lumière option imdbwidgetorder successfully updated.';
 			$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] $text" );
 		} else {
@@ -106,7 +109,7 @@ final class Lumiere_Update_File_21 extends \Lumiere\Updates {
 		 * Change 'officialsites' to 'extSites' to LUM_DATA_OPTIONS
 		 * Change the name var to match imdbphp library method names, retrieving the saved value and setting the new value with it
 		 */
-		$extsites_value = $imdb_data_options['imdbwidgetofficialsites'] ?? false;
+		$extsites_value = $imdb_data_options->get( 'imdbwidgetofficialsites' ) ?? false;
 		if ( $extsites_value !== false && true === $this->lumiere_remove_options( Get_Options_Movie::get_data_tablename(), 'imdbwidgetofficialsites' ) ) {
 			$text = 'Lumière option imdbwidgetofficialsites successfully removed.';
 			$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] $text" );
@@ -122,8 +125,8 @@ final class Lumiere_Update_File_21 extends \Lumiere\Updates {
 			$this->logger->error( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] $text" );
 		}
 		// Update imdbwidgetorder officialsites to extSites
-		$order_value = $imdb_data_options['imdbwidgetorder'] ?? false;
-		$order_value['extSites'] = $order_value !== false && isset( $order_value['officialsites'] ) ? $order_value['officialsites'] : false;
+		$order_value = $imdb_data_options->imdbwidgetorder;
+		$order_value['extSites'] = $order_value['officialsites'] ?? false;
 		unset( $order_value['officialsites'] );
 		if ( true === $this->lumiere_update_options( Get_Options_Movie::get_data_tablename(), 'imdbwidgetorder', $order_value ) ) {
 			$text = 'Lumière option imdbwidgetorder successfully updated.';
@@ -137,7 +140,7 @@ final class Lumiere_Update_File_21 extends \Lumiere\Updates {
 		 * Change 'imdbwidgetcreator' to 'imdbwidgetcinematographer' to LUM_DATA_OPTIONS
 		 * Change the name var to match imdbphp library method names, retrieving the saved value and setting the new value with it
 		 */
-		$cinematographer_value = $imdb_data_options['imdbwidgetcreator'] ?? false;
+		$cinematographer_value = $imdb_data_options->get( 'imdbwidgetcreator' ) ?? false;
 		if ( $cinematographer_value !== false && true === $this->lumiere_remove_options( Get_Options_Movie::get_data_tablename(), 'imdbwidgetcreator' ) ) {
 			$text = 'Lumière option imdbwidgetcreator successfully removed.';
 			$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] $text" );
@@ -153,10 +156,10 @@ final class Lumiere_Update_File_21 extends \Lumiere\Updates {
 			$this->logger->error( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] $text" );
 		}
 		// Update imdbwidgetorder creator to cinematographer
-		$order_value = $imdb_data_options['imdbwidgetorder'] ?? false;
-		$order_value['cinematographer'] = $order_value !== false && isset( $order_value['creator'] ) ? $order_value['creator'] : '18';
+		$order_value = $imdb_data_options->imdbwidgetorder;
+		$order_value['cinematographer'] = $order_value['creator'] ?? '18';
 		unset( $order_value['creator'] );
-		if ( $order_value !== false && true === $this->lumiere_update_options( Get_Options_Movie::get_data_tablename(), 'imdbwidgetorder', $order_value ) ) {
+		if ( true === $this->lumiere_update_options( Get_Options_Movie::get_data_tablename(), 'imdbwidgetorder', $order_value ) ) {
 			$text = 'Lumière option imdbwidgetorder successfully updated.';
 			$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] $text" );
 		} else {
@@ -164,7 +167,7 @@ final class Lumiere_Update_File_21 extends \Lumiere\Updates {
 			$this->logger->error( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] $text" );
 		}
 		// Update imdbtaxonomycinematographer
-		$cinematographertaxo_value = $imdb_data_options['imdbtaxonomycreator'] ?? false;
+		$cinematographertaxo_value = $imdb_data_options->get( 'imdbtaxonomycreator' ) ?? false;
 		if ( $cinematographertaxo_value !== false && true === $this->lumiere_remove_options( Get_Options_Movie::get_data_tablename(), 'imdbtaxonomycreator' ) ) {
 			$text = 'Lumière option imdbtaxonomycreator successfully removed.';
 			$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] $text" );
@@ -201,9 +204,9 @@ final class Lumiere_Update_File_21 extends \Lumiere\Updates {
 			$this->logger->error( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] $text" );
 		}
 		// Create imdbwidgetorder with trivia if doesn't exist (it shouldn't)
-		$order_value = $imdb_data_options['imdbwidgetorder'] ?? false;
-		$order_value['cinematographer'] = $order_value !== false && isset( $order_value['trivia'] ) ? $order_value['trivia'] : '27';
-		if ( $order_value !== false && true === $this->lumiere_update_options( Get_Options_Movie::get_data_tablename(), 'imdbwidgetorder', $order_value ) ) {
+		$order_value = $imdb_data_options->imdbwidgetorder;
+		$order_value['cinematographer'] = $order_value['trivia'] ?? '27';
+		if ( true === $this->lumiere_update_options( Get_Options_Movie::get_data_tablename(), 'imdbwidgetorder', $order_value ) ) {
 			$text = 'Lumière option imdbwidgetorder (trivia) successfully updated.';
 			$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] $text" );
 		} else {

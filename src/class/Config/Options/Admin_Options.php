@@ -32,7 +32,7 @@ final class Admin_Options extends Abstract_Options {
 	public ?string $imdbdebug = null;
 	public ?string $imdbdebuglevel = null;
 	public ?string $imdbdebuglog = null;
-	public mixed $imdbdebuglogpath = null;
+	public string|false|null $imdbdebuglogpath = null;
 	public ?string $imdbdebugscreen = null;
 	public ?string $imdbdelayimdbrequest = null;
 	public ?string $imdbintotheposttheme = null;
@@ -43,7 +43,7 @@ final class Admin_Options extends Abstract_Options {
 	public ?string $imdbmaxresults = null;
 	public ?string $imdbplugindirectory = null;
 	public ?string $imdbplugindirectory_partial = null;
-	public mixed $imdbpluginpath = null;
+	public string|false|null $imdbpluginpath = null;
 	public ?string $imdbpopup_modal_window = null;
 	public ?string $imdbpopuplarg = null;
 	public ?string $imdbpopuplong = null;

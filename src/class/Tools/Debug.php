@@ -90,7 +90,7 @@ final class Debug {
 	 *
 	 * @since 3.5
 	 *
-	 * @param null|array<string, array<int|string>|bool|int|string> $options the array of admin/widget/cache settings options
+	 * @param null|array<string, array<array-key, mixed>|bool|float|int|string|null> $options the array of admin/widget/cache settings options
 	 * @param null|string $set_error set to 'no_var_dump' to avoid the call to var_dump function
 	 * @param null|string $libxml_use set to 'libxml to call php function libxml_use_internal_errors(true)
 	 * @param null|string $get_screen set to 'screen' to display wp function get_current_screen()

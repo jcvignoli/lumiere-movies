@@ -76,7 +76,7 @@ final class Cache_Files_Management {
 			Item_Type::MOVIE->value  => '*tt' . $id_sanitized . '*',
 			Item_Type::PERSON->value => '*nm' . $id_sanitized . '*',
 		];
-		$files_found = glob( $this->imdb_cache_values['imdbcachedir'] . $pattern_glob[ $movie_or_people_val ] );
+		$files_found = glob( (string) $this->imdb_cache_values->imdbcachedir . $pattern_glob[ $movie_or_people_val ] );
 		return $files_found !== false && count( $files_found ) > 0 ? $files_found : null;
 	}
 
@@ -91,12 +91,13 @@ final class Cache_Files_Management {
 	 */
 	public function delete_file( string|Item_Type $movie_or_people, string $imdb_id ): bool {
 
-		$this->wp_filesystem_cred( $this->imdb_cache_values['imdbcachedir'] ); // from Files trait.
+		$this->wp_filesystem_cred( (string) $this->imdb_cache_values->imdbcachedir ); // from Files trait.
 
 		global $wp_filesystem;
 
 		// prevent drama.
-		if ( ! ( strlen( $this->imdb_cache_values['imdbcachedir'] ) > 0 ) || $wp_filesystem->is_dir( $this->imdb_cache_values['imdbcachedir'] ) === false ) {
+		$cache_dir = $this->imdb_cache_values->imdbcachedir;
+		if ( $cache_dir === null || ! ( strlen( $cache_dir ) > 0 ) || $wp_filesystem->is_dir( $cache_dir ) === false ) {
 			throw new Exception( 'Cache directory does not exist.' );
 		}
 
@@ -127,8 +128,8 @@ final class Cache_Files_Management {
 		}
 
 		// Delete pictures, small and big.
-		$pic_small_sanitized = $this->imdb_cache_values['imdbphotoroot'] . $pattern_pictures[ $movie_or_people_enum->value ]['small'];
-		$pic_big_sanitized = $this->imdb_cache_values['imdbphotoroot'] . $pattern_pictures[ $movie_or_people_enum->value ]['big'];
+		$pic_small_sanitized = (string) $this->imdb_cache_values->imdbphotoroot . $pattern_pictures[ $movie_or_people_enum->value ]['small'];
+		$pic_big_sanitized = (string) $this->imdb_cache_values->imdbphotoroot . $pattern_pictures[ $movie_or_people_enum->value ]['big'];
 		if ( file_exists( $pic_small_sanitized ) ) {
 			wp_delete_file( $pic_small_sanitized );
 		}
@@ -362,12 +363,13 @@ final class Cache_Files_Management {
 	public function delete_query_cache_files(): void {
 
 		// prevent drama.
-		if ( ! ( strlen( $this->imdb_cache_values['imdbcachedir'] ) > 0 ) ) {
+		$cache_dir = $this->imdb_cache_values->imdbcachedir;
+		if ( $cache_dir === null || ! ( strlen( $cache_dir ) > 0 ) ) {
 			throw new Exception( 'Cache folder does not exist' );
 		}
 
 		// Delete cache.
-		$files_query = glob( $this->imdb_cache_values['imdbcachedir'] . 'gql.Search.*' );
+		$files_query = glob( $cache_dir . 'gql.Search.*' );
 
 		// if file doesn't exist.
 		if ( $files_query === false || count( $files_query ) === 0 ) {
@@ -376,7 +378,7 @@ final class Cache_Files_Management {
 
 		foreach ( $files_query as $cache_to_delete ) {
 
-			if ( $cache_to_delete === $this->imdb_cache_values['imdbcachedir'] . '.' || $cache_to_delete === $this->imdb_cache_values['imdbcachedir'] . '..' ) {
+			if ( $cache_to_delete === $cache_dir . '.' || $cache_to_delete === $cache_dir . '..' ) {
 				continue;
 			}
 			// the file exists, it is neither . nor .., so delete!
@@ -391,7 +393,7 @@ final class Cache_Files_Management {
 	 */
 	private function get_cache_list_bysize(): array {
 		$folder_iterator = new RecursiveIteratorIterator(
-			new RecursiveDirectoryIterator( $this->imdb_cache_values['imdbcachedir'], RecursiveDirectoryIterator::SKIP_DOTS )
+			new RecursiveDirectoryIterator( (string) $this->imdb_cache_values->imdbcachedir, RecursiveDirectoryIterator::SKIP_DOTS )
 		);
 		$file_line = [];
 		foreach ( $folder_iterator as $file ) {
@@ -442,7 +444,7 @@ final class Cache_Files_Management {
 	public function cache_getfoldersize( ?string $folder = null ): int {
 
 		global $wp_filesystem;
-		$final_folder = $folder ?? $this->imdb_cache_values['imdbcachedir'];
+		$final_folder = $folder ?? (string) $this->imdb_cache_values->imdbcachedir;
 		$this->wp_filesystem_cred( $final_folder ); // in trait Admin_General that includes trait Files.
 
 		if ( ! is_dir( $final_folder ) ) {
@@ -476,7 +478,7 @@ final class Cache_Files_Management {
 	public function cache_countfolderfiles( ?string $folder = null ): int {
 
 		global $wp_filesystem;
-		$final_folder = $folder ?? $this->imdb_cache_values['imdbcachedir'];
+		$final_folder = $folder ?? (string) $this->imdb_cache_values->imdbcachedir;
 		$this->wp_filesystem_cred( $final_folder ); // in trait Admin_General that includes trait Files.
 
 		$folder_iterator = $wp_filesystem->is_writable( $final_folder ) ? new RecursiveIteratorIterator(
@@ -558,7 +560,7 @@ final class Cache_Files_Management {
 		];
 
 		// Find related files
-		$cache_files = glob( $this->imdb_cache_values['imdbcachedir'] . $patterns[ $movie_or_people_enum->value ]['glob'] );
+		$cache_files = glob( (string) $this->imdb_cache_values->imdbcachedir . $patterns[ $movie_or_people_enum->value ]['glob'] );
 
 		if ( $cache_files === false || count( $cache_files ) === 0 ) {
 			return $results;

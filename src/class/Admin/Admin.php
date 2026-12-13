@@ -194,7 +194,7 @@ final class Admin {
 
 		// On 'plugins.php' show a confirmation dialogue if 'imdbkeepsettings' is set on delete Lumière! options.
 		if (
-			$imdb_admin_values['imdbkeepsettings'] === '0' && $current_page === 'plugins.php'
+			$imdb_admin_values->imdbkeepsettings === '0' && $current_page === 'plugins.php'
 		) {
 			wp_enqueue_script( 'lumiere_deactivation_plugin_message' );
 		}

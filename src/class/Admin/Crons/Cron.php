@@ -119,7 +119,7 @@ final class Cron {
 	public function delete_cache_oversized(): void {
 		$cache_class = new Cache_Files_Management();
 		$cache_class->lumiere_cache_delete_files_over_limit(
-			intval( $this->imdb_cache_values['imdbcachekeepsizeunder_sizelimit'] )
+			intval( $this->imdb_cache_values->imdbcachekeepsizeunder_sizelimit )
 		);
 	}
 
@@ -176,8 +176,8 @@ final class Cron {
 	public function cron_add_delete_oversize(): void {
 
 		if (
-			$this->imdb_cache_values['imdbcachekeepsizeunder'] === '1'
-			&& intval( $this->imdb_cache_values['imdbcachekeepsizeunder_sizelimit'] ) > 0
+			$this->imdb_cache_values->imdbcachekeepsizeunder === '1'
+			&& intval( $this->imdb_cache_values->imdbcachekeepsizeunder_sizelimit ) > 0
 			// Add WP cron if not already registred.
 			&& wp_next_scheduled( 'lumiere_cron_deletecacheoversized' ) === false
 		) {
@@ -187,7 +187,7 @@ final class Cron {
 
 			// Remove cron imdbcachekeepsizeunder.
 		} elseif (
-			$this->imdb_cache_values['imdbcachekeepsizeunder'] === '0'
+			$this->imdb_cache_values->imdbcachekeepsizeunder === '0'
 			&& wp_next_scheduled( 'lumiere_cron_deletecacheoversized' ) !== false
 		) {
 			$wp_cron_list = count( _get_cron_array() ) > 0 ? _get_cron_array() : [];
@@ -214,7 +214,7 @@ final class Cron {
 	public function cron_add_delete_cache(): void {
 
 		if (
-			$this->imdb_cache_values['imdbcacheautorefreshcron'] === '1'
+			$this->imdb_cache_values->imdbcacheautorefreshcron === '1'
 			// Add WP cron if not already registred.
 			&& wp_get_scheduled_event( 'lumiere_cron_autofreshcache' ) === false
 		) {
@@ -225,7 +225,7 @@ final class Cron {
 
 			// Remove cron imdbcacheautorefreshcron.
 		} elseif (
-			$this->imdb_cache_values['imdbcacheautorefreshcron'] === '0'
+			$this->imdb_cache_values->imdbcacheautorefreshcron === '0'
 			&& wp_next_scheduled( 'lumiere_cron_autofreshcache' ) !== false
 		) {
 			$wp_cron_list = count( _get_cron_array() ) > 0 ? _get_cron_array() : [];

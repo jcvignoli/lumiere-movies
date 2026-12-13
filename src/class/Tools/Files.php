@@ -156,7 +156,9 @@ trait Files {
 	public function maybe_create_log( Admin_Options|array $imdb_admin_values, bool $second_try = false ): ?string {
 
 		global $wp_filesystem;
-		$log_file = $imdb_admin_values['imdbdebuglogpath'];
+		$log_file = $imdb_admin_values instanceof Admin_Options
+			? (string) $imdb_admin_values->imdbdebuglogpath
+			: (string) ( $imdb_admin_values['imdbdebuglogpath'] ?? '' );
 		$this->wp_filesystem_cred( $log_file ); // in trait Files.
 
 		// Debug file doesn't exist, create it.
@@ -182,7 +184,10 @@ trait Files {
 		// This is run only on the first call of the method, using $second_try.
 		if ( ( $wp_filesystem->is_file( $log_file ) === false || $wp_filesystem->is_writable( $log_file ) === false ) && $second_try === false ) {
 
-			$log_file = $imdb_admin_values['imdbpluginpath'] . 'debug.log';
+			$plugin_path = $imdb_admin_values instanceof Admin_Options
+				? (string) $imdb_admin_values->imdbpluginpath
+				: (string) ( $imdb_admin_values['imdbpluginpath'] ?? '' );
+			$log_file = $plugin_path . 'debug.log';
 
 			// Update database with the new value for debug path.
 			$new_options = get_option( Get_Options::get_admin_tablename() );

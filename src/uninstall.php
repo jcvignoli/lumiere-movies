@@ -101,10 +101,7 @@ final class Uninstall {
 		$this->lumiere_delete_crons();
 
 		// Keep the settings, exit at this point if 'imdbkeepsettings' is selected.
-		if (
-			isset( $this->imdb_admin_values['imdbkeepsettings'] )
-			&& ( $this->imdb_admin_values['imdbkeepsettings'] === '1' )
-		) {
+		if ( $this->imdb_admin_values->imdbkeepsettings === '1' ) {
 			$this->logger->info( '[uninstall] Lumière uninstall: keep settings selected, process finished.' );
 			return;
 		}
@@ -132,13 +129,13 @@ final class Uninstall {
 
 		global $wp_filesystem;
 
-		if ( ! isset( $this->imdb_cache_values['imdbcachedir'] ) ) {
+		$lumiere_cache_path = $this->imdb_cache_values->imdbcachedir ?? null;
+		if ( $lumiere_cache_path === null ) {
 			$this->logger->warning( '[uninstall][Cache] Lumière Cache Options unavailable' );
 			return;
 		}
 
 		// Remove cache.
-		$lumiere_cache_path = $this->imdb_cache_values['imdbcachedir'];
 		$this->wp_filesystem_cred( $lumiere_cache_path ); // in trait Files.
 
 		if ( strlen( $lumiere_cache_path ) === 0 || $wp_filesystem->is_dir( $lumiere_cache_path ) === false ) {
@@ -159,14 +156,14 @@ final class Uninstall {
 	 */
 	private function delete_taxonomy(): void {
 
-		if ( ! isset( $this->imdb_data_values ) || ! isset( $this->imdb_admin_values['imdburlstringtaxo'] ) ) {
+		if ( ! isset( $this->imdb_data_values ) || ! isset( $this->imdb_admin_values ) || $this->imdb_admin_values->imdburlstringtaxo === null ) {
 			$this->logger->warning( '[uninstall][Taxonomy terms] Lumière Options unavailable' );
 			return;
 		}
 
 		foreach ( Data::lumiere_array_key_exists_wildcard( $this->imdb_data_values->to_array(), 'imdbtaxonomy*', 'key-value' ) as $key => $value ) {
 
-			$raw_taxonomy = str_replace( 'imdbtaxonomy', '', $this->imdb_admin_values['imdburlstringtaxo'] . (string) $key );
+			$raw_taxonomy = str_replace( 'imdbtaxonomy', '', $this->imdb_admin_values->imdburlstringtaxo . (string) $key );
 			$filter_taxonomy = strtolower( $raw_taxonomy );
 
 			if ( $filter_taxonomy === '' || $filter_taxonomy === '0' ) {
@@ -238,12 +235,12 @@ final class Uninstall {
 
 		global $wp_filesystem;
 
-		if ( ! isset( $this->imdb_admin_values['imdburlstringtaxo'] ) ) {
+		if ( ! isset( $this->imdb_admin_values ) || $this->imdb_admin_values->imdburlstringtaxo === null ) {
 			$this->logger->warning( '[uninstall][Taxonomy template] Lumière Admin Options unavailable' );
 			return;
 		}
 
-		$get_taxo_templates = glob( get_stylesheet_directory() . '/' . Get_Options::LUM_THEME_TAXO_FILENAME_START . $this->imdb_admin_values['imdburlstringtaxo'] . '*' );
+		$get_taxo_templates = glob( get_stylesheet_directory() . '/' . Get_Options::LUM_THEME_TAXO_FILENAME_START . $this->imdb_admin_values->imdburlstringtaxo . '*' );
 
 		// No taxo files found
 		if ( $get_taxo_templates === false || count( $get_taxo_templates ) === 0 ) {

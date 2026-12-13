@@ -136,7 +136,7 @@ final class Logger extends AbstractLogger {
 	 * @return void
 	 */
 	private function attach_file_handler( Admin_Options $admin_options, Level $verbosity ): void {
-		if ( ( $admin_options['imdbdebuglog'] ) !== '1' ) {
+		if ( $admin_options->imdbdebuglog !== '1' ) {
 			return;
 		}
 
@@ -178,7 +178,7 @@ final class Logger extends AbstractLogger {
 	 * @return void
 	 */
 	private function attach_screen_handler( Admin_Options $admin_options, Level $verbosity, bool $screen_output ): void {
-		if ( ( $admin_options['imdbdebugscreen'] ) !== '1' || $screen_output === false ) {
+		if ( $admin_options->imdbdebugscreen !== '1' || $screen_output === false ) {
 			return;
 		}
 

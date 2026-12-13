@@ -54,7 +54,7 @@ final class Taxonomy {
 	private function register_hooks(): void {
 
 		// If taxonomy is not activated, exit.
-		if ( $this->imdb_admin_values['imdbtaxonomy'] !== '1' ) {
+		if ( $this->imdb_admin_values->imdbtaxonomy !== '1' ) {
 			return;
 		}
 
@@ -100,7 +100,7 @@ final class Taxonomy {
 
 		foreach ( $get_taxo_array as $taxonomy_name ) {
 
-			$taxonomy_item = str_replace( $this->imdb_admin_values['imdburlstringtaxo'], '', $taxonomy_name ); // Such as "director"
+			$taxonomy_item = str_replace( (string) $this->imdb_admin_values->imdburlstringtaxo, '', $taxonomy_name ); // Such as "director"
 
 			// Build taxonomy name from the Lumière option row.
 			$full_old_taxonomy = str_replace( 'imdbtaxonomy', '', esc_html( $old_taxonomy . $taxonomy_item ) );
@@ -169,7 +169,7 @@ final class Taxonomy {
 
 		foreach ( $get_taxo_array as $taxonomy_name ) {
 
-			$taxonomy_item = str_replace( $this->imdb_admin_values['imdburlstringtaxo'], '', $taxonomy_name ); // Such as "director"
+			$taxonomy_item = str_replace( (string) $this->imdb_admin_values->imdburlstringtaxo, '', $taxonomy_name ); // Such as "director"
 			$lowered_taxonomy_name = strtolower( $taxonomy_name );
 
 			if ( $lowered_taxonomy_name === '' || $lowered_taxonomy_name === '0' ) {
