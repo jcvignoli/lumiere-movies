@@ -28,6 +28,9 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @phan-type AwardsTitles = array{ titleId: string, titleName: string, titleNote: string|null, titleFullImageUrl: string|null, titleThumbImageUrl: string|null }
  * @phan-type AwardsShort = array{ awardYear: int|null, awardWinner: bool, awardCategory: string|null, awardName: string|null, awardTitles: list<AwardsTitles>, awardNotes: string|null, awardOutcome: string|null }
  * @phan-type AwardsAll = array<string, list<AwardsShort>|array{win?: int, nom?: int}>
+ * @phpstan-type AwardsTitles array{ titleId: string, titleName: string, titleNote: string|null, titleFullImageUrl: string|null, titleThumbImageUrl: string|null }
+ * @phpstan-type AwardsShort array{ awardYear: int|null, awardWinner: bool, awardCategory: string|null, awardName: string|null, awardTitles: list<AwardsTitles>, awardNotes: string|null, awardOutcome: string|null }
+ * @phpstan-type AwardsAll array<string, list<AwardsShort>|array{win?: int, nom?: int}>
  * @extends Parent_Module<'award', AwardsAll, \Lumiere\Vendor\Imdb\Name>
  */
 final class Person_Award extends Parent_Module {
@@ -60,13 +63,14 @@ final class Person_Award extends Parent_Module {
 			$nb_total_items,
 			$nb_rows_display_clickmore,
 			// The function will display the awards films with clickable links.
+			/** @param AwardsTitles $title */
 			fn( array $title ): string => parent::get_popup_film_byid( $title['titleName'], $title['titleId'] )
 		);
 	}
 
 	/**
 	 * Display the Popup version of the module
-	 * @inherit
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_module_popup( string $item_name, array $item_results, int $nb_total_items ): string {
@@ -78,6 +82,7 @@ final class Person_Award extends Parent_Module {
 			$nb_total_items,
 			$nb_rows_display_clickmore,
 			// The function will display the awards films with no links.
+			/** @param AwardsTitles $title */
 			fn( array $title ): string => $title['titleName'] . $title['titleId']
 		);
 	}

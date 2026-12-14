@@ -106,11 +106,20 @@
 		<!-- $_SERVER['XXX'] are seen as string automatically, but not by phpstan -->
 		<RedundantCast>
 			<errorLevel type="suppress">
+				<file name="src/class/Admin/Admin_General.php"/>
+				<file name="src/class/Admin/Admin_Menu.php"/>
 				<file name="src/class/Admin/Metabox_Selection.php"/>
 				<file name="src/class/Admin/Save/Save_Options.php"/>
 				<file name="src/class/Admin/Search_Items.php"/>
-				<file name="src/class/Tools/Ban_Bots.php"/>
+				<file name="src/class/Admin/Submenu/Cache.php"/>
+				<file name="src/class/Admin/Submenu/Datamovie.php"/>
+				<file name="src/class/Admin/Submenu/Dataperson.php"/>
+				<file name="src/class/Admin/Submenu/Help.php"/>
+				<file name="src/class/Admin/Submenu/Main.php"/>
 				<file name="src/class/Frontend/Popups/Head_Popups.php"/>
+				<file name="src/class/Frontend/Main.php"/>
+				<file name="src/class/Plugins/Auto/Oceanwp.php"/>
+				<file name="src/class/Tools/Ban_Bots.php"/>
 			</errorLevel>
 		</RedundantCast>
 		<!-- The way to type @extends or @phpstan-type is not understood by psalm (have to match phan too) -->
