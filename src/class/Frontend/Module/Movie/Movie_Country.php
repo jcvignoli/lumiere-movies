@@ -46,7 +46,7 @@ final class Movie_Country extends Parent_Module implements Interface_Movie_Taxon
 
 	/**
 	 * Display the Country
-	 * @inherit
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
@@ -80,7 +80,7 @@ final class Movie_Country extends Parent_Module implements Interface_Movie_Taxon
 
 	/**
 	 * Display the Popup version of the module, comma separated results
-	 * @inherit
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_module_popup( string $item_name, array $item_results, int $nb_total_items ): string {
@@ -101,7 +101,7 @@ final class Movie_Country extends Parent_Module implements Interface_Movie_Taxon
 
 	/**
 	 * Display the Country for taxonomy
-	 * @inherit
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_module_taxo( \Lumiere\Vendor\Imdb\Title $imdb_class, string $item_name ): string {

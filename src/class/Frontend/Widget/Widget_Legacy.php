@@ -44,7 +44,7 @@ final class Widget_Legacy extends Widget_Selection {
 	}
 
 	/**
-	 * @inheritdoc
+	 * {@inheritDoc}
 	 * Front end output overwrite, use Widget_Frontpage class to get the output
 	 *
 	 * @see \WP_Widget::widget() extended in Widget_Selection

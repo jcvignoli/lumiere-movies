@@ -31,7 +31,7 @@ final class Person_Quotes extends Parent_Module {
 
 	/**
 	 * Display the main module version
-	 * @inherit
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
@@ -76,7 +76,7 @@ final class Person_Quotes extends Parent_Module {
 	/**
 	 * Display the Popup version of the module, all results are displayed in one line comma-separated
 	 * Array of results is sorted by column
-	 * @inherit
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_module_popup( string $item_name, array $item_results, int $nb_total_items ): string {

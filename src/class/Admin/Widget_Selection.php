@@ -160,7 +160,7 @@ class Widget_Selection extends WP_Widget {
 	}
 
 	/**
-	 * @inheritdoc
+	 * {@inheritDoc}
 	 * Outputs the settings update form for Legacy widget.
 	 *
 	 * @see \WP_Widget::form()

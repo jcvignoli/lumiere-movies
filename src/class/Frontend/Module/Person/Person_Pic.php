@@ -31,7 +31,7 @@ final class Person_Pic extends Parent_Module {
 
 	/**
 	 * Display the title and possibly the year
-	 * @inherit
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
@@ -55,7 +55,7 @@ final class Person_Pic extends Parent_Module {
 	/**
 	 * Display the Popup version of the module
 	 * This one is never used, kept for compatibility
-	 * @inherit
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_module_popup( string $item_name, array $item_results, int $nb_total_items ): string {

@@ -32,7 +32,7 @@ final class Person_Pubmovies extends Parent_Module {
 
 	/**
 	 * Display the main module version
-	 * @inherit
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
@@ -78,7 +78,7 @@ final class Person_Pubmovies extends Parent_Module {
 
 	/**
 	 * Display the Popup version of the module
-	 * @inherit
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_module_popup( string $item_name, array $item_results, int $nb_total_items ): string {

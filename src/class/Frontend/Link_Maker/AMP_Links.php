@@ -30,7 +30,7 @@ final class AMP_Links extends Implement_Methods implements Interface_Linkmaker {
 	/**
 	 * Register hooks for the link maker
 	 *
-	 * @inheritdoc
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function register_hooks(): void {
@@ -38,7 +38,7 @@ final class AMP_Links extends Implement_Methods implements Interface_Linkmaker {
 	}
 
 	/**
-	 * @inheritdoc
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_rating_picture( int $rating, int $votes, string $votes_average_txt, string $out_of_ten_txt, string $votes_txt ): string {
@@ -48,7 +48,7 @@ final class AMP_Links extends Implement_Methods implements Interface_Linkmaker {
 	}
 
 	/**
-	 * @inheritdoc
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_picture( string|bool|null $photo_localurl_false, string|bool|null $photo_localurl_true, ?string $movie_title ): string {
@@ -57,7 +57,7 @@ final class AMP_Links extends Implement_Methods implements Interface_Linkmaker {
 	}
 
 	/**
-	 * @inheritdoc
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_medaillon_bio( array $bio_array, int $limit_text_bio = 0 ): string {
@@ -66,7 +66,7 @@ final class AMP_Links extends Implement_Methods implements Interface_Linkmaker {
 	}
 
 	/**
-	 * @inheritdoc
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_plot( string $plot ): string {
@@ -74,7 +74,7 @@ final class AMP_Links extends Implement_Methods implements Interface_Linkmaker {
 	}
 
 	/**
-	 * @inheritdoc
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_popup_people( string $imdb_id, string $name ): string {
@@ -83,7 +83,7 @@ final class AMP_Links extends Implement_Methods implements Interface_Linkmaker {
 	}
 
 	/**
-	 * @inherit
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_popup_film_title( string $title, string $a_class = '' ): string {
@@ -91,7 +91,7 @@ final class AMP_Links extends Implement_Methods implements Interface_Linkmaker {
 	}
 
 	/**
-	 * @inherit
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_external_url( string $title, string $url, string $a_class = '' ): string {
@@ -99,7 +99,7 @@ final class AMP_Links extends Implement_Methods implements Interface_Linkmaker {
 	}
 
 	/**
-	 * @inherit
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_popup_film_id( string $title, string $imdbid, string $a_class = '' ): string {
@@ -107,7 +107,7 @@ final class AMP_Links extends Implement_Methods implements Interface_Linkmaker {
 	}
 
 	/**
-	 * @inheritdoc
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_trailer( string $url, string $website_title ): string {
@@ -115,7 +115,7 @@ final class AMP_Links extends Implement_Methods implements Interface_Linkmaker {
 	}
 
 	/**
-	 * @inheritdoc
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_prodcompany( string $name, string $comp_id = '', string $notes = '' ): string {
@@ -123,7 +123,7 @@ final class AMP_Links extends Implement_Methods implements Interface_Linkmaker {
 	}
 
 	/**
-	 * @inheritdoc
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_officialsites( string $url, string $name ): string {
@@ -131,7 +131,7 @@ final class AMP_Links extends Implement_Methods implements Interface_Linkmaker {
 	}
 
 	/**
-	 * @inheritdoc
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_source( string $mid ): string {

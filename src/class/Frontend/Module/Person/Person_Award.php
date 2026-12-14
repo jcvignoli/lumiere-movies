@@ -37,7 +37,7 @@ final class Person_Award extends Parent_Module {
 
 	/**
 	 * Display the main module version
-	 * @inherit
+	 * {@inheritDoc}
 	 */
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
