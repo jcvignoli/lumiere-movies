@@ -34,7 +34,7 @@ use Lumiere\Config\Settings_Service;
  * @see \Lumiere\Frontend\Popups\Head_Popups Modify the popup header, Parent class, Bot banishement
  * @since 4.3 is child class
  * @since 4.6.2 Links are Polylang compatible
- * @phpstan-import-type TITLESEARCH_RETURNSEARCH from \Lumiere\Plugins\Manual\Imdbphp
+ * @phpstan-import-type SearchArray from \Lumiere\Vendor\Imdb\TitleSearch as TITLESEARCH_RETURNSEARCH
  */
 final class Popup_Movie_Search extends Head_Popups implements Popup_Interface {
 

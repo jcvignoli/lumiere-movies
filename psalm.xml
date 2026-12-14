@@ -25,8 +25,6 @@
 		</ignoreFiles>
 	</projectFiles>
 	<extraFiles>
-		<file name="src/functions.php"/>
-		<file name="src/vars.php"/>
 		<directory name="dist/vendor"/>
 	</extraFiles>
 	<stubs>
@@ -39,8 +37,9 @@
 	</stubs>
 	<globals>
 		<!-- Personal Globals Psalm is not aware of -->
+		<var name="_REQUEST" type="array&lt;string, string&gt;"/>
 		<var name="_GET" type="array{ taxotype: string, amp: string|null, wpamp: string|null, search_nonce: string, itemsearched: string, select_search_type: string, film: string|null, norecursive: string|null, info: string|null, info_person: string|null, mid: string|null, mainoption: string|null, subsection: string, helpsub: string|null, widgetoption: string|null, dothis: string, type: string, where: string, _wpnonce_linkcopytaxo: string, cacheoption: string|null, _nonce_cache_deleteindividual: string, _nonce_cache_refreshindividual: string, _wpnonce_lum_taxo_polylangform: string, tag_lang: string|null, page: string|null, _wp_http_referer: string, submit_lang: string, _wpnonce: string }"/>
-		<var name="_POST" type="array{ imdb_imdburlstringtaxo: string, imdb_imdburlpopups: string, lum_widget_movieid: string,  lum_widget_movietitle: string, lum_form_type_query: string, lum_form_query_value: string, _lum_autotitle_perpost: string, lum_metabox_nonce: string, lumiere_update_main_settings: string|null, '_nonce_main_settings': string, lumiere_reset_main_settings: string|null, lumiere_update_cache_settings: string, lumiere_update_data_movie_settings: string, '_nonce_cache_settings': string, lumiere_reset_cache_settings: string, lumiere_update_data_settings: string, '_nonce_data_settings': string, lumiere_reset_data_movie_settings: string, imdbwidgetorder: string, imdbwidgetorderContainer: array{string}|null, imdb_cachedeletefor_movies: array|null, imdb_cachedeletefor_people: array|null, imdb_imdbcacheautorefreshcron: string, imdb_imdbcachekeepsizeunder: string, delete_ticked_cache: string, delete_query_cache: string, delete_all_cache: string, _nonce_cache_all_and_query_check: string, _wpnonce_lum_taxo_polylangform: string, imdbpopup_modal_window: string, imdb_imdburlstringtaxo_terms: string, imdb_imdbtaxonomy: string, refresh_ticked_cache: string, lumiere_update_data_person_settings: string, _nonce_data_person_settings: string, lumiere_reset_data_person_settings: string, person_order: string }"/>
+		<var name="_POST" type="array{ imdb_imdburlstringtaxo: string, imdb_imdburlpopups: string, lum_widget_movieid: string,  lum_widget_movietitle: string, lum_form_type_query: string, lum_form_query_value: string, _lum_autotitle_perpost: string, lum_metabox_nonce: string, lumiere_update_main_settings: string|null, '_nonce_main_settings': string, lumiere_reset_main_settings: string|null, lumiere_update_cache_settings: string, lumiere_update_data_movie_settings: string, '_nonce_cache_settings': string, lumiere_reset_cache_settings: string, lumiere_update_data_settings: string, '_nonce_data_settings': string, lumiere_reset_data_movie_settings: string, imdbwidgetorder: string, imdbwidgetorderContainer: list&lt;string&gt;|null, imdb_cachedeletefor_movies: array|null, imdb_cachedeletefor_people: array|null, imdb_imdbcacheautorefreshcron: string, imdb_imdbcachekeepsizeunder: string, delete_ticked_cache: string, delete_query_cache: string, delete_all_cache: string, _nonce_cache_all_and_query_check: string, _wpnonce_lum_taxo_polylangform: string, imdbpopup_modal_window: string, imdb_imdburlstringtaxo_terms: string, imdb_imdbtaxonomy: string, refresh_ticked_cache: string, lumiere_update_data_person_settings: string, _nonce_data_person_settings: string, lumiere_reset_data_person_settings: string, person_order: string }"/>
 	</globals>
 	<issueHandlers>
 		<InvalidDocblock>
@@ -49,7 +48,6 @@
 				<directory name="vendor/php-stubs/wp-cli-stubs"/>
 			</errorLevel>
 		</InvalidDocblock>
-
 		<!-- Remove the include error, since the includes for webserver are different from local -->
 		<UnresolvableInclude errorLevel="suppress"/>
 		<!-- Remove can't concatenate with null, it's actually untrue since PHP automatically transforms null to empty -->
@@ -86,6 +84,25 @@
 				<directory name="src/class/Updates/"/>
 			</errorLevel>
 		</InvalidArrayAssignment>
+		<!-- map_deep() stub returns array-key instead of int -->
+		<InvalidOperand>
+			<errorLevel type="suppress">
+				<file name="src/class/Admin/Save/Save_Options.php"/>
+			</errorLevel>
+		</InvalidOperand>
+		<!-- WP_DEBUG_LOG stub is false, whereas at runtime it can be bool|string -->
+		<TypeDoesNotContainType>
+			<errorLevel type="suppress">
+				<file name="src/class/Admin/Admin_Menu.php"/>
+				<file name="src/class/Config/Settings.php"/>
+			</errorLevel>
+		</TypeDoesNotContainType>
+		<FalseOperand>
+			<errorLevel type="suppress">
+				<file name="src/class/Config/Settings.php"/>
+			</errorLevel>
+		</FalseOperand>
+
 		<!-- $_SERVER['XXX'] are seen as string automatically, but not by phpstan -->
 		<RedundantCast>
 			<errorLevel type="suppress">

@@ -31,11 +31,6 @@ use ReflectionNamedType;
 abstract class Abstract_Options {
 
 	/**
-	 * Final constructor so static instantiation via from_array() is safe.
-	 */
-	final public function __construct() {}
-
-	/**
 	 * Tracks keys explicitly present during hydration or set().
 	 *
 	 * @var array<string, bool>

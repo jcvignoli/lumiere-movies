@@ -29,8 +29,8 @@ use Lumiere\Tools\Validate_Get;
  * Is available at wp-admin/lumiere/search/, and in edit post interface. Also in Help admin section.
  *
  * @see \Lumiere\Admin Call this page in add_filter( 'template_include' )
- * @phpstan-import-type TITLESEARCH_RETURNSEARCH from Imdbphp
- * @phpstan-import-type NAMESEARCH_RETURNSEARCH from Imdbphp
+ * @phpstan-import-type SearchArray from \Lumiere\Vendor\Imdb\TitleSearch as TITLESEARCH_RETURNSEARCH
+ * @phpstan-import-type SearchArray from \Lumiere\Vendor\Imdb\NameSearch as NAMESEARCH_RETURNSEARCH
  */
 final class Search_Items {
 
@@ -288,8 +288,7 @@ final class Search_Items {
 			echo "\n\t\t<span class='lumiere_bold'>" . esc_html__( 'IMDb ID:', 'lumiere-movies' ) . '</span> ';
 			$res_scd_column_header = $res[ $second_column_header ] ?? null;
 			echo isset( $res_scd_column_header )
-				/** @phan-suppress-next-line PhanTypeMismatchArgumentNullable (PHPStan says otherwise) */
-				? "\n\t\t" . '<span class="lum_search_imdbid" id="imdbid_' . esc_html( $res_scd_column_header ) . '">' . esc_html( $res[ $second_column_header ] ) . '</span>'
+				? "\n\t\t" . '<span class="lum_search_imdbid" id="imdbid_' . esc_html( $res_scd_column_header ) . '">' . esc_html( $res_scd_column_header ) . '</span>'
 				: '(' . esc_html__( 'no IMDb ID found', 'lumiere-movies' ) . ')';
 			echo "\n\t</div>";
 			echo "\n</div>";

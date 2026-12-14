@@ -30,7 +30,6 @@ use Lumiere\Plugins\Manual\Imdbphp;
  * Main class display items
  * Meant to be used as a filter
  *
- * @phpstan-import-type TITLESEARCH_RETURNSEARCH from \Lumiere\Plugins\Manual\Imdbphp
  * @phpstan-type MOVIE_QUERY array{bymid?: string, byname?: string}
  * @since 4.8 Stopped using add_filter( 'the_content') using block/render.php instead
  * @since 4.8.2 moved obsolete methods to Front_Parser_Obsolete
