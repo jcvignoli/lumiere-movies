@@ -257,11 +257,8 @@ class Admin_Menu {
 	 * @return string
 	 */
 	private function get_current_page(): string {
-
 		$get_page = filter_input( INPUT_GET, 'page', FILTER_SANITIZE_URL );
-		$current_step = $get_page !== false ? $get_page : '';
-		// @phpstan-ignore argument.type (Parameter #3 $subject of function str_replace expects array<string>|string, string|null given => it can't be null, not using FILTER_NULL_ON_FAILURE flag)
-		return str_replace( $this->get_id() . '_options', '', $current_step );
+		return str_replace( $this->get_id() . '_options', '', (string) $get_page );
 	}
 
 	/**

@@ -38,6 +38,7 @@ final class Widget_Legacy extends Widget_Selection {
 		add_action(
 			'widgets_init',
 			function () {
+				/** @psalm-suppress InvalidArgument */
 				register_widget( __CLASS__ );
 			}
 		);

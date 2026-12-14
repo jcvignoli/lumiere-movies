@@ -548,7 +548,7 @@ final class Save_Options extends Save_Helper {
 				$val_final = [];
 				foreach ( $post_value_san as $val_array_key => $val_array_value ) {
 					// use the row number as value; add one since it's supposed to start at 1 in Settings.
-					$val_final[ $val_array_value ] = strval( $val_array_key + 1 );
+					$val_final[ $val_array_value ] = strval( (int) $val_array_key + 1 );
 				}
 			} elseif ( is_string( $postvalue ) ) {
 				// Sanitize.

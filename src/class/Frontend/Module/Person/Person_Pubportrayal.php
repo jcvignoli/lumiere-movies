@@ -26,6 +26,7 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.8.2 Using interface
  *
  * @phan-type PubListPhan = array{ title: string, id: string, year: int|null }
+ * @phpstan-type PubListPhan array{ title: string, id: string, year: int|null }
  * @extends Parent_Module<'pubportrayal', list<PubListPhan>, \Lumiere\Vendor\Imdb\Name>
  */
 final class Person_Pubportrayal extends Parent_Module {
@@ -37,6 +38,7 @@ final class Person_Pubportrayal extends Parent_Module {
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
 
+		/** @var list<PubListPhan> */
 		$item_results = $imdb_class->$item_name();
 		$nb_total_items = count( $item_results );
 		$nb_rows_click_more = $this->settings->get_person_option( 'number' )[ $item_name . '_number' ] !== null ? intval( $this->settings->get_person_option( 'number' )[ $item_name . '_number' ] ) : 5; /** max number of movies before breaking with "see all" */

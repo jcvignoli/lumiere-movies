@@ -194,7 +194,7 @@ final class Widget_Frontpage {
 			$get_post_meta = get_post_meta( $post_id, $post_meta_custom, false /* false to get an array of values, can have many */ );
 			if ( $get_post_meta !== false && count( $get_post_meta ) > 0 ) {
 				foreach ( $get_post_meta as $value ) {
-					if ( strlen( $value ) === 0 ) { // continue if the metavar key has no value.
+					if ( ! is_string( $value ) || strlen( $value ) === 0 ) { // continue if the metavar key has no value.
 						continue;
 					}
 					$movies_array[ $type[0] ][ $type[1] ] = esc_html( $value );

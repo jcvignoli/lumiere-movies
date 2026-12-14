@@ -66,20 +66,6 @@
 				<directory name="src/class/Updates/"/>
 			</errorLevel>
 		</InvalidArrayAccess>
-		<!-- map_deep() stub returns array-key instead of int -->
-		<InvalidOperand>
-			<errorLevel type="suppress">
-				<file name="src/class/Admin/Save/Save_Options.php"/>
-			</errorLevel>
-		</InvalidOperand>
-		<!-- WP_DEBUG_LOG stub is false, whereas at runtime it can be bool|string -->
-		<TypeDoesNotContainType>
-			<errorLevel type="suppress">
-				<file name="src/class/Admin/Admin_Menu.php"/>
-				<file name="src/class/Config/Settings.php"/>
-			</errorLevel>
-		</TypeDoesNotContainType>
-
 		<!-- $_SERVER['XXX'] are seen as string automatically, but not by phpstan -->
 		<RedundantCast>
 			<errorLevel type="suppress">
@@ -100,11 +86,5 @@
 				<file name="src/class/Tools/Ban_Bots.php"/>
 			</errorLevel>
 		</RedundantCast>
-		<!-- The way to type @extends or @phpstan-type is not understood by psalm (have to match phan too) -->
-		<UndefinedDocblockClass>
-			<errorLevel type="suppress">
-				<directory name="src/class/Frontend/Module/"/>
-			</errorLevel>
-		</UndefinedDocblockClass>
 	</issueHandlers>
 </psalm>

@@ -306,18 +306,11 @@ class Settings extends Settings_Helper {
 		/**
 		 * Build debug path: 1/ Use it as it is if it starts with '/', it's absolute, 2/ Add ABSPATH if it doesn't start with '/'
 		 */
-		$debug_path = null;
-		/**
-		 * @phpstan-ignore function.impossibleType,booleanAnd.alwaysFalse (PHPStan can't understand that WP_DEBUG_LOG is a const that can be string and bool)
-		 */
-		if ( defined( 'WP_DEBUG_LOG' ) && is_string( WP_DEBUG_LOG ) && str_starts_with( WP_DEBUG_LOG, '/' ) ) {
-			$debug_path = WP_DEBUG_LOG;
-			/**
-			 * @phpstan-ignore function.impossibleType, isset.variable (PHPStan can't understand that WP_DEBUG_LOG is a const that can be string and bool)
-			 */
-		} elseif ( ! isset( $debug_path ) && defined( 'WP_DEBUG_LOG' ) && is_string( WP_DEBUG_LOG ) ) {
-			$debug_path = ABSPATH . WP_DEBUG_LOG;
-		}
+		$wp_debug_log = defined( 'WP_DEBUG_LOG' ) ? constant( 'WP_DEBUG_LOG' ) : false;
+		/** @phpstan-ignore function.impossibleType */
+		$debug_path = is_string( $wp_debug_log )
+			? ( str_starts_with( $wp_debug_log, '/' ) ? $wp_debug_log : ABSPATH . $wp_debug_log )
+			: WP_CONTENT_DIR . '/debug.log';
 
 		// Convert the current language to something that can be used later, from "US-EN" to "US_EN"
 		$lang = str_replace( '-', '_', get_bloginfo( 'language' ) );
@@ -345,8 +338,7 @@ class Settings extends Settings_Helper {
 			'imdblanguage'                => $lang,
 			'imdbdebug'                   => '0',                        /* Debug */
 			'imdbdebuglog'                => '0',                        /* Log debug */
-			/** @phpstan-ignore nullCoalesce.variable (PHPStan can't understand that WP_DEBUG_LOG is a const that can be string and bool) */
-			'imdbdebuglogpath'            => $debug_path ?? WP_CONTENT_DIR . '/debug.log',
+			'imdbdebuglogpath'            => $debug_path,
 			'imdbdebuglevel'              => 'DEBUG',                    /* Debug levels: EMERGENCY, ALERT, CRITICAL,
 											ERROR, WARNING, NOTICE, INFO, DEBUG */
 			'imdbdebugscreen'             => '1',                        /* Show debug on screen */

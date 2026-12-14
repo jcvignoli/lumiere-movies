@@ -50,7 +50,7 @@ function randomizer_string_or_false() {
  * The WP_DEBUG_LOG is either bool or string, but is defined as only bool in stubs
  * Using random function to have two different types of outputs defined
  */
-if ( ! defined( 'WP_DEBUG_LOG' ) ) { /** for phan */
+if ( ! defined( 'WP_DEBUG_LOG' ) && false ) { /** for phan */
 	define( 'WP_DEBUG_LOG', randomizer_string_or_false() );
 }
 

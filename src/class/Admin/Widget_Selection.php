@@ -17,6 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use Lumiere\Config\Get_Options;
+use Lumiere\Frontend\Widget\Widget_Legacy;
 use WP_Widget;
 
 /**
@@ -117,7 +118,8 @@ class Widget_Selection extends WP_Widget {
 			add_action(
 				'widgets_init',
 				function () {
-					register_widget( 'Lumiere\Frontend\Widget\Widget_Legacy' );
+					/** @psalm-suppress InvalidArgument */
+					register_widget( Widget_Legacy::class );
 				},
 				12
 			);
