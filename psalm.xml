@@ -54,36 +54,18 @@
 		<PossiblyNullOperand errorLevel="suppress"/>
 		<!-- Lumiere is poorly written, I know -->
 		<PropertyNotSetInConstructor errorLevel="suppress"/>
-		<!-- Didn't find any other way to remove these MissingTemplateParam -->
-		<MissingTemplateParam>
-			<errorLevel type="suppress">
-				<file name="src/class/Admin/Widget_Selection.php"/>
-				<file name="src/class/Plugins/Auto/Polylang.php"/>
-				<!-- The way to type @extends or @phpstan-type is not understood by psalm (have to match phan too) -->
-				<directory name="src/class/Frontend/Module/"/>
-			</errorLevel>
-		</MissingTemplateParam>
+
 		<!-- src/class/Updates/ includes options that disappeared -->
 		<InvalidArrayOffset>
 			<errorLevel type="suppress">
 				<directory name="src/class/Updates/"/>
 			</errorLevel>
 		</InvalidArrayOffset>
-		<PossiblyInvalidArrayAccess>
-			<errorLevel type="suppress">
-				<directory name="src/class/Updates/"/>
-			</errorLevel>
-		</PossiblyInvalidArrayAccess>
 		<InvalidArrayAccess>
 			<errorLevel type="suppress">
 				<directory name="src/class/Updates/"/>
 			</errorLevel>
 		</InvalidArrayAccess>
-		<InvalidArrayAssignment>
-			<errorLevel type="suppress">
-				<directory name="src/class/Updates/"/>
-			</errorLevel>
-		</InvalidArrayAssignment>
 		<!-- map_deep() stub returns array-key instead of int -->
 		<InvalidOperand>
 			<errorLevel type="suppress">
@@ -97,15 +79,11 @@
 				<file name="src/class/Config/Settings.php"/>
 			</errorLevel>
 		</TypeDoesNotContainType>
-		<FalseOperand>
-			<errorLevel type="suppress">
-				<file name="src/class/Config/Settings.php"/>
-			</errorLevel>
-		</FalseOperand>
 
 		<!-- $_SERVER['XXX'] are seen as string automatically, but not by phpstan -->
 		<RedundantCast>
 			<errorLevel type="suppress">
+				<file name="src/class/Admin/Admin.php"/>
 				<file name="src/class/Admin/Admin_General.php"/>
 				<file name="src/class/Admin/Admin_Menu.php"/>
 				<file name="src/class/Admin/Metabox_Selection.php"/>

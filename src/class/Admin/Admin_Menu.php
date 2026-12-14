@@ -23,6 +23,11 @@ use Lumiere\Admin\Cache\Cache_Files_Management;
 use Lumiere\Admin\Admin_General;
 use Lumiere\Admin\Copy_Templates\Detect_New_Theme;
 use Lumiere\Admin\Save\Save_Options;
+use Lumiere\Admin\Submenu\Cache;
+use Lumiere\Admin\Submenu\Datamovie;
+use Lumiere\Admin\Submenu\Dataperson;
+use Lumiere\Admin\Submenu\Help;
+use Lumiere\Admin\Submenu\Main;
 
 /**
  * Display Admin Menus: Top, Left and default menus
@@ -453,17 +458,19 @@ class Admin_Menu {
 	 */
 	public function get_admin_submenu(): void {
 
-		$class_name_from_page = strlen( $this->get_current_page() ) > 0 ? $this->get_current_page() : '_main';
-		$class_name_cleaned = ucfirst( str_replace( '_', '', $class_name_from_page ) );
-		$full_class_name = '\Lumiere\Admin\Submenu\\' . $class_name_cleaned;
+		$current_page = $this->get_current_page();
+		$instance = match ( $current_page ) {
+			'', '_main'    => new Main(),
+			'_data_movie'  => new Datamovie(),
+			'_data_person' => new Dataperson(),
+			'_cache'       => new Cache(),
+			'_help'        => new Help(),
+			default        => null,
+		};
 
-		if ( class_exists( $full_class_name ) ) {
+		if ( $instance !== null ) {
 
-			$instance = new $full_class_name();
-
-			if ( method_exists( $instance, 'lum_submenu_start' ) ) {
-				$instance->lum_submenu_start( new Cache_Files_Management(), wp_create_nonce( 'check_display_page' ) );
-			}
+			$instance->lum_submenu_start( new Cache_Files_Management(), wp_create_nonce( 'check_display_page' ) );
 
 			// Signature.
 			$this->include_with_vars(

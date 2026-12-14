@@ -26,7 +26,8 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.8.2 Using interface
  *
  * @phan-type PubList = array{title: string, id: string, year: int|null, seriesTitle: string|null, seriesSeason: int|null, seriesEpisode: int|null }
- * @phan-extends Parent_Module<'pubmovies', list<PubList>, \Lumiere\Vendor\Imdb\Name>
+ * @phpstan-type PubList array{title: string, id: string, year: int|null, seriesTitle: string|null, seriesSeason: int|null, seriesEpisode: int|null }
+ * @extends Parent_Module<'pubmovies', list<PubList>, \Lumiere\Vendor\Imdb\Name>
  */
 final class Person_Pubmovies extends Parent_Module {
 
