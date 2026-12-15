@@ -11,7 +11,7 @@ PSALM_BIN=./vendor/bin/psalm
 ALL_BINS=( "$PHPCS_BIN" "$PHPCBF_BIN" "$PHPSTAN_BIN" "$PHAN_BIN" "$PSALM_BIN" )
 PHPSTAN_ACTIVATED=1
 PHAN_ACTIVATED=1
-PSALM_ACTIVATED=0 # too many errors
+PSALM_ACTIVATED=1
 
 # Check Analytics tools installation
 for bin in "${ALL_BINS[@]}";do
@@ -56,7 +56,7 @@ if [ "$FILES" != "" ];then
 
     if [[ "$PSALM_ACTIVATED" == 1 ]]; then
         echo "[Pre-commit] Running Psalm on PHP files..."
-        PSALM_ANALYSE=$($PSALM_BIN --no-cache $FILES)
+        PSALM_ANALYSE=$($PSALM_BIN --no-cache)
         if [ $? != 0 ];then
             echo -e "\n$PSALM_ANALYSE\n"
             echo -e "\033[1m\033[31m[Pre-commit] Psalm has errors, fix them before uploading to git.\033[0m\n"

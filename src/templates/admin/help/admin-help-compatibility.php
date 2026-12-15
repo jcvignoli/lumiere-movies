@@ -59,8 +59,8 @@ $lumiere_compatsection_processed = $variables['compat_section'];
 		for ( $lumiere_i = 1; $lumiere_i < $lumiere_count_compat; $lumiere_i++ ) {  ?>
 
 		<div><?php
-		$lumiere_compat_text = is_string( $lumiere_compatsection_processed[ $lumiere_i ] ) ? $lumiere_compatsection_processed[ $lumiere_i ] : '';
-		echo wp_kses( str_replace( "\n", '', $lumiere_compat_text ), $lumiere_escape_wp_kses );
+		$lumiere_raw_text = $lumiere_compatsection_processed[ $lumiere_i ];
+		echo is_string( $lumiere_raw_text ) ? wp_kses( str_replace( "\n", '', $lumiere_raw_text ), $lumiere_escape_wp_kses ) : '';
 		?></div>
 
 			<?php

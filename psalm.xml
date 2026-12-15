@@ -31,6 +31,7 @@
 		<file name="vendor/skaut/wordpress-stubs/stubs/WordPress/functions.php"/>
 		<file name="vendor/php-stubs/wordpress-stubs/wordpress-stubs.php"/>
 		<file name="tests/extra_statics_tools/wpcli.php"/>		
+		<file name="tests/extra_statics_tools/psalm-extra.php"/><!-- extra definitions not included in bootstrap -->
 		<!--<file name="vendor/php-stubs/wp-cli-stubs/wp-cli-stubs.php" /> defined in wpcli.php -->
 		<file name="vendor/php-stubs/wp-cli-stubs/wp-cli-commands-stubs.php"/>
 		<file name="vendor/php-stubs/wp-cli-stubs/wp-cli-i18n-stubs.php"/>
@@ -52,9 +53,12 @@
 		<UnresolvableInclude errorLevel="suppress"/>
 		<!-- Remove can't concatenate with null, it's actually untrue since PHP automatically transforms null to empty -->
 		<PossiblyNullOperand errorLevel="suppress"/>
-		<!-- Lumiere is poorly written, I know -->
-		<PropertyNotSetInConstructor errorLevel="suppress"/>
-
+		<!-- Prevents "ArgumentTypeCoercion - dist/vendor/Monolog/Handler/StreamHandler.php:53:29" -->
+		<ArgumentTypeCoercion>
+			<errorLevel type="suppress">
+				<directory name="dist/vendor"/>
+			</errorLevel>
+		</ArgumentTypeCoercion>
 		<!-- src/class/Updates/ includes options that disappeared -->
 		<InvalidArrayOffset>
 			<errorLevel type="suppress">

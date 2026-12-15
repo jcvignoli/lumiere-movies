@@ -101,7 +101,7 @@ trait Main {
 	 * Always valid if admin is connected
 	 *
 	 * @param string $nonce_name by default '_wpnonce'
-	 * @param int|string $nonce_action by default -1, which means no action name at all
+	 * @param -1|string $nonce_action by default -1, which means no action name at all
 	 * @return bool
 	 */
 	public function check_nonce( string $nonce_name = '_wpnonce', int|string $nonce_action = -1 ): bool {
@@ -117,7 +117,7 @@ trait Main {
 	 * Always valid if admin is connected
 	 *
 	 * @param string $nonce_name by default '_wpnonce'
-	 * @param int|string $nonce_action by default -1, which means no action name at all
+	 * @param -1|string $nonce_action by default -1, which means no action name at all
 	 * @return void Die if invalid nonce
 	 */
 	public function check_nonce_die( string $nonce_name = '_wpnonce', int|string $nonce_action = -1 ): void {

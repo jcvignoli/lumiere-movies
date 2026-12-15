@@ -9,6 +9,7 @@
  */
 declare( strict_types = 1 );
 
+/** @psalm-suppress ParadoxicalCondition -- ABSPATH is already checked in lumiere-movies.php before require_once */
 if ( ! defined( 'ABSPATH' ) ) {
 	wp_die( 'Lumière Movies: You can not call directly this page' );
 }

@@ -79,9 +79,13 @@ final class Movie_Actor extends Parent_Module implements Interface_Movie_Taxonom
 				parent::get_popup_person( $item_results[ $i ]['imdb'] ?? '', $item_results[ $i ]['name'] ?? '' )
 			);
 
+			$second_column = isset( $item_results[ $i ]['character'][0] ) && strlen( $item_results[ $i ]['character'][0] ) > 0
+				? $item_results[ $i ]['character'][0]
+				: '<i>' . __( 'role unknown', 'lumiere-movies' ) . '</i>';
+
 			$output .= $this->output_class->misc_layout(
 				'two_columns_second',
-				isset( $item_results[ $i ]['character'][0] ) && strlen( $item_results[ $i ]['character'][0] ) > 0 ? $item_results[ $i ]['character'][0] : '<i>' . __( 'role unknown', 'lumiere-movies' ) . '</i>'
+				$second_column
 			);
 
 		}

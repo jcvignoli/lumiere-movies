@@ -158,7 +158,8 @@ final class Metabox_Selection {
 				<?php
 				foreach ( $this->custom_meta_selection as $key => $value ) {
 					echo '<option value="' . esc_attr( $value ) . '"';
-					echo strlen( get_post_meta( $object->ID, $value, true ) ) > 0 ? ' selected' : '';
+					$get_post_meta = get_post_meta( $object->ID, $value, true );
+					echo is_string( $get_post_meta ) && strlen( $get_post_meta ) > 0 ? ' selected' : '';
 					echo '>' . esc_attr( $key ) . '</option>';
 				}
 				?>
@@ -169,7 +170,10 @@ final class Metabox_Selection {
 				<label for="lum_form_query_value"><?php esc_html_e( 'Title/Name or ID:', 'lumiere-movies' ); ?></label>
 				<input id="lum_form_query_value" name="lum_form_query_value" class="lum_width_fillall" type="text" value="<?php
 				foreach ( $this->custom_meta_selection as $value ) {
-					echo esc_attr( get_post_meta( $object->ID, $value, true ) );
+					$post_meta = get_post_meta( $object->ID, $value, true );
+					if ( is_string( $post_meta ) ) {
+						echo esc_attr( $post_meta );
+					}
 				}
 				?>">
 			</div>

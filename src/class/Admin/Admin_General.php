@@ -46,7 +46,7 @@ trait Admin_General {
 	 * Can work with Nonce Name or Nonce Token, but one is mandatory.
 	 *
 	 * @param string $nonce_name Optional: because by default '_wpnonce'
-	 * @param int|string $nonce_action Optional: by default -1 that means no action name
+	 * @param -1|string $nonce_action Optional: by default -1 that means no action name
 	 * @param string $nonce_token Optional: token nonce, ie 'a244uv223', by default ''
 	 * @return bool True if nonce is valid (either 1 or 2 on success)
 	 */
@@ -71,7 +71,7 @@ trait Admin_General {
 	 * Works only with Nonce Name (no token)
 	 *
 	 * @param string $nonce_name Optional: because by default '_wpnonce'
-	 * @param int|string $nonce_action Optional: by default -1, which means no action name at all
+	 * @param -1|string $nonce_action Optional: by default -1, which means no action name at all
 	 * @return void Die if invalid nonce
 	 */
 	public function is_valid_nonce_die( string $nonce_name = '_wpnonce', int|string $nonce_action = -1 ): void {

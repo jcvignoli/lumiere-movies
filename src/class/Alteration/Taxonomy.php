@@ -105,6 +105,7 @@ final class Taxonomy {
 			// Build taxonomy name from the Lumière option row.
 			$full_old_taxonomy = str_replace( 'imdbtaxonomy', '', esc_html( $old_taxonomy . $taxonomy_item ) );
 			$full_new_taxonomy = str_replace( 'imdbtaxonomy', '', esc_html( $new_taxonomy . $taxonomy_item ) );
+
 			$lowered_full_new_taxonomy = strtolower( $full_new_taxonomy );
 
 			if ( $lowered_full_new_taxonomy === '' || $lowered_full_new_taxonomy === '0' ) {
@@ -113,6 +114,7 @@ final class Taxonomy {
 			}
 
 			// Register new taxonomy to make sure they are available to below functions.
+			/** @psalm-var lowercase-string&non-falsy-string $lowered_full_new_taxonomy */
 			register_taxonomy( $lowered_full_new_taxonomy, [ 'page', 'post' ], [ 'public' => true ] );
 
 			// Run update query
@@ -178,6 +180,7 @@ final class Taxonomy {
 			}
 
 			// Register activated taxonomies
+			/** @psalm-var lowercase-string&non-falsy-string $lowered_taxonomy_name */
 			register_taxonomy(
 				$lowered_taxonomy_name,
 				[ 'page', 'post' ],

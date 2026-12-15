@@ -52,7 +52,7 @@ final class Polylang implements Plugins_Interface {
 	 *
 	 * @var array<string, class-string<Plugins_Interface>>
 	 */
-	private array $active_plugins;
+	private array $active_plugins = [];
 
 	/**
 	 * Constructor

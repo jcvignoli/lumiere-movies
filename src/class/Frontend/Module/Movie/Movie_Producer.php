@@ -79,18 +79,9 @@ final class Movie_Producer extends Parent_Module implements Interface_Movie_Taxo
 				parent::get_popup_person( $item_results[ $i ]['imdb'], $item_results[ $i ]['name'] )
 			);
 
-			$count_jobs = isset( $item_results[ $i ]['jobs'] ) && count( $item_results[ $i ]['jobs'] ) > 0 ? count( $item_results[ $i ]['jobs'] ) : 0;
-			$second_column = '';
-			if ( $count_jobs > 0 ) {
-				for ( $j = 0; $j < $count_jobs; $j++ ) {
-					$second_column .= $item_results[ $i ]['jobs'][ $j ];
-					if ( $j < ( $count_jobs - 1 ) ) {
-						$second_column .= ', ';
-					}
-				}
-			} elseif ( $count_jobs === 0 ) {
-				$second_column .= '&nbsp;';
-			}
+			$second_column = isset( $item_results[ $i ]['jobs'] ) && count( $item_results[ $i ]['jobs'] ) > 0
+				? implode( ', ', $item_results[ $i ]['jobs'] )
+				: '&nbsp;';
 
 			$output .= $this->output_class->misc_layout(
 				'two_columns_second',

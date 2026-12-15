@@ -12,14 +12,8 @@
 // General constants.
 require_once 'extra_statics_tools/constants.php';
 require_once 'extra_statics_tools/functions.php';
+// require_once 'extra_statics_tools/psalm-extra.php'; => never include it, not meant to be in bootstrap but started on its own
 require_once 'extra_statics_tools/classes.php';
-
-/** phan must not know this, so define it here */
-function lum_protect_direct_call(){}
 
 // Bootstrap
 require_once 'src/vendor/autoload.php';
-
-// Global functions
-// deactivated 01/2026
-//require_once 'src/functions.php';

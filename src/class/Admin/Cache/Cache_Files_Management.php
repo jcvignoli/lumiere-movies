@@ -236,7 +236,7 @@ final class Cache_Files_Management {
 				return;
 
 				// Everything has already been processed, exit.
-			} elseif ( $array_all_items !== false && count( $array_all_items ) === 0 ) {
+			} elseif ( is_array( $array_all_items ) && count( $array_all_items ) === 0 ) {
 
 				$this->logger->debug( '[Cache_Tools] Already processed all rows for *' . $movie_or_people . '*, a new batch of refresh will start on the ' . (string) wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), intval( $lumiere_next_cron_run ) ) );
 				continue;

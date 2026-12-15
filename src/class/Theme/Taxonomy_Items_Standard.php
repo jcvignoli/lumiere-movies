@@ -4,7 +4,7 @@
  * You can replace the occurences of the word s_tandar_d (without the underscores), rename this file, and then copy it in your theme folder
  * Or easier: just use Lumière admin interface to do it automatically
  *
- * Version: 3.2.11
+ * Version: 3.2.12
  *
  * TemplateAutomaticUpdate Remove this line if you do not want this template to be automatically updated when a new template version is released
  * @package       lumieremovies
@@ -64,11 +64,6 @@ final class Taxonomy_Items_Standard {
 		private readonly Settings_Service $settings = new Settings_Service(),
 		private readonly Logger $logger = new Logger(),
 	) {
-		// Run on taxonomy pages only.
-		if ( is_tax() === false ) {
-			return;
-		}
-
 		// Build the taxonomy name.
 		$this->taxonomy = esc_html( $this->settings->get_admin_option( 'imdburlstringtaxo' ) . 'standard' );
 	}
@@ -276,6 +271,8 @@ final class Taxonomy_Items_Standard {
 		return is_object( $term_obj ) ? $term_obj->$type : '';
 	}
 }
-
-$lumiere_item_standard_class = new Taxonomy_Items_Standard( new Plugins_Start( [ 'imdbphp' ] ) );
-$lumiere_item_standard_class->lum_select_layout();
+// Run on taxonomy pages only.
+if ( is_tax() === false ) {
+	$lumiere_item_standard_class = new Taxonomy_Items_Standard( new Plugins_Start( [ 'imdbphp' ] ) );
+	$lumiere_item_standard_class->lum_select_layout();
+}

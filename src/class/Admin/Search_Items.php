@@ -231,25 +231,19 @@ final class Search_Items {
 			: Item_Type::MOVIE;
 		$this->logger->debug( "[admin search] Querying *$this->item_searched* of type " . $select_search_type->value );
 
-		$results = [];
-		$first_column_header = 'title';
-		$second_column_header = 'imdbid';
-		if ( $select_search_type === Item_Type::MOVIE ) {
-
-			/** @phpstan-var TITLESEARCH_RETURNSEARCH $results */
-			$results = $this->imdbphp_class->search_movie_title(
+		/** @phpstan-var TITLESEARCH_RETURNSEARCH|NAMESEARCH_RETURNSEARCH $results */
+		$results = match ( $select_search_type ) {
+			Item_Type::MOVIE => $this->imdbphp_class->search_movie_title(
 				$this->item_searched ?? '',
 				$this->logger,
-			);
-		} elseif ( $select_search_type === Item_Type::PERSON ) {
-			/** @phpstan-var NAMESEARCH_RETURNSEARCH $results */
-			$results = $this->imdbphp_class->search_person_name(
+			),
+			Item_Type::PERSON => $this->imdbphp_class->search_person_name(
 				$this->item_searched ?? '',
 				$this->logger,
-			);
-			$first_column_header = 'name';
-			$second_column_header = 'id';
-		}
+			),
+		};
+		$first_column_header = $select_search_type === Item_Type::PERSON ? 'name' : 'title';
+		$second_column_header = $select_search_type === Item_Type::PERSON ? 'id' : 'imdbid';
 
 		$limit_search = $this->settings->get_admin_option( 'imdbmaxresults' ) !== null ? intval( $this->settings->get_admin_option( 'imdbmaxresults' ) ) : 5;
 		$iterator = 1;

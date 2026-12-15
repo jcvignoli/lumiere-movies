@@ -111,9 +111,10 @@ final class Core extends \Lumiere\Hooks_Updates {
 	/**
 	 * Run on plugin activation.
 	 *
-	 * @return void All activation functions have been executed
+		 * @param bool $network_wide Whether the plugin is being activated network-wide.
+		 * @return void All activation functions have been executed
 	 */
-	public function lumiere_on_activation(): void {
+	public function lumiere_on_activation( bool $network_wide = false ): void {
 
 		// Start Logger class.
 		$logger = new Logger( 'coreClass', false /* Deactivate the onscreen log, so WordPress activation doesn't trigger any error if debug is activated */ );
@@ -165,9 +166,10 @@ final class Core extends \Lumiere\Hooks_Updates {
 	/**
 	 * Run on plugin deactivation.
 	 *
+		 * @param bool $network_wide Whether the plugin is being activated network-wide.
 	 * @return void All deactivation functions have been executed
 	 */
-	public function lumiere_on_deactivation(): void {
+	public function lumiere_on_deactivation( bool $network_wide = false ): void {
 
 		// Start Logger class.
 		$logger = new Logger( 'coreClass', false /* Deactivate the onscreen log, so WordPress activation doesn't trigger any error if debug is activated */ );

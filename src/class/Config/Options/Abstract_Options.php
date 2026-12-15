@@ -27,6 +27,7 @@ use ReflectionNamedType;
  *
  * @see \Lumiere\Config\Settings_Service
  * @phpstan-consistent-constructor
+ * @psalm-consistent-constructor
  */
 abstract class Abstract_Options {
 

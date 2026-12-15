@@ -172,6 +172,7 @@ final class Uninstall {
 			}
 
 			// Register taxonomy: must be registered in order to delete its terms.
+			/** @var lowercase-string&non-falsy-string $filter_taxonomy */
 			register_taxonomy(
 				$filter_taxonomy,
 				[ 'page', 'post' ],
