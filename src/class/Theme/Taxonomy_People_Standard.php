@@ -504,7 +504,7 @@ final class Taxonomy_People_Standard {
 }
 // Run on taxonomy pages only.
 if ( is_tax() === true ) {
-	$lumiere_people_standard_class = new Taxonomy_People_Standard(); // always start imdbphp.
+	$lumiere_people_standard_class = new Taxonomy_People_Standard();
 	// Display the page. Must not be included into an add_action(), as should be displayed directly, since it's a template.
 	$lumiere_people_standard_class->lum_select_layout();
 }

@@ -31,6 +31,7 @@ You are an expert security analyst for this project.
 - Use meaningful variable names, constants, not short ones.
 - Don't use smart code. Don't obfuscate your code.
 - PHP files must start with <?php declare( strict_types = 1 );
+- Must be phpstan, psalm and phan compliant
 
 ## Security
 
