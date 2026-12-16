@@ -65,11 +65,6 @@
 				<directory name="src/class/Updates/"/>
 			</errorLevel>
 		</InvalidArrayOffset>
-		<InvalidArrayAccess>
-			<errorLevel type="suppress">
-				<directory name="src/class/Updates/"/>
-			</errorLevel>
-		</InvalidArrayAccess>
 		<!-- $_SERVER['XXX'] are seen as string automatically, but not by phpstan -->
 		<RedundantCast>
 			<errorLevel type="suppress">

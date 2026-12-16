@@ -247,7 +247,7 @@ final class Cache_Files_Management {
 				continue;
 			}
 
-			$last_row = intval( array_keys( $array_all_items )[0] );
+			$last_row = isset( array_keys( $array_all_items )[0] ) ? intval( array_keys( $array_all_items )[0] ) : 0;
 			$nb_remaining_rows = count( $array_all_items );
 
 			for ( $i = 0 + $last_row; $i < ( $batch_limit + $last_row ) && $i < ( $nb_remaining_rows + $last_row ); $i++ ) {

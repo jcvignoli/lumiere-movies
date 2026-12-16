@@ -269,6 +269,53 @@ class TaxonomyCest {
 	}
 
 	/**
+	 * Verify direct URL access to a taxonomy item archive returns HTTP 200 and expected template markup.
+	 *
+	 * @before login
+	 */
+	public function checkDirectTaxonomyItemArchiveUrl( AcceptanceTester $I ): void {
+		$this->maybeEnableTaxonomy( $I );
+		$I->amOnPage( AcceptanceSettings::ADMIN_PERMALINK_URL );
+		$I->amOnPage( '/en/lumiere-genre/horror-en/' );
+		$I->wait( 2 );
+		$I->customSeeResponseCodeIs( $I->getCustomBaseUrl() . '/en/lumiere-genre/horror-en/' );
+		$I->see( 'List of posts tagged Horror' );
+		$I->see( 'All Lumière taxonomies known:' );
+		$I->seeElement( 'main#main' );
+		$I->seeElement( '.taxonomy' );
+		$I->seeElement( '.postsTaxonomy' );
+	}
+
+	/**
+	 * Check if disabling a specific item taxonomy removes its taxonomy link while keeping the text.
+	 *
+	 * @before login
+	 */
+	public function checkTaxonomyItemDeactivation( AcceptanceTester $I ): void {
+		$this->maybeEnableTaxonomy( $I );
+
+		// Disable genre taxonomy only.
+		$I->amOnPage( AcceptanceSettings::LUMIERE_DATA_OPTIONS_TAXO_URL );
+		$I->scrollTo( '#imdb_imdbtaxonomygenre_yes' );
+		$I->CustomDisableCheckbox( '#imdb_imdbtaxonomygenre_yes', '#lumiere_update_data_movie_settings' );
+		$I->waitPageLoad();
+
+		// Verify Horror is displayed as plain text without a taxonomy link.
+		$I->amOnPage( AcceptanceSettings::TESTING_PAGE_BASE_URL );
+		$I->scrollTo( [ 'id' => 'title_Werewolf1995' ] );
+		$I->wait( 1 );
+		$I->see( 'Horror' );
+		$I->dontSeeElement( 'a[href*="lumiere-genre/horror"]' );
+
+		// Re-enable genre taxonomy.
+		$I->amOnPage( AcceptanceSettings::LUMIERE_DATA_OPTIONS_TAXO_URL );
+		$I->scrollTo( '#imdb_imdbtaxonomygenre_yes' );
+		$I->CustomActivateCheckbox( '#imdb_imdbtaxonomygenre_yes', '#lumiere_update_data_movie_settings' );
+		$I->waitPageLoad();
+		$I->amOnPage( AcceptanceSettings::ADMIN_PERMALINK_URL );
+	}
+
+	/**
 	 * Run needed actions AFTER closing the class
 	 * @before login
 	 */

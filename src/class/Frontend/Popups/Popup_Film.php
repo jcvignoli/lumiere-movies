@@ -188,15 +188,15 @@ final class Popup_Film extends Head_Popups implements Popup_Interface {
 			);
 
 			// Keep the first occurrence.
-			$final_movie_id = esc_html( $search[0]['imdbid'] ?? '' );
+			$first_imdb_id = $search[0]['imdbid'] ?? null;
+			$final_movie_id = is_string( $first_imdb_id ) && strlen( $first_imdb_id ) > 0
+				? esc_html( $first_imdb_id )
+				: null;
 		}
 
 		// Exit if no movie was found.
 		if ( $final_movie_id === null ) {
-			status_header( 404 );
-			$text = __( 'Could not find any IMDb movie with this query.', 'lumiere-movies' );
-			$this->logger->error( '[Popup_Movie] ' . esc_html( $text ) );
-			wp_die( esc_html( $text ) );
+			$this->exit_movie_not_found();
 		}
 
 		return $final_movie_id;
@@ -205,10 +205,31 @@ final class Popup_Film extends Head_Popups implements Popup_Interface {
 	/**
 	 * Search movie id or title
 	 *
-	 * @return Title The title or null
+	 * @param string $movieid The IMDb ID of the movie
+	 * @return Title The movie Title object
 	 */
 	private function get_title_class( string $movieid ): Title {
-		return $this->imdb_plugin->get_title_class( $movieid, $this->logger );
+		$movie_class = $this->imdb_plugin->get_title_class( $movieid, $this->logger );
+		$movie_title = $movie_class->title();
+
+		// Exit if no movie was found on IMDb for this ID.
+		if ( $movie_title === null || strlen( $movie_title ) === 0 ) {
+			$this->exit_movie_not_found();
+		}
+
+		return $movie_class;
+	}
+
+	/**
+	 * Send a 404 header, log an error, and terminate when no movie is found
+	 *
+	 * @return never
+	 */
+	private function exit_movie_not_found(): never {
+		status_header( 404 );
+		$text = __( 'Could not find any IMDb movie with this query.', 'lumiere-movies' );
+		$this->logger->error( '[Popup_Movie] ' . esc_html( $text ) );
+		wp_die( esc_html( $text ) );
 	}
 
 	/**
