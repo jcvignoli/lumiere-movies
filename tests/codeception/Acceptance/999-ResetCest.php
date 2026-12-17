@@ -4,6 +4,7 @@ declare( strict_types=1 );
 
 namespace Tests\Support;
 
+use Codeception\Module\Cli;
 use Tests\Support\Helper\AcceptanceSettings;
 
 # Class meant to reinitialize the settings (a WebDriver is needed for JS execution)
@@ -143,15 +144,15 @@ class EndCest {
 	 * @before login
 	 */
 	public function removeAutotitlewidgetPostExclusion( AcceptanceTester $I ) {
-		$I->amOnPage( ADMIN_POST_AUTOTITLEWIDGET_ID );
+		$I->amOnPage( $I->getAdminPostAutotitleWidgetId() );
 		$I->CustomDisableCheckbox( '#lumiere_autotitlewidget_perpost', 'input[id=publish]' );
 	}
 
 	/**
-	 * Copy cached save to cache directory
+	 * Unzip cached lumiere.zip back into cache directory
 	 */
-	public function copyFullCache( AcceptanceTester $I ) {
-		$I->cleanDir( $I->getCustomBasePath() . '/wp-content/cache/lumiere' );
-		$I->copyDir( $I->getCustomBasePath() . '/wp-content/cache/lumiere_save', $I->getCustomBasePath() . '/wp-content/cache/lumiere/' );
+	public function unzipCacheFolder( AcceptanceTester $I, Cli $shell ): void {
+		$I->wantTo( 'Unzip lumiere.zip back into the lumiere cache folder' );
+		$I->unzipLumiereCache( $shell );
 	}
 }

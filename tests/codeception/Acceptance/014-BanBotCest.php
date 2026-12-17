@@ -97,7 +97,7 @@ class BanBotCest {
 		// codecept_debug($result);
 
 		// Try in both languages, fails if both unavailable.
-		if ( preg_match( '~(' . BAN_BOTS_MSG . ')~', $result, $match ) > 0 ) {
+		if ( preg_match( '~(' . $I->getBanBotsMsg() . ')~', $result, $match ) > 0 ) {
 			$I->comment( 'Text "' . $match[0] . '" found' );
 			$I->comment( '-> The page correctly banned access to ' . $I->getCustomBaseUrl() . $example[0] );
 		} else {
@@ -121,7 +121,7 @@ class BanBotCest {
 		$result = $this->curlSpecialHeader( $url_nonce_invalid, 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)' );
 
 		// Try in both languages, fails if both unavailable.
-		if ( preg_match( '~(' . BAN_NONCE_MSG . '|' . BAN_NONCE_MSG_FR . ')~', $result ) > 0 ) {
+		if ( preg_match( '~(' . AcceptanceSettings::BAN_NONCE_MSG . '|' . AcceptanceSettings::BAN_NONCE_MSG_FR . ')~', $result ) > 0 ) {
 			$I->comment( 'Text found either in English or French' );
 			$I->comment( '-> The page correctly banned access to ' . $I->getCustomBaseUrl() . $example[0] );
 			$I->comment( $result );
@@ -146,7 +146,7 @@ class BanBotCest {
 		$result = $this->curlSpecialHeader( $url_nonce_invalid, 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)' );
 
 		// Try in both languages, fails if both unavailable.
-		if ( preg_match( '~(' . BAN_NONCE_MSG . '|' . BAN_NONCE_MSG_FR . ')~', $result ) > 0 ) {
+		if ( preg_match( '~(' . AcceptanceSettings::BAN_NONCE_MSG . '|' . AcceptanceSettings::BAN_NONCE_MSG_FR . ')~', $result ) > 0 ) {
 			$I->comment( 'Text found either in English or French' );
 			$I->comment( '-> The page correctly banned access to ' . $I->getCustomBaseUrl() . $example[0] );
 			$I->comment( $result );
@@ -173,7 +173,7 @@ class BanBotCest {
 		// Debug
 		//codecept_debug($result);
 
-		if ( preg_match( '~(' . BAN_BOTS_MSG . '|' . BAN_NONCE_MSG . '|' . BAN_NONCE_MSG_FR . ')~', $result ) === 0 ) {
+		if ( preg_match( '~(' . $I->getBanBotsMsg() . '|' . AcceptanceSettings::BAN_NONCE_MSG . '|' . AcceptanceSettings::BAN_NONCE_MSG_FR . ')~', $result ) === 0 ) {
 			$I->comment( '-> The page correctly did not ban access to ' . $I->getCustomBaseUrl() . $example[0] );
 		} else {
 			codecept_debug( $result );
@@ -199,7 +199,7 @@ class BanBotCest {
 		$result = $this->curlSpecialHeader( $I->getCustomBaseUrl() . $example[0], 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)' );
 
 		// Try in both languages, fails if both unavailable.
-		if ( preg_match( '~(' . BAN_BOTS_MSG . '|' . BAN_NONCE_MSG . '|' . BAN_NONCE_MSG_FR . ')~', $result ) === 0 ) {
+		if ( preg_match( '~(' . $I->getBanBotsMsg() . '|' . AcceptanceSettings::BAN_NONCE_MSG . '|' . AcceptanceSettings::BAN_NONCE_MSG_FR . ')~', $result ) === 0 ) {
 			$I->comment( 'No English or French text found' );
 			$I->comment( '-> The popups page correctly did not ban access to ' . $I->getCustomBaseUrl() . $example[0] );
 		} else {
@@ -224,7 +224,7 @@ class BanBotCest {
 		//codecept_debug($result);
 
 		// Try in both languages, fails if both unavailable.
-		if ( preg_match( '~(' . BAN_BOTS_MSG . '|' . BAN_NONCE_MSG . '|' . BAN_NONCE_MSG_FR . ')~', $result ) === 0 ) {
+		if ( preg_match( '~(' . $I->getBanBotsMsg() . '|' . AcceptanceSettings::BAN_NONCE_MSG . '|' . AcceptanceSettings::BAN_NONCE_MSG_FR . ')~', $result ) === 0 ) {
 			$I->comment( 'No English or French ban text found' );
 			$I->comment( '-> The pages and taxo correctly did not ban access to ' . $I->getCustomBaseUrl() . $example[0] );
 		} else {
@@ -250,11 +250,11 @@ class BanBotCest {
 		codecept_debug( $result );
 
 		// Try in both languages, fails if both unavailable.
-		if ( preg_match( '~(' . BAN_BOTS_MSG . ')~', $result ) > 0 ) {
+		if ( preg_match( '~(' . $I->getBanBotsMsg() . ')~', $result ) > 0 ) {
 				codecept_debug( $result );
 				Assert::fail( '!! Banned although referer, error!' );
 		} else {
-			if ( preg_match( '~(' . BAN_NONCE_MSG . '|' . BAN_NONCE_MSG_FR . ')~', $result ) > 0 ) {
+			if ( preg_match( '~(' . AcceptanceSettings::BAN_NONCE_MSG . '|' . AcceptanceSettings::BAN_NONCE_MSG_FR . ')~', $result ) > 0 ) {
 				codecept_debug( $result );
 				Assert::fail( '!! Banned although referer, error!' );
 			} else {
@@ -280,7 +280,7 @@ class BanBotCest {
 		//codecept_debug($result);
 
 		// Try in both languages, fails if both unavailable.
-		if ( preg_match( '~(' . BAN_BOTS_MSG . ')~', $result ) > 0 ) {
+		if ( preg_match( '~(' . $I->getBanBotsMsg() . ')~', $result ) > 0 ) {
 			$I->comment( 'Found text in English' );
 			$I->comment( '-> The page correctly ban access to ' . $I->getCustomBaseUrl() . $example[0] );
 		} else {

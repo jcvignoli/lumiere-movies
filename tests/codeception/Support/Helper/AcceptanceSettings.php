@@ -45,4 +45,13 @@ class AcceptanceSettings {
 	public const TESTING_PAGE_AUTOTITLEWIDGET_URL         = '/2021/y-tu-mama-tambien/';
 	public const TESTING_PAGE_AUTOTITLEWIDGET_TITLE       = 'Y Tu Mamá También';
 	public const TESTING_PAGE_AUTOTITLEWIDGET_NOAUTOTITLE = '8 Mile (2002)';
+
+	/** Cache paths (relative to WordPress root) */
+	public const CACHE_DIR_REL_PATH                       = '/wp-content/cache';
+	public const CACHE_LUMIERE_REL_PATH                   = '/wp-content/cache/lumiere';
+	public const CACHE_LUMIERE_ZIP_REL_PATH               = '/wp-content/cache/lumiere.zip';
+
+	/** Ban / nonce messages (environment-independent) */
+	public const BAN_NONCE_MSG                            = 'Invalid or missing nonce.';
+	public const BAN_NONCE_MSG_FR                         = 'Nonce invalide ou manquant.';
 }

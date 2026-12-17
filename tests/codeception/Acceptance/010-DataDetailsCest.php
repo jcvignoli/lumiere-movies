@@ -162,7 +162,7 @@ class DataDetailsCest {
 		$I->dontsee( 'minutes' );
 		$I->dontSee( 'Writers' );
 		$I->dontSee( 'Production company' );
-		$I->dontSee( 'Trivia' );
+		$I->dontSee( 'Trivia', '.entry-content' );
 		$I->dontSee( 'Producers' );
 		$I->dontSee( 'Keywords' );
 		$I->dontSee( 'sword and fantasy' );
@@ -331,7 +331,7 @@ class DataDetailsCest {
 		$I->see( 'Writers' );
 		$I->see( 'Producers' );
 		$I->see( 'Production company' );
-		$I->see( 'Trivia' );
+		$I->see( 'Trivia', '.entry-content' );
 		$I->see( 'Keywords' );
 		$I->see( 'sword and fantasy' );
 		$I->see( 'Production companies' );

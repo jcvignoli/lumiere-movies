@@ -4,6 +4,7 @@ declare( strict_types=1 );
 
 namespace Tests\Support;
 
+use Codeception\Module\Cli;
 use Tests\Support\Helper\AcceptanceSettings;
 
 # Class meant to test remote wordpress install (a WebDriver is needed for JS execution)
@@ -87,6 +88,14 @@ class StartCest {
 		$I->see( 'Layout' );
 		$I->wait( 2 );
 		$I->amOnPage( AcceptanceSettings::LUMIERE_ADVANCED_OPTIONS_URL );
+	}
+
+	/**
+	 * Zip the cache folder into lumiere.zip before running the test suite
+	 */
+	public function zipCacheFolder( AcceptanceTester $I, Cli $shell ): void {
+		$I->wantTo( 'Zip the lumiere cache folder into lumiere.zip' );
+		$I->zipLumiereCache( $shell );
 	}
 }
 

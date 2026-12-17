@@ -10,7 +10,7 @@ actor: AcceptanceLocalTester
 wait: 5 # smart wait https://codeception.com/docs/AcceptanceTests
 modules:
     enabled:
-        - \Helper\AcceptanceLocal
+        - Tests\Support\Helper\AcceptanceLocal
         - WPDb
         - WPWebDriver
         - Filesystem  # needs local access,use it with remote machine localy mounted

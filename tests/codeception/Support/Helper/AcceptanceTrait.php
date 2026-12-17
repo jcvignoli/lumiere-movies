@@ -175,15 +175,77 @@ trait AcceptanceTrait {
 	}
 
 	/**
+	 * Get full path to the wp-content/cache directory
+	 */
+	public function getCacheDirPath(): string {
+		return $this->getCustomBasePath() . AcceptanceSettings::CACHE_DIR_REL_PATH;
+	}
+
+	/**
+	 * Get full path to the Lumière cache directory
+	 */
+	public function getLumiereCachePath(): string {
+		return $this->getCustomBasePath() . AcceptanceSettings::CACHE_LUMIERE_REL_PATH;
+	}
+
+	/**
+	 * Get full path to the Lumière cache zip archive
+	 */
+	public function getLumiereCacheZipPath(): string {
+		return $this->getCustomBasePath() . AcceptanceSettings::CACHE_LUMIERE_ZIP_REL_PATH;
+	}
+
+	/**
+	 * Zip the Lumière cache folder into lumiere.zip
+	 */
+	public function zipLumiereCache( \Codeception\Module\Cli $shell ): void {
+		$cache_dir = $this->getCacheDirPath();
+		$lumiere_dir = $this->getLumiereCachePath();
+		$zip_file = $this->getLumiereCacheZipPath();
+
+		if ( ! is_dir( $lumiere_dir ) ) {
+			return;
+		}
+
+		if ( file_exists( $zip_file ) ) {
+			unlink( $zip_file );
+		}
+
+		$shell->runShellCommand( 'cd ' . escapeshellarg( $cache_dir ) . ' && zip -r -q lumiere.zip lumiere' );
+		$shell->seeResultCodeIs( 0 );
+	}
+
+	/**
+	 * Unzip lumiere.zip back into the Lumière cache folder
+	 */
+	public function unzipLumiereCache( \Codeception\Module\Cli $shell ): void {
+		$cache_dir = $this->getCacheDirPath();
+		$lumiere_dir = $this->getLumiereCachePath();
+		$zip_file = $this->getLumiereCacheZipPath();
+
+		if ( ! file_exists( $zip_file ) ) {
+			return;
+		}
+
+		if ( is_dir( $lumiere_dir ) ) {
+			$this->cleanDir( $lumiere_dir );
+		}
+
+		$shell->runShellCommand( 'unzip -o -q ' . escapeshellarg( $zip_file ) . ' -d ' . escapeshellarg( $cache_dir ) );
+		$shell->seeResultCodeIs( 0 );
+	}
+
+	/**
 	 * Activate local mount, as it goes sleep
 	 *
 	 * param $path the full path of WordPress, /home/../(wp-content)
 	 * param $shell the class \Codeception\Module\Cli
 	 */
 	function activateLocalMount( $path, $shell ) {
+		$cache_dir = $path . AcceptanceSettings::CACHE_DIR_REL_PATH;
 		$this->comment( "Activating local mount in $path..." );
-		$shell->runShellCommand( "touch $path/wp-content/cache/testcodeception.txt" );
-		$this->comment( "Local mount activated, saved testcodeception.txt in $path/wp-content/cache/" );
+		$shell->runShellCommand( 'touch ' . escapeshellarg( $cache_dir . '/testcodeception.txt' ) );
+		$this->comment( "Local mount activated, saved testcodeception.txt in $cache_dir/" );
 	}
 
 	/**
@@ -193,8 +255,9 @@ trait AcceptanceTrait {
 	 * param $shell the class \Codeception\Module\Cli
 	 */
 	function deleteTestFileMount( $path, $shell ) {
-		$this->comment( "Deleting $path/wp-content/cache/testcodeception.txt" );
-		$shell->runShellCommand( "rm $path/wp-content/cache/testcodeception.txt" );
+		$cache_file = $path . AcceptanceSettings::CACHE_DIR_REL_PATH . '/testcodeception.txt';
+		$this->comment( "Deleting $cache_file" );
+		$shell->runShellCommand( 'rm ' . escapeshellarg( $cache_file ) );
 	}
 
 	/** Activate local mount, as it goes sleep

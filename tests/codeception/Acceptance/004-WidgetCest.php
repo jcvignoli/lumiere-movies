@@ -90,14 +90,14 @@ class WidgetCest {
 		$I->waitPageLoad();
 
 		// Set auto title widget exclusion in a post and verify if the post doesn't contain it.
-		$I->amOnPage( ADMIN_POST_AUTOTITLEWIDGET_ID /* in _bootstrap */ );
+		$I->amOnPage( $I->getAdminPostAutotitleWidgetId() );
 		$I->CustomActivateCheckbox( '#_lum_autotitle_perpost', 'input[id=publish]' );
 		$I->waitPageLoad();
 		$I->amOnPage( AcceptanceSettings::TESTING_PAGE_AUTOTITLEWIDGET_URL );
 		$I->dontSeeInSource( 'Alfonso Cuarón' );
 
 		// Remove auto title widget exclusion in a post and verify if the post doesn't contain it.
-		$I->amOnPage( ADMIN_POST_AUTOTITLEWIDGET_ID /* in _bootstrap */ );
+		$I->amOnPage( $I->getAdminPostAutotitleWidgetId() );
 		$I->CustomDisableCheckbox( '#_lum_autotitle_perpost', 'input[id=publish]' );
 		$I->waitPageLoad();
 		$I->amOnPage( AcceptanceSettings::TESTING_PAGE_AUTOTITLEWIDGET_URL );

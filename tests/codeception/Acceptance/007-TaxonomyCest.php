@@ -108,7 +108,7 @@ class TaxonomyCest {
 	 public function checkTaxonomyPeopleTemplateSystem( AcceptanceTester $I, \Codeception\Example $example, \Codeception\Module\Cli $shell ) {
   
             // Make local connexion                                                                               
-            $shell->runShellCommand( 'touch ' . $I->getCustomBasePath() . '/wp-content/cache/testcodeception.txt' );                                                            
+            $shell->runShellCommand( 'touch ' . escapeshellarg( $I->getCacheDirPath() . '/testcodeception.txt' ) );
   
             $I->wantTo( 'Check if Taxonomy template system works' );                                              
   

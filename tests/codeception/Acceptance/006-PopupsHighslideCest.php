@@ -64,9 +64,12 @@ class PopupsHighslideCest {
 		$I->switchToIframe( $iframe_find_name );
 		$I->see( AcceptanceSettings::TESTING_PAGE_BASE_A_DIRECTOR );
 
+		// Wait for Highslide expand animation to finish before clicking inside the iframe.
+		$I->wait( 1 );
+
 		// Test click to go to another popup
 		$I->click( AcceptanceSettings::TESTING_PAGE_BASE_A_DIRECTOR );
-		$I->see( AcceptanceSettings::TESTING_PAGE_BASE_A_DIRECTOR_SUMMARY );
+		$I->waitForText( AcceptanceSettings::TESTING_PAGE_BASE_A_DIRECTOR_SUMMARY, 30 );
 	}
 
 	/**
@@ -89,9 +92,12 @@ class PopupsHighslideCest {
 		$I->switchToIframe( $iframe_find_name );
 		$I->see( AcceptanceSettings::TESTING_PAGE_BASE_ELEMENT );
 
+		// Wait for Highslide expand animation to finish before clicking inside the iframe.
+		$I->wait( 1 );
+
 		// Test click to go to another popup
 		$I->click( 'The Pearl' );
-		$I->see( 'Alfredo Zacarías' );
+		$I->waitForText( 'Alfredo Zacarías', 30 );
 	}
 
 }

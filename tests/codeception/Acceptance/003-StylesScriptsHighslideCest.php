@@ -68,7 +68,7 @@ class StylesScriptsHighslideCest {
 
 		// Check Lumière (Gutenberg) Block Editor page
 		$I->comment( Helper\Color::set( 'Check Lumière (Gutenberg) Block Editor page', 'italic+bold+cyan' ) );
-		$I->amOnPage( ADMIN_POST_ID_TESTS );
+		$I->amOnPage( $I->getAdminPostIdTests() );
 		$I->waitPageLoad();
 		$I->seeInPageSource( 'assets/blocks/post/index.js?ver=' );    # Gutenberg movie block js
 		$I->seeInPageSource( 'assets/blocks/post/index.css?ver=' );   # Gutenberg movie block css
@@ -92,7 +92,7 @@ class StylesScriptsHighslideCest {
 
 		// Check Lumière Classic Editor page (with Classic Editor plugin)
 		$I->comment( Helper\Color::set( 'Check Lumière Classic Editor page (with Classic Editor plugin)', 'italic+bold+cyan' ) );
-		$I->amOnPage( ADMIN_POST_ID_TESTS );
+		$I->amOnPage( $I->getAdminPostIdTests() );
 		$I->waitPageLoad();
 		$I->dontSeeInPageSource( 'assets/blocks/post/index.js?ver=' );        # Gutenberg movie block js
 		$I->dontSeeInPageSource( 'assets/blocks/post/index.css?ver=' );       # Gutenberg movie block css

@@ -77,7 +77,7 @@ class SearchCest {
 		$I->amOnPluginsPage();
 
 		// Open the window
-		$I->amOnPage( ADMIN_POST_ID_TESTS );
+		$I->amOnPage( $I->getAdminPostIdTests() );
 		$I->scrollTo( '#lum_form_type_query' );
 
 		$I->click( 'a[data-lumiere_admin_search_popup="noInfoNeeded"]' );

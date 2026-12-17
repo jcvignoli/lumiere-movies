@@ -37,7 +37,7 @@ class CacheCest {
 
 		/* Vars */
 		$js_element_delete = 'a[data-confirm="Delete *' . str_replace( '_', ' ', $example[0] ) . '* from cache?"]';
-		$file_current = $I->customFindFileWildcard( $I->getCustomBasePath() . '/wp-content/cache/lumiere/' . $example[1] . '*' );
+		$file_current = $I->customFindFileWildcard( $I->getLumiereCachePath() . '/' . $example[1] . '*' );
 
 		$I->comment( '-> Check that cache is created for ' . $example[0] );
 
@@ -93,7 +93,7 @@ class CacheCest {
 
 		// Make sure cache is created
 		$I->amOnPage( '/lumiere/person/?mid=' . $example[2] );
-		$file_current = $I->customFindFileWildcard( $I->getCustomBasePath() . '/wp-content/cache/lumiere/' . $example[1] . '*' );	
+		$file_current = $I->customFindFileWildcard( $I->getLumiereCachePath() . '/' . $example[1] . '*' );	
 		$I->waitForText( $example[3], 15 ); // wait up to 15 seconds
 		$I->seeFileFound( $file_current );
 
