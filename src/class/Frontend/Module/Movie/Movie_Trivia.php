@@ -27,7 +27,7 @@ use Lumiere\Frontend\Module\Parent_Module;
  *
  * @phpstan-import-type TriviaArrayDef from \Lumiere\Vendor\Imdb\Title
  * @phpstan-extends Parent_Module<'trivia', TriviaArrayDef, \Lumiere\Vendor\Imdb\Title>
- * @phan-type TriviaArrayDefPhan = array<string, array<int, array<string, string>>>
+ * @phan-type TriviaArrayDefPhan = array<string, list<array{content: string|null, names: list<array{name: string|null, id: string|null}>, trademark: string|null, isSpoiler: bool}>>
  * @phan-extends Parent_Module<'trivia', TriviaArrayDefPhan, \Lumiere\Vendor\Imdb\Title>
  */
 final class Movie_Trivia extends Parent_Module {

@@ -59,8 +59,9 @@ final class Person_Pubprints extends Parent_Module {
 
 		for ( $i = 0; $i < $nb_total_items; $i++ ) {
 
-			if ( isset( $item_results[ $i ]['author'][0] ) && strlen( $item_results[ $i ]['author'][0] ) > 0 ) {
-				$output .= "\n\t\t" . $item_results[ $i ]['author'][0];
+			$author = $item_results[ $i ]['author'] ?? [];
+			if ( isset( $author[0] ) && strlen( $author[0] ) > 0 ) {
+				$output .= "\n\t\t" . $author[0];
 			}
 
 			if ( isset( $item_results[ $i ]['title'] ) && strlen( $item_results[ $i ]['title'] ) > 0 ) {

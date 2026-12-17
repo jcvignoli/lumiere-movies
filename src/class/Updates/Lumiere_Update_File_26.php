@@ -128,11 +128,13 @@ final class Lumiere_Update_File_26 extends \Lumiere\Updates {
 		 * Update imdbwidgetorder'prodcompany' to imdbwidgetorder'prodCompany' if it exists
 		 * This is not needed on recent installations, but don't know why mine got stuck with lowercase
 		 */
-		/** @var array<string, string> $imdb_data_options Reinitialize the var so the previous get updated */
+		/** @var array<string, array<string, string>|string>|false $imdb_data_options Reinitialize the var so the previous get updated */
 		$imdb_data_options = get_option( Get_Options_Movie::get_data_tablename() );
-		$order_value = $imdb_data_options['imdbwidgetorder'] ?? false;
-		$prodcompany_value = $order_value['prodcompany'] ?? false;
-		if ( isset( $order_value['prodcompany'] ) && $prodcompany_value !== false ) {
+		$order_value = is_array( $imdb_data_options ) && isset( $imdb_data_options['imdbwidgetorder'] ) && is_array( $imdb_data_options['imdbwidgetorder'] )
+			? $imdb_data_options['imdbwidgetorder']
+			: false;
+		$prodcompany_value = is_array( $order_value ) && isset( $order_value['prodcompany'] ) ? $order_value['prodcompany'] : false;
+		if ( is_array( $order_value ) && isset( $order_value['prodcompany'] ) && $prodcompany_value !== false ) {
 			unset( $order_value['prodcompany'] );
 			$order_value['prodCompany'] = $prodcompany_value;
 			if ( $this->lumiere_update_options( Get_Options_Movie::get_data_tablename(), 'imdbwidgetorder', $order_value ) === true ) {
@@ -148,11 +150,13 @@ final class Lumiere_Update_File_26 extends \Lumiere\Updates {
 		 * Update imdbwidgetorder'extsites' to imdbwidgetorder'extSites' if it exists
 		 * This is not needed on recent installations, but don't know why mine got stuck with lowercase
 		 */
-		/** @var array<string, string> $imdb_data_options Reinitialize the var so the previous get updated */
+		/** @var array<string, array<string, string>|string>|false $imdb_data_options Reinitialize the var so the previous get updated */
 		$imdb_data_options = get_option( Get_Options_Movie::get_data_tablename() );
-		$order_value = $imdb_data_options['imdbwidgetorder'] ?? false;
-		$extsites_value = $order_value['extsites'] ?? false;
-		if ( isset( $order_value['extsites'] ) && $extsites_value !== false ) {
+		$order_value = is_array( $imdb_data_options ) && isset( $imdb_data_options['imdbwidgetorder'] ) && is_array( $imdb_data_options['imdbwidgetorder'] )
+			? $imdb_data_options['imdbwidgetorder']
+			: false;
+		$extsites_value = is_array( $order_value ) && isset( $order_value['extsites'] ) ? $order_value['extsites'] : false;
+		if ( is_array( $order_value ) && isset( $order_value['extsites'] ) && $extsites_value !== false ) {
 			unset( $order_value['extsites'] );
 			$order_value['extSites'] = $extsites_value;
 			if ( $this->lumiere_update_options( Get_Options_Movie::get_data_tablename(), 'imdbwidgetorder', $order_value ) === true ) {

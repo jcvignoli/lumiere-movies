@@ -26,7 +26,6 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.8.2 Using interface
  *
  * @extends Parent_Module<'soundtrack', list<array{soundtrack: string,credits: list<string>, creditSplit: array{creditors: list<array{creditType: string|null, name: string, nameId: string|null, attribute: string|null }>, comment: list<string> } }>, \Lumiere\Vendor\Imdb\Title>
- * @phan-suppress PhanGenericMissingParameters
  */
 final class Movie_Soundtrack extends Parent_Module {
 

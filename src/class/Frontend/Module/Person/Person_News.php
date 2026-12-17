@@ -26,7 +26,6 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.8.2 Using interface
  *
  * @extends Parent_Module<'news', list<array{ id: string, title: string|null, author: string|null, date: string, extUrl: string|null, extHomepageUrl: string|null, extHomepageLabel: string|null, textHtml: string|null, textText: string|null, thumbnailUrl: string|null }>, \Lumiere\Vendor\Imdb\Name>
- * @phan-suppress PhanGenericMissingParameters
  */
 final class Person_News extends Parent_Module {
 

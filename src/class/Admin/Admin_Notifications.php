@@ -125,7 +125,6 @@ final class Admin_Notifications {
 				wp_sprintf(
 					/* translators: %1$s is one or many items like director, composer, etc., %2$s and %3$s are HTML tags */
 					_n( 'New taxonomy template file found: %2$s%1$s%3$s.', 'New taxonomy template files found: %2$s%1$s%3$s.', $nb_new, 'lumiere-movies' ),
-					/** @phan-suppress-next-line PhanTypeMismatchArgumentInternal -- Argument 2 ($pieces) is $new_taxo_template of type array<int,?string> but \implode() takes string[] */
 					implode( ', ', $new_taxo_template ),
 					'<i>',
 					'</i>'

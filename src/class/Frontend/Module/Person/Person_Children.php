@@ -27,8 +27,8 @@ use Lumiere\Frontend\Module\Parent_Module;
  *
  * @phpstan-import-type RelativeDef from \Lumiere\Vendor\Imdb\Name
  * @phpstan-extends Parent_Module<'children', list<RelativeDef>, \Lumiere\Vendor\Imdb\Name>
- * @phan-type RelativeDefPhan = array{ title: string, id: string, year: int|null }
- * @phan-extends Parent_Module<'pubportrayal', list<RelativeDefPhan>, \Lumiere\Vendor\Imdb\Name>
+ * @phan-type RelativeDefPhan = array{ imdb: string|null, name: string|null, relType: string|null }
+ * @phan-extends Parent_Module<'children', list<RelativeDefPhan>, \Lumiere\Vendor\Imdb\Name>
  */
 final class Person_Children extends Parent_Module {
 
@@ -62,7 +62,7 @@ final class Person_Children extends Parent_Module {
 				$output .= parent::get_popup_person( $item_results[ $i ]['imdb'], $item_results[ $i ]['name'] ?? '' );
 			}
 			if ( isset( $item_results[ $i ]['name'] ) && strlen( $item_results[ $i ]['name'] ) > 0 ) {
-				$output .= ' (<span class="lumiere_italic">' . $item_results[ $i ]['relType'] . '</span>) ';
+				$output .= ' (<span class="lumiere_italic">' . ( $item_results[ $i ]['relType'] ?? '' ) . '</span>) ';
 			}
 		}
 		return $output;
@@ -86,7 +86,7 @@ final class Person_Children extends Parent_Module {
 				$output .= parent::get_person_url( $item_results[ $i ]['imdb'], $item_results[ $i ]['name'] ?? '' );
 			}
 			if ( isset( $item_results[ $i ]['name'] ) && strlen( $item_results[ $i ]['name'] ) > 0 ) {
-				$output .= ' (<span class="lumiere_italic">' . $item_results[ $i ]['relType'] . '</span>) ';
+				$output .= ' (<span class="lumiere_italic">' . ( $item_results[ $i ]['relType'] ?? '' ) . '</span>) ';
 			}
 		}
 		return $output;

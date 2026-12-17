@@ -20,13 +20,6 @@ $phan_config = [
 	// Low is the highest level
 	'minimum_severity' => 0,
 
-	// Backwards Compatibility Checking. This is slow
-	// and expensive, but you should consider running
-	// it before upgrading your version of PHP to a
-	// new version that has backward compatibility
-	// breaks. (Also see target_php_version)
-	'backward_compatibility_checks' => true,
-
 	// If enabled, check all methods that override a
 	// parent method to make sure its signature is
 	// compatible with the parent's. This check

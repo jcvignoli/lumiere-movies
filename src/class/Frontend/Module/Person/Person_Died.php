@@ -25,7 +25,6 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.8.2 Using interface
  *
  * @extends Parent_Module<'died', array<'death', array{ day: int|null, month: string|null, mon: int|null, year: int|null, place: string|null, cause: string|null, status: 'ALIVE'|'DEAD'|'PRESUMED_DEAD'|null }>|array{}, \Lumiere\Vendor\Imdb\Name>
- * @phan-suppress PhanGenericMissingParameters
  */
 final class Person_Died extends Parent_Module {
 

@@ -73,19 +73,20 @@ final class Find_Items extends Front_Parser {
 		}
 
 		for ( $i = 0; $i < self::$nb_of_movies; $i++ ) {
+			$film_item = $films_array[ $i ];
 
 			// A movie's ID was passed, which is a numeric-string.
-			if ( isset( $films_array[ $i ]['bymid'] ) && ctype_digit( $films_array[ $i ]['bymid'] ) ) {
-				$movies_found[] = esc_html( strval( $films_array[ $i ]['bymid'] ) );
+			if ( is_array( $film_item ) && isset( $film_item['bymid'] ) && ctype_digit( $film_item['bymid'] ) ) {
+				$movies_found[] = esc_html( strval( $film_item['bymid'] ) );
 				$this->logger->debug( '[Find_Items] Storing IMDb ID: *' . $movies_found[0] . '*' );
 				continue;
 				// A movie's title was provided
-			} elseif ( isset( $films_array[ $i ]['byname'] ) ) {
-				$movie_name = strtolower( $films_array[ $i ]['byname'] );
+			} elseif ( is_array( $film_item ) && isset( $film_item['byname'] ) ) {
+				$movie_name = strtolower( $film_item['byname'] );
 				$this->logger->debug( '[Find_Items] ' . ucfirst( 'The following "' . esc_html( $this->settings->get_admin_option( 'imdbseriemovies' ) ) ) . '" title provided: ' . esc_html( $movie_name ) );
 				// If ['byname'] is not provided, assume a movie's name was in the array (string in the loop)
-			} elseif ( is_string( $films_array[ $i ] ) ) {
-				$movie_name = strtolower( $films_array[ $i ] );
+			} elseif ( is_string( $film_item ) ) {
+				$movie_name = strtolower( $film_item );
 				$this->logger->debug( '[Find_Items] ' . ucfirst( 'The following "' . esc_html( $this->settings->get_admin_option( 'imdbseriemovies' ) ) ) . '" title provided: ' . esc_html( $movie_name ) );
 			} else {
 				$this->logger->debug( '[Find_Items] Invalid IMDb ID or title provided, aborting' );
@@ -97,7 +98,6 @@ final class Find_Items extends Front_Parser {
 			/** @var \Lumiere\Plugins\Manual\Imdbphp $imdb_plugin */
 			$imdb_plugin = $this->plugins_classes_active['imdbphp'];
 			$results = strlen( $movie_name ) > 0
-				/** @phan-suppress-next-line PhanUndeclaredMethod */
 				? $imdb_plugin->search_movie_title( $movie_name, $this->logger )
 				: null;
 
@@ -138,19 +138,20 @@ final class Find_Items extends Front_Parser {
 		}
 
 		for ( $i = 0; $i < self::$nb_of_movies; $i++ ) {
+			$person_item = $persons_array[ $i ];
 
 			// A movie's ID was passed, which is a numeric-string.
-			if ( isset( $persons_array[ $i ]['bymid'] ) && ctype_digit( $persons_array[ $i ]['bymid'] ) ) {
-				$names_found[] = esc_html( strval( $persons_array[ $i ]['bymid'] ) );
+			if ( is_array( $person_item ) && isset( $person_item['bymid'] ) && ctype_digit( $person_item['bymid'] ) ) {
+				$names_found[] = esc_html( strval( $person_item['bymid'] ) );
 				$this->logger->debug( '[Find_Items] Storing Name IMDb ID: *' . $names_found[0] . '*' );
 				continue;
 				// A person's name was provided
-			} elseif ( isset( $persons_array[ $i ]['byname'] ) ) {
-				$name_nm = strtolower( $persons_array[ $i ]['byname'] );
+			} elseif ( is_array( $person_item ) && isset( $person_item['byname'] ) ) {
+				$name_nm = strtolower( $person_item['byname'] );
 				$this->logger->debug( '[Find_Items] ' . ucfirst( 'The following "' . esc_html( $this->settings->get_admin_option( 'imdbseriemovies' ) ) ) . '" name provided: ' . esc_html( $name_nm ) );
 				// If ['byname'] is not provided, assume a person's name was in the array (string in the loop)
-			} elseif ( is_string( $persons_array[ $i ] ) ) {
-				$name_nm = strtolower( $persons_array[ $i ] );
+			} elseif ( is_string( $person_item ) ) {
+				$name_nm = strtolower( $person_item );
 				$this->logger->debug( '[Find_Items] ' . ucfirst( 'The following "' . esc_html( $this->settings->get_admin_option( 'imdbseriemovies' ) ) ) . '" name provided: ' . esc_html( $name_nm ) );
 			} else {
 				$this->logger->debug( '[Find_Items] Invalid IMDb ID or name provided, aborting' );
@@ -162,7 +163,6 @@ final class Find_Items extends Front_Parser {
 			/** @var \Lumiere\Plugins\Manual\Imdbphp $imdb_plugin */
 			$imdb_plugin = $this->plugins_classes_active['imdbphp'];
 			$results = strlen( $name_nm ) > 0
-				/** @phan-suppress-next-line PhanUndeclaredMethod */
 				? $imdb_plugin->search_person_name( $name_nm, $this->logger )
 				: null;
 

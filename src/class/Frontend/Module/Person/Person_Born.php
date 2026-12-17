@@ -25,7 +25,6 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.8.2 Using interface
  *
  * @extends Parent_Module<'born', array{day: int|null, month: string|null, mon: int|null, year: int|null, place: string|null }|array{}, \Lumiere\Vendor\Imdb\Name>
- * @phan-suppress PhanGenericMissingParameters
  */
 final class Person_Born extends Parent_Module {
 
@@ -82,7 +81,7 @@ final class Person_Born extends Parent_Module {
 
 			if ( isset( $get_birthday['place'] ) ) {
 				/** translators: 'in' like 'Born in' */
-				$output .= ', ' . esc_html__( 'in', 'lumiere-movies' ) . ' ' . esc_html( $get_birthday['place'] );
+				$output .= ', ' . esc_html__( 'in', 'lumiere-movies' ) . ' ' . esc_html( strval( $get_birthday['place'] ) );
 			}
 
 			$output .= "\n\t\t\t\t" . '</div>';

@@ -31,7 +31,6 @@ use Lumiere\Tools\Data;
  *
  * @phpstan-type SubCatList 'actor'|'actress'|'archiveFootage'|'artDepartment'|'assistantDirector'|'bio'|'born'|'cinematographer'| 'costume_department'|'costume_supervisor'|'died'|'director'|'editor'|'miscellaneous'|'pic'|'producer'|'self'|'showrunner'| 'soundtrack'|'stunts'|'thanks'|'title'|'writer'
  * @extends Parent_Module<SubCatList, array<string, list<array{ titleId: string, titleName: string, titleType: string, year: int|null, endYear: int|null, characters: list<string>|null, jobs: list<string>, titleFullImageUrl: string|null, titleThumbImageUrl: string|null }>>, \Lumiere\Vendor\Imdb\Name>
- * @phan-suppress PhanGenericMissingParameters
  */
 final class Person_Credit extends Parent_Module {
 
@@ -82,8 +81,9 @@ final class Person_Credit extends Parent_Module {
 					$output .= ' (' . strval( $item_results[ $module ][ $i ]['year'] ) . ') ';
 				}
 
-				if ( isset( $item_results[ $module ][ $i ]['characters'] ) && count( $item_results[ $module ][ $i ]['characters'] ) > 0 ) {
-					$output .= 'as <i>' . $item_results[ $module ][ $i ]['characters'][0] . '</i> ';
+				$characters = $item_results[ $module ][ $i ]['characters'] ?? [];
+				if ( count( $characters ) > 0 ) {
+					$output .= 'as <i>' . $characters[0] . '</i> ';
 				}
 
 				// Display a "show more" after XX results, only if a next result exists.
@@ -133,8 +133,9 @@ final class Person_Credit extends Parent_Module {
 				$output .= ' (' . strval( $item_results[ $item_name ][ $i ]['year'] ) . ')';
 			}
 
-			if ( isset( $item_results[ $item_name ][ $i ]['characters'][0] ) ) {
-				$output .= ' as <i>' . $item_results[ $item_name ][ $i ]['characters'][0] . '</i>';
+			$characters = $item_results[ $item_name ][ $i ]['characters'] ?? [];
+			if ( isset( $characters[0] ) ) {
+				$output .= ' as <i>' . $characters[0] . '</i>';
 			}
 
 			// Display a "show more" after XX results, only if a next result exists.

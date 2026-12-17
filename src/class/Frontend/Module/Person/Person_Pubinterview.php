@@ -28,7 +28,7 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @phpstan-import-type PublicityDef from \Lumiere\Vendor\Imdb\Name
  * @phpstan-extends Parent_Module<'pubinterview', list<PublicityDef>, \Lumiere\Vendor\Imdb\Name>
  * @phan-type PublicityDefPhan = array{ publication: string|null, regionId: string|null, title: string|null, date: array{ day: int, month: int, year: int|null }, reference: string, authors: list<string> }
- * @phan-extends Parent_Module<'pubportrayal', list<PublicityDefPhan>, \Lumiere\Vendor\Imdb\Name>
+ * @phan-extends Parent_Module<'pubinterview', list<PublicityDefPhan>, \Lumiere\Vendor\Imdb\Name>
  */
 final class Person_Pubinterview extends Parent_Module {
 
