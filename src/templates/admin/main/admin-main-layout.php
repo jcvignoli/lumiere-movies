@@ -14,7 +14,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	wp_die( 'Lumière Movies: You can not call directly this page' );
 }
 
-$lumiere_imdb_admin_values = get_option( \Lumiere\Config\Get_Options::get_admin_tablename() );
+/** @var array<string, string> $lumiere_imdb_admin_values */
+$lumiere_imdb_admin_values = array_map(
+	static fn( mixed $val ): string => is_scalar( $val ) ? (string) $val : '',
+	array_merge(
+		\Lumiere\Config\Options\Admin_Options::get_defaults(),
+		( new \Lumiere\Config\Settings_Service() )->get_admin_options()->to_array()
+	)
+);
 
 /** @psalm-var null|array<mixed> $variables */
 if ( ! isset( $variables ) ) {

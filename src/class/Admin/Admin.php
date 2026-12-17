@@ -165,7 +165,7 @@ final class Admin {
 			|| 'site-editor.php' === $current_page
 			// All Lumière pages.
 			|| ( isset( $_SERVER['REQUEST_URI'] ) && Data::array_contains_term(
-				Get_Options::get_admin_lum_pages(),
+				Get_Options::get_admin_lum_pages( $this->settings ),
 				esc_url_raw( wp_unslash( (string) $_SERVER['REQUEST_URI'] ) )
 			)
 			)
@@ -186,7 +186,7 @@ final class Admin {
 			wp_enqueue_script( 'lumiere_scripts_admin' );
 
 			// Add inline scripts.
-			wp_add_inline_script( 'lumiere_scripts_admin', Get_Options::get_scripts_admin_vars(), 'before' );
+			wp_add_inline_script( 'lumiere_scripts_admin', Get_Options::get_scripts_admin_vars( $this->settings ), 'before' );
 
 			// Load hide/show js.
 			wp_enqueue_script( 'lumiere_hide_show' );

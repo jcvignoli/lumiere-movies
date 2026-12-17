@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Typed DTO for `lumiere_data_options`.
  *
- * @see \Lumiere\Config\Settings_Movie
+ * @see \Lumiere\Config\Get_Options_Movie
  * @see \Lumiere\Config\Settings_Service
  */
 final class Movie_Options extends Abstract_Options {

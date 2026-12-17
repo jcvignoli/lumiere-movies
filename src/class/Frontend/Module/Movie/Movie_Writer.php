@@ -177,7 +177,7 @@ final class Movie_Writer extends Parent_Module implements Interface_Movie_Taxono
 
 		$item_results = $imdb_class->$item_name();
 		$nb_total_items = count( $item_results );
-		$admin_max_items = $this->settings->get_admin_option( 'imdbwidget' . $item_name . 'number' ) !== null ? intval( $this->settings->get_admin_option( 'imdbwidget' . $item_name . 'number' ) ) : 0;
+		$admin_max_items = $this->settings->get_movie_option( 'imdbwidget' . $item_name . 'number' ) !== null ? intval( $this->settings->get_movie_option( 'imdbwidget' . $item_name . 'number' ) ) : 0;
 
 		// if no result, exit.
 		if ( $nb_total_items === 0 ) {

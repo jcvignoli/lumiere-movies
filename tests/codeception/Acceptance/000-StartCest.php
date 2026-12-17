@@ -7,8 +7,6 @@ namespace Tests\Support;
 use Codeception\Module\Cli;
 use Tests\Support\Helper\AcceptanceSettings;
 
-# Class meant to test remote wordpress install (a WebDriver is needed for JS execution)
-
 class StartCest {
 
 	public function _before( AcceptanceTester $I ) {

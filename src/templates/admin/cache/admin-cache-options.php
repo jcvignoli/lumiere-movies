@@ -19,7 +19,14 @@ if ( ! isset( $variables ) ) {
 	return;
 }
 
-$lumiere_imdb_cache_values = get_option( \Lumiere\Config\Get_Options::get_cache_tablename() );
+/** @var array<string, string> $lumiere_imdb_cache_values */
+$lumiere_imdb_cache_values = array_map(
+	static fn( mixed $val ): string => is_scalar( $val ) ? (string) $val : '',
+	array_merge(
+		\Lumiere\Config\Options\Cache_Options::get_defaults(),
+		( new \Lumiere\Config\Settings_Service() )->get_cache_options()->to_array()
+	)
+);
 
 // Get vars from the calling class.
 $lumiere_size_cache_folder = $variables['size'];

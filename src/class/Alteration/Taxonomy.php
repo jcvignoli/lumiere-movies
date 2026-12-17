@@ -18,6 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use Lumiere\Config\Get_Options;
 use Lumiere\Config\Options\Admin_Options;
+use Lumiere\Config\Settings_Service;
 use Lumiere\Plugins\Logger;
 use Exception;
 use WP_Query;
@@ -43,9 +44,9 @@ final class Taxonomy {
 		private string $new_taxonomy = '',
 		private string $action = '',
 		private ?Logger $logger = new Logger( 'Taxonomy' ), // Can be null for certain functions that execute early.
+		private readonly Settings_Service $settings = new Settings_Service(),
 	) {
-		$raw_admin = get_option( Get_Options::get_admin_tablename(), [] );
-		$this->imdb_admin_values = Admin_Options::from_array( is_array( $raw_admin ) ? $raw_admin : [] );
+		$this->imdb_admin_values = $this->settings->get_admin_options();
 	}
 
 	/**

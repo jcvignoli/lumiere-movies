@@ -44,7 +44,7 @@ final class Person_Credit extends Parent_Module {
 	public function get_module( object $imdb_class, string $item_name ): string {
 
 		$item_results = $imdb_class->credit();
-		$nb_rows_click_more = $this->settings->get_person_option( 'number' . $item_name . '_number' ) !== null ? intval( $this->settings->get_person_option( 'number' . $item_name . '_number' ) ) : 9; /** max number of movies before breaking with "see all" */
+		$nb_rows_click_more = isset( $this->settings->get_person_option( 'number' )[ $item_name . '_number' ] ) ? intval( $this->settings->get_person_option( 'number' )[ $item_name . '_number' ] ) : 9; /** max number of movies before breaking with "see all" */
 
 		if ( $this->is_popup_page() === true ) { // Method in trait Main.
 			return $this->get_module_popup( $item_name, $item_results, 1 /* not used in get_module_popup() method */ );

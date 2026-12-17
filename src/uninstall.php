@@ -69,6 +69,8 @@ final class Uninstall {
 	public function __construct(
 		private Logger $logger = new Logger( 'uninstallClass', false )
 	) {
+		// Using raw get_option(..., null) intentionally instead of Settings_Service:
+		// uninstall runs standalone and must distinguish missing DB rows (null) from empty DTOs.
 		$admin_raw = get_option( Get_Options::get_admin_tablename(), null );
 		$data_raw = get_option( Get_Options_Movie::get_data_tablename(), null );
 		$person_raw = get_option( Get_Options_Person::get_data_person_tablename(), null );
@@ -88,7 +90,12 @@ final class Uninstall {
 	public function run_uninstall(): void {
 
 		// If databases were not created, exit as the plugin was not installed
-		if ( ! isset( $this->imdb_admin_values ) || ! isset( $this->imdb_data_values ) || ! isset( $this->imdb_cache_values ) || ! isset( $this->imdb_data_person_values ) ) {
+		if (
+			! isset( $this->imdb_admin_values )
+			|| ! isset( $this->imdb_data_values )
+			|| ! isset( $this->imdb_cache_values )
+			|| ! isset( $this->imdb_data_person_values )
+		) {
 			$this->logger->debug( '[uninstall] Lumiere was not installed, exiting' );
 			return;
 		}

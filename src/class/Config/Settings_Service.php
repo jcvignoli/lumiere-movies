@@ -97,7 +97,7 @@ final class Settings_Service {
 	 * @return mixed
 	 */
 	public function get_admin_option( string $key, mixed $default = null ): mixed {
-		return $this->admin_options->get( $key ) ?? $default;
+		return $this->admin_options->get( $key ) ?? $default ?? ( Admin_Options::get_defaults()[ $key ] ?? null );
 	}
 
 	/**
@@ -117,7 +117,7 @@ final class Settings_Service {
 	 * @return mixed
 	 */
 	public function get_cache_option( string $key, mixed $default = null ): mixed {
-		return $this->cache_options->get( $key ) ?? $default;
+		return $this->cache_options->get( $key ) ?? $default ?? ( Cache_Options::get_defaults()[ $key ] ?? null );
 	}
 
 	/**

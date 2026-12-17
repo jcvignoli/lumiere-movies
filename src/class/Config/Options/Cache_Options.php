@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Typed DTO for `lumiere_cache_options`.
  *
- * @see \Lumiere\Config\Settings
+ * @see \Lumiere\Config\Get_Options
  * @see \Lumiere\Config\Settings_Service
  */
 final class Cache_Options extends Abstract_Options {
@@ -35,4 +35,23 @@ final class Cache_Options extends Abstract_Options {
 	public ?string $imdbphotodir = null;
 	public ?string $imdbphotoroot = null;
 	public ?string $imdbusecache = null;
+
+	/**
+	 * Static default values for `lumiere_cache_options` (single source of truth).
+	 * Runtime-dependent paths/URLs (`imdbcachedir`, `imdbphotoroot`, `imdbphotodir`)
+	 * are merged in {@see \Lumiere\Config\Get_Options::get_default_cache_option()}.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function get_defaults(): array {
+		return [
+			'imdbusecache'                     => '1',
+			'imdbcacheexpire'                  => '2592000',
+			'imdbcacheautorefreshcron'         => '0',
+			'imdbcachekeepsizeunder'           => '0',
+			'imdbcachekeepsizeunder_sizelimit' => '100',
+			'imdbcachedetailshidden'           => '0',
+			'imdbcachedetailsshort'            => '0',
+		];
+	}
 }

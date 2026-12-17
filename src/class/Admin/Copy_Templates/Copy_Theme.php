@@ -72,6 +72,12 @@ class Copy_Theme {
 		// Use $_GET['taxotype'] if available (copy from admin page) or the taxonomy provided in second param if wp-cli called otherwise.
 		$lumiere_taxo_title = esc_html( $this->get_taxotype_url() ?? $wp_cli_taxonomy ?? '' );
 
+		// No $_GET["taxotype"] found or not in array, exit.
+		if ( strlen( $lumiere_taxo_title ) === 0 ) {
+			set_transient( 'notice_lumiere_msg', 'taxotemplatecopy_failed', 1 );
+			$this->maybe_redirect( $url_data_taxo_page, $wp_cli_taxonomy );
+		}
+
 		// Build links and vars.
 		if ( in_array( $lumiere_taxo_title, array_keys( Get_Options_Movie::get_list_people_taxo() ), true ) ) {
 			$lumiere_taxo_file_tocopy = Get_Options_Person::LUM_TAXO_PEOPLE_THEME;
@@ -86,12 +92,6 @@ class Copy_Theme {
 		$lumiere_current_theme_path_file = $lumiere_current_theme_path . $lumiere_taxo_file_copied;
 		$lumiere_taxonomy_theme_path = $this->settings->get_admin_option( 'imdbpluginpath' );
 		$lumiere_taxonomy_theme_file = $lumiere_taxonomy_theme_path . $lumiere_taxo_file_tocopy;
-
-		// No $_GET["taxotype"] found or not in array, exit.
-		if ( strlen( $lumiere_taxo_title ) === 0 ) {
-			set_transient( 'notice_lumiere_msg', 'taxotemplatecopy_failed', 1 );
-			$this->maybe_redirect( $url_data_taxo_page, $wp_cli_taxonomy );
-		}
 
 		/**
 		 * Taxonomy is activated in the admin and

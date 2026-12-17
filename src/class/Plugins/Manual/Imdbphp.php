@@ -17,6 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use Lumiere\Config\Get_Options;
+use Lumiere\Config\Settings_Service;
 use Lumiere\Plugins\Plugins_Interface;
 
 // Vendor
@@ -38,19 +39,27 @@ use Lumiere\Vendor\Psr\Log\LoggerInterface;
  *
  */
 final class Imdbphp extends Imdbphp_Config implements Plugins_Interface {
-// phpcs:disable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Can't change snakeCase properties defined in an external class
+// phpcs:disable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Can't change Imdbphp_Config snakeCase properties
 
 	/**
 	 * Constructor
 	 * @param null|int $cache_expire_override Override the expiration time as saved in database @see Lumiere\Admin\Cache\Cache_Files_Management
+	 * @param Settings_Service $settings Settings service providing typed admin and cache options.
 	 */
 	public function __construct(
 		?int $cache_expire_override = null,
+		private readonly Settings_Service $settings = new Settings_Service(),
 	) {
 
-		// Get options from database.
-		$imdb_admin_values = get_option( Get_Options::get_admin_tablename(), [] );
-		$imdb_cache_values = get_option( Get_Options::get_cache_tablename(), [] );
+		$raw_language = $this->settings->get_admin_option( 'imdblanguage' );
+		$imdb_language = is_string( $raw_language ) ? $raw_language : null;
+
+		$raw_photodir = $this->settings->get_cache_option( 'imdbphotodir' );
+		$raw_photoroot = $this->settings->get_cache_option( 'imdbphotoroot' );
+		$raw_api_url = $this->settings->get_admin_option( 'imdbapiurl' );
+		$raw_cache_dir = $this->settings->get_cache_option( 'imdbcachedir' );
+		$raw_use_cache = $this->settings->get_cache_option( 'imdbusecache' );
+		$raw_timeout = $this->settings->get_admin_option( 'imdbdelayimdbrequest' );
 
 		/**
 		 * Send Lumiere options to IMDbGraphqlPHP parent class
@@ -60,20 +69,20 @@ final class Imdbphp extends Imdbphp_Config implements Plugins_Interface {
 		 */
 		$this->throwHttpExceptions = false; // Not an option in Lumière!, prevent throwing Exceptions that stop the execution and prevent pages display
 		$this->useLocalization = true; // Not an option in Lumière!, always use localization
-		$this->language = $this->convert_lang( $imdb_admin_values['imdblanguage'] );
-		$this->country = $this->convert_lang_country( $imdb_admin_values['imdblanguage'] );
+		$this->language = $this->convert_lang( $imdb_language );
+		$this->country = $this->convert_lang_country( $imdb_language );
 
-		$this->photodir = $imdb_cache_values['imdbphotodir'];
-		$this->photoroot = $imdb_cache_values['imdbphotoroot'];
-		$this->apiUrl = $imdb_admin_values['imdbapiurl'];
+		$this->photodir = is_string( $raw_photodir ) ? $raw_photodir : $this->photodir;
+		$this->photoroot = is_string( $raw_photoroot ) ? $raw_photoroot : $this->photoroot;
+		$this->apiUrl = is_string( $raw_api_url ) && $raw_api_url !== '' ? $raw_api_url : $this->apiUrl;
 
-		$this->cacheDir = rtrim( $imdb_cache_values['imdbcachedir'], '/' ); // get rid of last '/'
+		$this->cacheDir = is_string( $raw_cache_dir ) ? rtrim( $raw_cache_dir, '/' ) : $this->cacheDir; // get rid of last '/'
 		$this->cacheExpire = (int) $cache_expire_override;
-		$this->cacheUse = ( $imdb_cache_values['imdbusecache'] === '1' );
+		$this->cacheUse = $raw_use_cache === '1';
 		$this->cacheStore = $this->cacheUse; // Not an option in Lumière!, don't store cache if cache is not used
 		$this->cacheUseZip = $this->cacheUse; // Not an option in Lumière!, not in admin interface, always true if using cache
 		$this->cacheConvertZip = $this->cacheUse; // Not an option in Lumière!, not in admin interface, always true if using cache
-		$this->curloptTimeout = (int) $imdb_admin_values['imdbdelayimdbrequest'];
+		$this->curloptTimeout = is_scalar( $raw_timeout ) ? (int) $raw_timeout : $this->curloptTimeout;
 	}
 
 	/**
@@ -149,7 +158,7 @@ final class Imdbphp extends Imdbphp_Config implements Plugins_Interface {
 	 */
 	public function search_movie_title( string $title, ?LoggerInterface $logger = null ): array {
 		$search = new TitleSearch( $this, $logger );
-		$return = $search->search( esc_html( $title ), Get_Options::get_type_search() );
+		$return = $search->search( esc_html( $title ), Get_Options::get_type_search( $this->settings ) );
 		/** @psalm-var TITLESEARCH_RETURNSEARCH $return Dunno why it must be specified here again... */
 		return $return;
 	}

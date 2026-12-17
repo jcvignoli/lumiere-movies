@@ -133,6 +133,7 @@ class Updates {
 			return false;
 		}
 
+		// Using raw get_option() intentionally: update migrations operate directly on raw DB option arrays by dynamic table name.
 		$option_array_search = get_option( $option_array );
 		$check_if_exists = array_key_exists( $option_key, $option_array_search );
 
@@ -174,6 +175,7 @@ class Updates {
 			return false;
 		}
 
+		// Using raw get_option() intentionally: update migrations operate directly on raw DB option arrays by dynamic table name.
 		$option_array_search = get_option( $option_array );
 		$check_if_exists = array_key_exists( $option_key, $option_array_search );
 
@@ -213,6 +215,7 @@ class Updates {
 			return false;
 		}
 
+		// Using raw get_option() intentionally: update migrations operate directly on raw DB option arrays by dynamic table name.
 		$option_array_search = get_option( $option_array );
 		$check_if_exists = array_key_exists( $option_key, $option_array_search );
 

@@ -16,8 +16,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	wp_die( 'Lumière Movies: You can not call directly this page' );
 }
 
-use Lumiere\Config\Get_Options;
 use Lumiere\Config\Options\Cache_Options;
+use Lumiere\Config\Settings_Service;
 use Lumiere\Admin\Cache\Cache_Files_Management;
 use Lumiere\Admin\Copy_Templates\Auto_Update_Theme;
 use Lumiere\Plugins\Logger;
@@ -48,10 +48,10 @@ final class Cron {
 	 */
 	public function __construct(
 		private Logger $logger = new Logger( 'cronClass' ),
+		private readonly Settings_Service $settings = new Settings_Service(),
 	) {
 
-		$raw_cache = get_option( Get_Options::get_cache_tablename(), [] );
-		$this->imdb_cache_values = Cache_Options::from_array( is_array( $raw_cache ) ? $raw_cache : [] );
+		$this->imdb_cache_values = $this->settings->get_cache_options();
 	}
 
 	/**

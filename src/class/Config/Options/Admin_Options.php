@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Typed DTO for `lumiere_admin_options`.
  *
- * @see \Lumiere\Config\Settings
+ * @see \Lumiere\Config\Get_Options
  * @see \Lumiere\Config\Settings_Service
  */
 final class Admin_Options extends Abstract_Options {
@@ -54,4 +54,39 @@ final class Admin_Options extends Abstract_Options {
 	public ?string $imdburlstringtaxo = null;
 	public ?string $imdbwordpress_bigmenu = null;
 	public ?string $imdbwordpress_tooladminmenu = null;
+
+	/**
+	 * Static default values for `lumiere_admin_options` (single source of truth).
+	 * Runtime-dependent values (site URL, WP_DEBUG_LOG, blog language, plugin path)
+	 * are merged in {@see \Lumiere\Config\Get_Options::get_default_admin_option()}.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function get_defaults(): array {
+		return [
+			'imdbplugindirectory_partial' => '/wp-content/plugins/lumiere-movies/',
+			'imdburlpopups'               => '/lumiere/',
+			'imdbkeepsettings'            => '1',
+			'imdbcoversize'               => '1',
+			'imdbcoversizewidth'          => '100',
+			'imdbmaxresults'              => '10',
+			'imdbapiurl'                  => 'https://api.graphql.imdb.com/',
+			'imdbdelayimdbrequest'        => '20',
+			'imdbpopuptheme'              => 'white',
+			'imdbpopuplarg'               => '800',
+			'imdbpopuplong'               => '500',
+			'imdbintotheposttheme'        => 'grey',
+			'imdblinkingkill'             => '0',
+			'imdbautopostwidget'          => '0',
+			'imdbdebug'                   => '0',
+			'imdbdebuglog'                => '0',
+			'imdbdebuglevel'              => 'DEBUG',
+			'imdbdebugscreen'             => '1',
+			'imdbwordpress_bigmenu'       => '0',
+			'imdbwordpress_tooladminmenu' => '1',
+			'imdbtaxonomy'                => '1',
+			'imdbseriemovies'             => 'movies+series',
+			'imdbirpdisplay'              => '0',
+		];
+	}
 }

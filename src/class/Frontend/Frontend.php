@@ -34,7 +34,7 @@ use Lumiere\Config\Settings_Service;
  * @since 4.1
  *
  * @see \Lumiere\Frontend\Main Settings and plugins
- * @see \Lumiere\Config\Settings URL vars for query_var 'popup'
+ * @see \Lumiere\Config\Get_Options URL vars for query_var 'popup'
  * @see \Lumiere\Alteration\Rewrite_Rules for URL rewriting using query_var 'popup'
  * @see Popups {@link \Lumiere\Frontend\Popups\Popup_Person}, {@link \Lumiere\Frontend\Popups\Popup_Movie} and {@link \Lumiere\Frontend\Popups\Popup_Movie_Search} using parent class Popup_Head and interface Popup_Basic
  */
@@ -160,7 +160,7 @@ final class Frontend {
 		 * Pass variables to javascript lumiere_scripts.js.
 		 * These variables contains popup sizes, color, paths, etc.
 		 */
-		wp_add_inline_script( 'lumiere_scripts', Get_Options::get_scripts_frontend_vars() );
+		wp_add_inline_script( 'lumiere_scripts', Get_Options::get_scripts_frontend_vars( $this->settings ) );
 
 		// Do not enqueue it more than once.
 		if ( wp_script_is( 'lumiere_scripts', 'enqueued' ) === false ) {

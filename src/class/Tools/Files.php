@@ -16,8 +16,8 @@ if ( ! defined( 'WPINC' ) ) { // Don't check for Lumiere\Config\Settings class, 
 	wp_die( 'Lumière Movies: You can not call directly this page' );
 }
 
-use Lumiere\Config\Get_Options;
 use Lumiere\Config\Options\Admin_Options;
+use Lumiere\Config\Settings_Service;
 use RecursiveIteratorIterator;
 use RecursiveDirectoryIterator;
 use Exception;
@@ -190,9 +190,10 @@ trait Files {
 			$log_file = $plugin_path . 'debug.log';
 
 			// Update database with the new value for debug path.
-			$new_options = get_option( Get_Options::get_admin_tablename() );
-			$new_options['imdbdebuglogpath'] = $log_file;
-			update_option( Get_Options::get_admin_tablename(), $new_options );
+			$settings_service = new Settings_Service();
+			$new_options = $settings_service->get_admin_options();
+			$new_options->imdbdebuglogpath = $log_file;
+			$settings_service->update_admin_options( $new_options );
 
 			error_log( '***WP Lumiere Plugin***: debug file could not be written in normal place, using plugin folder: ' . $log_file ); // @phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 			$this->maybe_create_log( $imdb_admin_values, true );

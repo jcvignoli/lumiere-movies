@@ -72,7 +72,7 @@ final class Lumiere_Update_File_22 extends \Lumiere\Updates {
 		$imdb_data_person_options = $this->settings->get_person_options();
 
 		if ( $imdb_data_person_options->is_empty() === true ) {
-			\Lumiere\Config\Settings::create_database_options();
+			Get_Options::create_database_options();
 			$text = 'Lumière database person options successfully updated.';
 			$this->logger->info( '[updateVersion' . (string) self::LUMIERE_NUMBER_UPDATE . "] $text" );
 		} else {

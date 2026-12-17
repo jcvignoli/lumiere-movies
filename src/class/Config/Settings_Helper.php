@@ -28,7 +28,7 @@ use Lumiere\Tools\Data;
  *
  * @since 4.4 Created
  */
-class Settings_Helper {
+final class Settings_Helper {
 
 	/**
 	 * Define the number of updates on first install
@@ -58,6 +58,22 @@ class Settings_Helper {
 	}
 
 	/**
+	 * Build an associative array of `'1'` / `'0'` flags for a list of keys.
+	 *
+	 * @param string $prefix Prefix prepended to each key (e.g. 'imdbtaxonomy', 'imdbwidget').
+	 * @param list<string> $keys All keys to populate.
+	 * @param list<string>|null $activated Keys that should default to `'1'`.
+	 * @return array<string, string>
+	 */
+	private static function build_flag_rows( string $prefix, array $keys, ?array $activated ): array {
+		$rows = [];
+		foreach ( $keys as $key ) {
+			$rows[ $prefix . $key ] = isset( $activated ) && in_array( $key, $activated, true ) ? '1' : '0';
+		}
+		return $rows;
+	}
+
+	/**
 	 * Create rows for 'imdbtaxonomy' using internal methods in data_movie
 	 *
 	 * @see Settings::get_default_data_movie_option() Meant to be used there
@@ -65,20 +81,12 @@ class Settings_Helper {
 	 * @param list<string>|null $activated List of taxonomy to activate by default
 	 * @return array<string, string>
 	 */
-	protected function get_data_rows_taxo( ?array $activated ): array {
+	public static function get_data_rows_taxo( ?array $activated ): array {
 		$taxonomy_keys = [
 			...array_keys( Get_Options_Movie::get_list_people_taxo() ),
 			...array_keys( Get_Options_Movie::get_list_items_taxo() ),
 		];
-		$array_taxonomy = [];
-		foreach ( $taxonomy_keys as $taxonomy_key ) {
-			if ( isset( $activated ) && in_array( $taxonomy_key, $activated, true ) ) {
-				$array_taxonomy[ 'imdbtaxonomy' . $taxonomy_key ] = '1';
-				continue;
-			}
-			$array_taxonomy[ 'imdbtaxonomy' . $taxonomy_key ] = '0';
-		}
-		return $array_taxonomy;
+		return self::build_flag_rows( 'imdbtaxonomy', $taxonomy_keys, $activated );
 	}
 
 	/**
@@ -89,21 +97,13 @@ class Settings_Helper {
 	 * @param list<string>|null $activated List of taxonomy to activate by default
 	 * @return array<string, string>
 	 */
-	protected function get_data_rows_widget( ?array $activated ): array {
+	public static function get_data_rows_widget( ?array $activated ): array {
 		$widget_keys = [
 			...array_keys( Get_Options_Movie::get_list_non_taxo_items() ),
 			...array_keys( Get_Options_Movie::get_list_items_taxo() ),
 			...array_keys( Get_Options_Movie::get_list_people_taxo() ),
 		];
-		$array_widget = [];
-		foreach ( $widget_keys as $widget_key ) {
-			if ( isset( $activated ) && in_array( $widget_key, $activated, true ) ) {
-				$array_widget[ 'imdbwidget' . $widget_key ] = '1';
-				continue;
-			}
-			$array_widget[ 'imdbwidget' . $widget_key ] = '0';
-		}
-		return $array_widget;
+		return self::build_flag_rows( 'imdbwidget', $widget_keys, $activated );
 	}
 
 	/**
@@ -114,7 +114,7 @@ class Settings_Helper {
 	 *
 	 * @return array{imdbwidgetorder:array<string,string>}
 	 */
-	protected function get_data_rows_imdbwidgetorder(): array {
+	public static function get_data_rows_imdbwidgetorder(): array {
 		$widget_keys = [
 			...array_keys( Get_Options_Movie::get_list_non_taxo_items() ),
 			...array_keys( Get_Options_Movie::get_list_people_taxo() ),
@@ -152,7 +152,7 @@ class Settings_Helper {
 	 * @param array<string, string>|null $activated List of taxonomy to activate by default
 	 * @return array<string, string>
 	 */
-	protected function get_data_rows_withnumbers( ?array $activated ): array {
+	public static function get_data_rows_withnumbers( ?array $activated ): array {
 		$array_with_numbers = [];
 		$count = isset( $activated ) ? count( $activated ) - 1 : 0; // Remove 1 to total count since arrays start at 0.
 		$reversed = isset( $activated ) ? array_reverse( $activated, true ) : [];
@@ -179,7 +179,7 @@ class Settings_Helper {
 	 *
 	 * @return array<string, array<string, string>>
 	 */
-	protected function get_data_person_order(): array {
+	public static function get_data_person_order(): array {
 		$data = [];
 		$values = array_keys( Get_Options_Person::get_all_person_fields() );
 		$i = 1;
@@ -197,7 +197,7 @@ class Settings_Helper {
 	 *
 	 * @return array<string, array<string, string>>
 	 */
-	protected function get_data_person_activated(): array {
+	public static function get_data_person_activated(): array {
 		$data = [];
 		$values = array_keys( Get_Options_Person::get_all_person_fields() );
 		foreach ( $values as $value ) {
@@ -217,7 +217,7 @@ class Settings_Helper {
 	 *
 	 * @return array<string, array<string, string>>
 	 */
-	protected function get_data_person_number(): array {
+	public static function get_data_person_number(): array {
 		$data = [];
 		foreach ( Get_Options_Person::LUM_DATA_PERSON_DEFAULT_WITHNUMBER as $key => $number ) {
 			$data['number'][ $key . '_number' ] = $number;

@@ -22,6 +22,7 @@ use Lumiere\Admin\Crons\Cron;
 use Lumiere\Enums\Item_Type;
 use Lumiere\Config\Get_Options;
 use Lumiere\Config\Options\Admin_Options;
+use Lumiere\Config\Settings_Service;
 use Lumiere\Config\Get_Options_Movie;
 use Lumiere\Config\Get_Options_Person;
 use WP_CLI;
@@ -53,9 +54,10 @@ final class Cli_Commands {
 	/**
 	 * Constructor
 	 */
-	public function __construct() {
-		$admin_options = get_option( Get_Options::get_admin_tablename(), [] );
-		$this->imdb_admin_values = Admin_Options::from_array( is_array( $admin_options ) ? $admin_options : [] );
+	public function __construct(
+		private readonly Settings_Service $settings = new Settings_Service(),
+	) {
+		$this->imdb_admin_values = $this->settings->get_admin_options();
 	}
 
 	/**
@@ -123,6 +125,7 @@ final class Cli_Commands {
 			WP_CLI::error( "At least one option argument is required. Usage:\nwp lum update_options admin|data_movie|data_person|cache --array_key=new_value" );
 		}
 
+		// Using raw get_option() intentionally: sub_update_options() operates on any dynamically resolved $table_name and checks DB initialization.
 		$database_options = get_option( $table_name );
 		if ( ! is_array( $database_options ) ) {
 			WP_CLI::error( sprintf( 'The options for "%s" are not initialized in the database.', $target_type ) );

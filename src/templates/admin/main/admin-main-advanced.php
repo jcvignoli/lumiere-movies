@@ -14,7 +14,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	wp_die( 'Lumière Movies: You can not call directly this page' );
 }
 
-$lumiere_imdb_admin_values = get_option( \Lumiere\Config\Get_Options::get_admin_tablename() );
+/** @var array<string, string> $lumiere_imdb_admin_values */
+$lumiere_imdb_admin_values = array_map(
+	static fn( mixed $val ): string => is_scalar( $val ) ? (string) $val : '',
+	array_merge(
+		\Lumiere\Config\Options\Admin_Options::get_defaults(),
+		( new \Lumiere\Config\Settings_Service() )->get_admin_options()->to_array()
+	)
+);
 ?>
 <div class="lumiere_wrap">
 	<form method="post" id="imdbconfig_save" name="imdbconfig_save" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -124,7 +131,7 @@ $lumiere_imdb_admin_values = get_option( \Lumiere\Config\Get_Options::get_admin_
 
 				<label class="lumiere_display_block lumiere_labels" for="imdb_imdbdelayimdbrequest"><?php esc_html_e( 'Delay queries timeout', 'lumiere-movies' ); ?></label>
 
-				<input type="text" name="imdb_imdbdelayimdbrequest" id="imdb_imdbdelayimdbrequest" size="5" value="<?php echo esc_attr( (string) $lumiere_imdb_admin_values['imdbdelayimdbrequest'] ); ?>" />
+				<input type="text" name="imdb_imdbdelayimdbrequest" id="imdb_imdbdelayimdbrequest" size="5" value="<?php echo esc_attr( $lumiere_imdb_admin_values['imdbdelayimdbrequest'] ); ?>" />
 
 				<div class="explain">
 					<?php esc_html_e( 'Request timeout to avoid IMDb website throwing HTTP 504 errors (too many requests).', 'lumiere-movies' ); ?>
@@ -139,7 +146,7 @@ $lumiere_imdb_admin_values = get_option( \Lumiere\Config\Get_Options::get_admin_
 
 				<label class="lumiere_display_block lumiere_labels" for="imdb_imdbdelayimdbrequest"><?php esc_html_e( 'IMDb API URL', 'lumiere-movies' ); ?></label>
 
-				<input type="text" name="imdb_imdbapiurl" id="imdb_imdbapiurl" value="<?php echo esc_attr( (string) $lumiere_imdb_admin_values['imdbapiurl'] ); ?>" />
+				<input type="text" name="imdb_imdbapiurl" id="imdb_imdbapiurl" value="<?php echo esc_attr( $lumiere_imdb_admin_values['imdbapiurl'] ); ?>" />
 
 				<div class="explain">
 					<?php

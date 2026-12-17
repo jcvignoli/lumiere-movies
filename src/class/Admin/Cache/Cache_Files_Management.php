@@ -19,8 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 use Lumiere\Plugins\Manual\Imdbphp;
 use Lumiere\Plugins\Logger;
 use Lumiere\Admin\Admin_General;
-use Lumiere\Config\Get_Options;
 use Lumiere\Config\Options\Cache_Options;
+use Lumiere\Config\Settings_Service;
 use Lumiere\Config\Get_Options_Person;
 use Lumiere\Config\Get_Options_Movie;
 use Lumiere\Enums\Item_Type;
@@ -55,10 +55,10 @@ final class Cache_Files_Management {
 	 */
 	public function __construct(
 		private Logger $logger = new Logger( 'cacheFilesManagement' ),
-		private Imdbphp $imdbphp_class = new Imdbphp( 0 /* make sure it is not refreshed automatically, time expire infinite here */ )
+		private Imdbphp $imdbphp_class = new Imdbphp( 0 /* make sure it is not refreshed automatically, time expire infinite here */ ),
+		private readonly Settings_Service $settings = new Settings_Service(),
 	) {
-		$raw_cache = get_option( Get_Options::get_cache_tablename(), [] );
-		$this->imdb_cache_values = Cache_Options::from_array( is_array( $raw_cache ) ? $raw_cache : [] );
+		$this->imdb_cache_values = $this->settings->get_cache_options();
 	}
 
 	/**
@@ -604,12 +604,13 @@ final class Cache_Files_Management {
 		$this->logger = new Logger( 'cacheToolsClass', $screen_log /* Deactivate the onscreen log, so WordPress activation doesn't trigger any error if debug is activated, such as upon plugin activation */ );
 
 		// Cache folder paths.
-		$options_cache = get_option( Get_Options::get_cache_tablename() );
-		$lumiere_folder_cache = $options_cache['imdbcachedir'];
-		$lumiere_folder_cache_images = $options_cache['imdbphotoroot'];
+		$this->settings->refresh();
+		$this->imdb_cache_values = $this->settings->get_cache_options();
+		$lumiere_folder_cache = (string) $this->imdb_cache_values->imdbcachedir;
+		$lumiere_folder_cache_images = (string) $this->imdb_cache_values->imdbphotoroot;
 
 		// If cache is not active, exit.
-		if ( $options_cache['imdbusecache'] !== '1' ) {
+		if ( $this->imdb_cache_values->imdbusecache !== '1' ) {
 			$this->logger->debug( '[config][cachefolder] Cache is inactive, folders are not checked.' );
 			return false;
 		}
@@ -660,10 +661,10 @@ final class Cache_Files_Management {
 			$lumiere_alt_folder_cache_partial = str_replace( WP_CONTENT_DIR, '', LUMIERE_WP_PATH ) . 'cache/';
 
 			// Update database with the new value for cache path.
-			$options_cache['imdbcachedir'] = $lumiere_alt_folder_cache;
-			$options_cache['imdbphotoroot'] = $lumiere_alt_folder_cache_images;
-			$options_cache['imdbcachedir_partial'] = $lumiere_alt_folder_cache_partial;
-			update_option( Get_Options::get_cache_tablename(), $options_cache );
+			$this->imdb_cache_values->imdbcachedir = $lumiere_alt_folder_cache;
+			$this->imdb_cache_values->imdbphotoroot = $lumiere_alt_folder_cache_images;
+			$this->imdb_cache_values->imdbcachedir_partial = $lumiere_alt_folder_cache_partial;
+			$this->settings->update_cache_options( $this->imdb_cache_values );
 
 			$this->logger->debug( "[config][cachefolder] Alternative cache folder $lumiere_folder_cache created." );
 			return true;

@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Typed DTO for `lumiere_data_person_options`.
  *
- * @see \Lumiere\Config\Settings_Person
+ * @see \Lumiere\Config\Get_Options_Person
  * @see \Lumiere\Config\Settings_Service
  */
 final class Person_Options extends Abstract_Options {
