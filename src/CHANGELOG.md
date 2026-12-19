@@ -9,7 +9,7 @@ v.4.8.2
 * [bug] Terms taxonomy activation: newly activated taxonomies are missing (flush_rewrite_rules() fails during option saves, because register_taxonomy() runs  on init before database updates)
 * [technical] Using Options classes in Settings, everything is cleaner.
 * [technical] Logger is a true logging class, removed logging method from Main trait, classes are now free from constraints.
-* [technical] IMDbgraphql library is now managed by Lumière's author.
+* [technical] IMDbQuery library has replaced IMDbgraphql and is now managed by Lumière's author.
 * [technical] Removed calls to https://ps.w.org/lumiere-movies/assets, per new WordPress rule. Help's screenshots are now included in the plugin itself.
 
 v.4.8.1

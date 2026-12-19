@@ -1,7 +1,7 @@
 ## ACKNOWLEDGMENTS
 
 # Core
-**IMDbGraphQLPHP library** by [Duck700](https://github.com/duck7000/imdbGraphQLPHP "IMDbGraphQLPHP GIT").
+**IMDbQuery library** by [jcvignoli](https://github.com/jcvignoli/imdbquery "IMDbQuery GIT").
 **HighslideJS modal window** by [Highslide](https://highslide.com/ "Highslide website")
 **Bootstrap modal window** by [Mark Otto](https://getbootstrap.com/ "Bootstrap website")
 
@@ -31,5 +31,5 @@
 **PSALM** by [Vimeo](https://github.com/vimeo/psalm "Psalm GIT")
 
 # History of core IMDbPHP libraries
-Originally, this WordPress plugin originated from an IMDBPHP library created by [Andreas Itzchak Rehberg](https://izzy.rehbergs.info/ "Personal Websie"). A few years later, when Andreas got tired, T. Boothman took over [IMDbPHP](https://github.com/tboothman/imdbphp/ "IMDbPHP GIT"). When Boothman got tired, [Duck700](https://github.com/duck7000/imdbGraphQLPHP "IMDbGraphQLPHP GIT") took over.
+Originally, this WordPress plugin originated from an IMDBPHP library created by [Andreas Itzchak Rehberg](https://izzy.rehbergs.info/ "Personal Website"). A few years later, when Andreas got tired, T. Boothman took over [IMDbPHP](https://github.com/tboothman/imdbphp/ "IMDbPHP GIT"). When Boothman got tired, [Duck700](https://github.com/duck7000/imdbGraphQLPHP "IMDbGraphQLPHP GIT") took over.
 Lumiere WordPress plugin has been actively developped and maintained for 20 years.

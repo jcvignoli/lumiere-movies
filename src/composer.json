@@ -1,6 +1,6 @@
 {
     "name": "jcvignoli/lumiere-movies",
-    "version": "4.8",
+    "version": "4.8.2",
     "description": "WordPress plugin for retrieving film and people information from IMDb",
     "license": "GPL-3.0-or-later",
     "support": {
@@ -8,11 +8,10 @@
         "source": "https://github.com/jcvignoli/lumiere-movies"
     },
     "repositories": [
-    	{
-		"type": "vcs",
-		"url": "https://github.com/jcvignoli/imdbGraphQLPHP",
-		"no-api": true
-    	}
+        {
+            "type": "vcs",
+            "url": "https://github.com/jcvignoli/imdbquery"
+        }
     ],
     "config": {
         "platform": {
@@ -24,7 +23,7 @@
     },
     "require": {
         "php": ">=8.1",
-        "duck7000/imdb-graphql-php": "dev-jcv",
+        "jcvignoli/imdbquery": "dev-master",
         "twbs/bootstrap": "@stable",
         "monolog/monolog": "@stable",
         "ext-ctype": "*",
@@ -51,7 +50,7 @@
             "classmap_prefix": "LUM_",
             "packages": [
                 "monolog/monolog",
-                "duck7000/imdb-graphql-php"
+                "jcvignoli/imdbquery"
             ],
 	    "delete_vendor_directories": true
         }
@@ -60,7 +59,7 @@
          "mozart-compose": [
             "\"vendor/bin/mozart\" compose",
             "composer update --no-dev --no-scripts",
-            "rm -rf vendor/monolog vendor/psr vendor/duck7000",
+            "rm -rf vendor/monolog vendor/psr",
             "composer dump-autoload --no-dev --optimize"
         ],
         "post-install-cmd": [

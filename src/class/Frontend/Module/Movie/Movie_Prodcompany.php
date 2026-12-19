@@ -25,7 +25,7 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.5 new class
  * @since 4.8.2 Using interface
  *
- * @extends Parent_Module<'prodCompany', array{name:string,id:string,country:string,attribute:string,year:int}[], \Lumiere\Vendor\Imdb\Title>
+ * @extends Parent_Module<'prodCompany', array{name:string,id:string,country:string,attribute:list<string>|string,year:int}[], \Lumiere\Vendor\Imdb\Title>
  */
 final class Movie_Prodcompany extends Parent_Module {
 

@@ -25,7 +25,7 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.5 new class
  * @since 4.8.2 Using interface
  *
- * @extends Parent_Module<'alsoknow', array<array{title: string, country: string, countryId: string, language: string|null, languageId: string, comment: array<string>|null}>, \Lumiere\Vendor\Imdb\Title>
+ * @extends Parent_Module<'alsoknow', array<array{title: string, country: string, countryId: string|null, language: string|null, languageId: string|null, comment: array<string>|null}>, \Lumiere\Vendor\Imdb\Title>
  */
 final class Movie_Alsoknow extends Parent_Module {
 

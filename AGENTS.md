@@ -7,7 +7,7 @@ You are an expert security analyst for this project.
 
 ## Lumière Movies Project
 
-- The project is a WordPress plugin. It separates logic from templates.
+- The project is a WordPress plugin. It separates logic from templates. It uses IMDbQuery from https://github.com/jcvignoli/imdbquery to query IMDb information.
 
 ## Tools you can use
 
