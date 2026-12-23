@@ -26,6 +26,8 @@ use Lumiere\Enums\Item_Type;
 use Lumiere\Enums\Popup_Type;
 use Lumiere\Config\Settings_Popup;
 use Lumiere\Config\Settings_Service;
+use Lumiere\Frontend\Module\Interface_Module_Two_Columns;
+use Lumiere\Frontend\Module\Parent_Module;
 use Lumiere\Vendor\Imdb\Title;
 
 /**
@@ -339,6 +341,18 @@ final class Popup_Film extends Head_Popups implements Popup_Interface {
 	}
 
 	/**
+	 * Instantiate a film module by name.
+	 *
+	 * @param string $module Module name suffix.
+	 * @return Parent_Module<string, array<mixed>, Title>
+	 */
+	private function get_module_instance( string $module ): Parent_Module {
+		/** @var class-string<Parent_Module<string, array<mixed>, Title>> $class_name */
+		$class_name = Get_Options_Movie::LUM_FILM_MODULE_CLASS . ucfirst( $module );
+		return new $class_name( settings: $this->settings, link_maker: $this->link_maker );
+	}
+
+	/**
 	 * Return a the list of Title items using modules
 	 *
 	 * @param Title $movie_class
@@ -348,9 +362,7 @@ final class Popup_Film extends Head_Popups implements Popup_Interface {
 	private function get_items( Title $movie_class, array $items ): string {
 		$output = '';
 		foreach ( $items as $module ) {
-			$class_name = Get_Options_Movie::LUM_FILM_MODULE_CLASS . ucfirst( $module );
-			$class_module = new $class_name( settings: $this->settings, link_maker: $this->link_maker );
-			$final_text = $class_module->get_module( $movie_class, $module );
+			$final_text = $this->get_module_instance( $module )->get_module( $movie_class, $module );
 			$output .= $this->output_popup_class->movie_element_embeded(
 				$final_text,
 				$module
@@ -370,8 +382,10 @@ final class Popup_Film extends Head_Popups implements Popup_Interface {
 	private function get_items_two_columns( Title $movie_class, array $items ): string {
 		$output = '';
 		foreach ( $items as $module ) {
-			$class_name = Get_Options_Movie::LUM_FILM_MODULE_CLASS . ucfirst( $module );
-			$class_module = new $class_name( settings: $this->settings, link_maker: $this->link_maker );
+			$class_module = $this->get_module_instance( $module );
+			if ( ! ( $class_module instanceof Interface_Module_Two_Columns ) ) {
+				continue;
+			}
 			$final_text = $class_module->get_module_popup_two_columns( $movie_class, $module );
 			$output .= $this->output_popup_class->movie_element_embeded(
 				$final_text,

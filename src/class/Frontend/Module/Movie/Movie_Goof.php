@@ -25,7 +25,9 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.5 new class
  * @since 4.8.2 Using interface
  *
- * @extends Parent_Module<'goof', array<string, array<array{content: string, isSpoiler: bool }>>, \Lumiere\Vendor\Imdb\Title>
+ * @phpstan-import-type GoofDef from \Lumiere\Vendor\Imdb\Title
+ * @phpstan-extends Parent_Module<'goof', GoofDef, \Lumiere\Vendor\Imdb\Title>
+ * @phan-extends Parent_Module<'goof', array<string, array<array{content: string|null, isSpoiler: bool }>>, \Lumiere\Vendor\Imdb\Title>
  */
 final class Movie_Goof extends Parent_Module {
 

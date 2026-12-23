@@ -25,7 +25,9 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.5 new class
  * @since 4.8.2 Using interface
  *
- * @extends Parent_Module<'alsoknow', array<array{title: string, country: string, countryId: string|null, language: string|null, languageId: string|null, comment: array<string>|null}>, \Lumiere\Vendor\Imdb\Title>
+ * @phpstan-import-type AkaDef from \Lumiere\Vendor\Imdb\Title
+ * @phpstan-extends Parent_Module<'alsoknow', AkaDef, \Lumiere\Vendor\Imdb\Title>
+ * @phan-extends Parent_Module<'alsoknow', array<array{title: string|null, country: string, countryId: string|null, language: string|null, languageId: string|null, comment: array<string>|null}>, \Lumiere\Vendor\Imdb\Title>
  */
 final class Movie_Alsoknow extends Parent_Module {
 
@@ -59,7 +61,7 @@ final class Movie_Alsoknow extends Parent_Module {
 			if ( $i === 0 ) {
 				continue;
 			}
-			$output .= "\n\t\t\t<i>" . $item_results[ $i ]['title'] . '</i>';
+			$output .= "\n\t\t\t<i>" . ( $item_results[ $i ]['title'] ?? '' ) . '</i>';
 
 			if ( isset( $item_results[ $i ]['countryId'] ) ) {
 				$output .= ' (';
@@ -98,7 +100,7 @@ final class Movie_Alsoknow extends Parent_Module {
 			if ( $i === 0 ) {
 				continue;
 			}
-			$output .= "\n\t\t\t<i>" . $item_results[ $i ]['title'] . '</i>';
+			$output .= "\n\t\t\t<i>" . ( $item_results[ $i ]['title'] ?? '' ) . '</i>';
 
 			if ( isset( $item_results[ $i ]['countryId'] ) ) {
 				$output .= ' (';

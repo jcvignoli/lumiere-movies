@@ -26,6 +26,7 @@ use Lumiere\Config\Get_Options_Person;
 use Lumiere\Enums\Item_Type;
 use Lumiere\Config\Settings_Popup;
 use Lumiere\Config\Settings_Service;
+use Lumiere\Frontend\Module\Parent_Module;
 
 /**
  * Display star information in a popup
@@ -296,6 +297,18 @@ final class Popup_Person extends Head_Popups implements Popup_Interface {
 	}
 
 	/**
+	 * Instantiate a person module by name.
+	 *
+	 * @param string $module Module name suffix.
+	 * @return Parent_Module<string, array<mixed>, Name>
+	 */
+	private function get_module_instance( string $module ): Parent_Module {
+		/** @var class-string<Parent_Module<string, array<mixed>, Name>> $class_name */
+		$class_name = Get_Options_Person::LUM_PERSON_MODULE_CLASS . ucfirst( $module );
+		return new $class_name( settings: $this->settings, link_maker: $this->link_maker );
+	}
+
+	/**
 	 * Return a the list of Name items using modules
 	 * @param Name $person_class
 	 * @param list<string> $items list of items to convert to modules
@@ -304,9 +317,7 @@ final class Popup_Person extends Head_Popups implements Popup_Interface {
 	private function get_items( Name $person_class, array $items ): string {
 		$output = '';
 		foreach ( $items as $module ) {
-			$class_name = Get_Options_Person::LUM_PERSON_MODULE_CLASS . ucfirst( $module );
-			$class_module = new $class_name( settings: $this->settings, link_maker: $this->link_maker );
-			$final_text = $class_module->get_module( $person_class, $module );
+			$final_text = $this->get_module_instance( $module )->get_module( $person_class, $module );
 			if ( strlen( $final_text ) === 0 ) {
 				continue;
 			}

@@ -12,12 +12,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/jcvignoli/imdbquery.git",
-                "reference": "facd3af5d8886402dee4e9e5e8248706b205f403"
+                "reference": "5b1dc32ed20a0774371dc41cf3df73eef0878532"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jcvignoli/imdbquery/zipball/facd3af5d8886402dee4e9e5e8248706b205f403",
-                "reference": "facd3af5d8886402dee4e9e5e8248706b205f403",
+                "url": "https://api.github.com/repos/jcvignoli/imdbquery/zipball/5b1dc32ed20a0774371dc41cf3df73eef0878532",
+                "reference": "5b1dc32ed20a0774371dc41cf3df73eef0878532",
                 "shasum": ""
             },
             "require": {
@@ -31,7 +31,9 @@
                 "lipemat/phpstan-wordpress": "@stable",
                 "phan/phan": "@stable",
                 "phpstan/phpstan": "@stable",
+                "phpstan/phpstan-phpunit": "@stable",
                 "phpstan/phpstan-strict-rules": "@stable",
+                "phpunit/phpunit": "@stable",
                 "squizlabs/php_codesniffer": "@stable",
                 "szepeviktor/phpstan-wordpress": "@stable",
                 "vimeo/psalm": "@stable",
@@ -42,12 +44,15 @@
             "type": "library",
             "autoload": {
                 "psr-4": {
-                    "Imdb\\": "src/Imdb/"
+                    "Imdb\\": "src/"
                 }
             },
             "scripts": {
                 "phpcs": [
                     "vendor/bin/phpcs"
+                ],
+                "test": [
+                    "vendor/bin/phpunit"
                 ],
                 "phpstan": [
                     "vendor/bin/phpstan analyse"
@@ -74,7 +79,7 @@
                 "source": "https://github.com/jcvignoli/imdbquery/tree/master",
                 "issues": "https://github.com/jcvignoli/imdbquery/issues"
             },
-            "time": "2026-12-19T16:23:30+00:00"
+            "time": "2026-12-23T12:32:08+00:00"
         },
         {
             "name": "monolog/monolog",

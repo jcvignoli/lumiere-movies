@@ -19,6 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 use Lumiere\Config\Get_Options_Movie;
 use Lumiere\Config\Settings_Service;
 use Lumiere\Frontend\Link_Maker\Interface_Linkmaker;
+use Lumiere\Frontend\Module\Interface_Module_Two_Columns;
 use Lumiere\Frontend\Module\Parent_Module;
 use Lumiere\Frontend\Module\Interface_Movie_Taxonomy;
 use Lumiere\Frontend\Taxonomy\Add_Taxonomy;
@@ -33,8 +34,9 @@ use Lumiere\Frontend\Taxonomy\Add_Taxonomy;
  * @phpstan-extends Parent_Module<'writer', CreditsArrayDef, \Lumiere\Vendor\Imdb\Title>
  * @phan-type CreditsArrayDefPhan = array<int, array{imdb: string, name: string, jobs?: array<int, string>}>
  * @phan-extends Parent_Module<'writer', CreditsArrayDefPhan, \Lumiere\Vendor\Imdb\Title>
+ * @implements Interface_Module_Two_Columns<'writer'>
  */
-final class Movie_Writer extends Parent_Module implements Interface_Movie_Taxonomy {
+final class Movie_Writer extends Parent_Module implements Interface_Movie_Taxonomy, Interface_Module_Two_Columns {
 
 	/**
 	 * Constructor
@@ -143,6 +145,7 @@ final class Movie_Writer extends Parent_Module implements Interface_Movie_Taxono
 	 * @param \Lumiere\Vendor\Imdb\Title $imdb_class IMDbPHP title class
 	 * @param 'writer' $item_name The name of the item
 	 */
+	#[\Override]
 	public function get_module_popup_two_columns( \Lumiere\Vendor\Imdb\Title $imdb_class, string $item_name ): string {
 
 		$item_results = $imdb_class->$item_name();

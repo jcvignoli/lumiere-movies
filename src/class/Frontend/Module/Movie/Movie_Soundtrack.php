@@ -25,7 +25,9 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.5 new class
  * @since 4.8.2 Using interface
  *
- * @extends Parent_Module<'soundtrack', list<array{soundtrack: string,credits: list<string>, creditSplit: array{creditors: list<array{creditType: string|null, name: string, nameId: string|null, attribute: string|null }>, comment: list<string> } }>, \Lumiere\Vendor\Imdb\Title>
+ * @phpstan-import-type SoundtrackDef from \Lumiere\Vendor\Imdb\Title
+ * @phpstan-extends Parent_Module<'soundtrack', SoundtrackDef, \Lumiere\Vendor\Imdb\Title>
+ * @phan-extends Parent_Module<'soundtrack', list<array{soundtrack: string,credits: list<string>, creditSplit: array{creditors: list<array{creditType: string|null, name: string, nameId: string|null, attribute: string|null }>, comment: list<string> } }>, \Lumiere\Vendor\Imdb\Title>
  */
 final class Movie_Soundtrack extends Parent_Module {
 

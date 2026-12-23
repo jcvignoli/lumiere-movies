@@ -25,7 +25,9 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.5 new class
  * @since 4.8.2 Using interface
  *
- * @extends Parent_Module<'connection', array<array<array{titleId: string|null, titleName: string|null, titleType: string|null, year: string|null, endYear: string|null, seriesName: string|null, description: string|null}>>, \Lumiere\Vendor\Imdb\Title>
+ * @phpstan-import-type ConnectionDef from \Lumiere\Vendor\Imdb\Title
+ * @phpstan-extends Parent_Module<'connection', ConnectionDef, \Lumiere\Vendor\Imdb\Title>
+ * @phan-extends Parent_Module<'connection', array<array<array{titleId: string|null, titleName: string|null, titleType: string|null, year: string|null, endYear: string|null, seriesName: string|null, description: string|null}>>, \Lumiere\Vendor\Imdb\Title>
  */
 final class Movie_Connection extends Parent_Module {
 

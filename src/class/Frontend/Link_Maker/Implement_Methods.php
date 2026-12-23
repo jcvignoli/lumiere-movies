@@ -151,7 +151,7 @@ class Implement_Methods {
 	 * 2- Detect if there is html tags that can break with $esc_html_breaker
 	 * 3- Build links either to popups (if taxonomy) or internal links (if popup people)
 	 *
-	 * @param array<array<string, string>> $bio_array Array of the object _IMDBPHPCLASS_->bio()
+	 * @param array<array<string, string|null>> $bio_array Array of the object _IMDBPHPCLASS_->bio()
 	 * @param Modal_Type $window_type Define the window_type
 	 * @param int $limit_text_bio Optional, increasing the hardcoded limit of characters before displaying "click for more"
 	 * @return string

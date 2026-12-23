@@ -25,8 +25,8 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.5 new class
  * @since 4.8.2 Using interface
  *
- * @phpstan-type Pubprints array{title: string|null, author: list<string>|null, publisher: string|null, isbn: string|null}
- * @phpstan-extends Parent_Module<'pubprints', list<Pubprints>, \Lumiere\Vendor\Imdb\Name>
+ * @phpstan-import-type PubPrintDef from \Lumiere\Vendor\Imdb\Name
+ * @phpstan-extends Parent_Module<'pubprints', PubPrintDef, \Lumiere\Vendor\Imdb\Name>
  * @phan-type PubprintsPhan = array{title: string|null, author: list<string>|null, publisher: string|null, isbn: string|null}
  * @phan-extends Parent_Module<'pubprints', list<PubprintsPhan>, \Lumiere\Vendor\Imdb\Name>
  */

@@ -20,6 +20,7 @@ use Lumiere\Config\Get_Options_Movie;
 use Lumiere\Config\Settings_Service;
 use Lumiere\Frontend\Link_Maker\Interface_Linkmaker;
 use Lumiere\Frontend\Module\Interface_Movie_Taxonomy;
+use Lumiere\Frontend\Module\Interface_Module_Two_Columns;
 use Lumiere\Frontend\Module\Parent_Module;
 use Lumiere\Frontend\Taxonomy\Add_Taxonomy;
 
@@ -29,11 +30,13 @@ use Lumiere\Frontend\Taxonomy\Add_Taxonomy;
  * @since 4.5 new class
  * @since 4.8.2 Using interface
  *
+ * @phpstan-import-type CastMemberDef from \Lumiere\Vendor\Imdb\Title
+ * @phpstan-extends Parent_Module<'actor', array<CastMemberDef>, \Lumiere\Vendor\Imdb\Title>
  * @phan-type ActorsArray = array{imdb: string|null, name: string|null, alias: string|null, credited: bool, character: list<string>, comment: list<string>, thumb: string|null }
- * @phpstan-type ActorsArray array{imdb: string|null, name: string|null, alias: string|null, credited: bool, character: list<string>, comment: list<string>, thumb: string|null }
- * @extends Parent_Module<'actor', array<ActorsArray>, \Lumiere\Vendor\Imdb\Title>
+ * @phan-extends Parent_Module<'actor', array<ActorsArray>, \Lumiere\Vendor\Imdb\Title>
+ * @implements Interface_Module_Two_Columns<'actor'>
  */
-final class Movie_Actor extends Parent_Module implements Interface_Movie_Taxonomy {
+final class Movie_Actor extends Parent_Module implements Interface_Movie_Taxonomy, Interface_Module_Two_Columns {
 
 	/**
 	 * Constructor
@@ -53,7 +56,8 @@ final class Movie_Actor extends Parent_Module implements Interface_Movie_Taxonom
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
 
-		/** @var array<ActorsArray> $item_results */
+		/** @phpstan-var array<CastMemberDef> $item_results */
+		/** @phan-var array<ActorsArray> $item_results */
 		$item_results = $imdb_class->cast();
 		$admin_total_items = $this->settings->get_movie_option( 'imdbwidget' . $item_name . 'number' ) !== null ? intval( $this->settings->get_movie_option( 'imdbwidget' . $item_name . 'number' ) ) : 0;
 		$nb_total_items = count( $item_results );
@@ -135,6 +139,7 @@ final class Movie_Actor extends Parent_Module implements Interface_Movie_Taxonom
 	 * @param \Lumiere\Vendor\Imdb\Title $imdb_class IMDbPHP title class
 	 * @param 'actor' $item_name The name of the item
 	 */
+	#[\Override]
 	public function get_module_popup_two_columns( \Lumiere\Vendor\Imdb\Title $imdb_class, string $item_name ): string {
 
 		$item_results = $imdb_class->cast();

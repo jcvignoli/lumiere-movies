@@ -25,7 +25,9 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.5 new class
  * @since 4.8.2 Using interface
  *
- * @extends Parent_Module<'news', list<array{ id: string, title: string|null, author: string|null, date: string, extUrl: string|null, extHomepageUrl: string|null, extHomepageLabel: string|null, textHtml: string|null, textText: string|null, thumbnailUrl: string|null }>, \Lumiere\Vendor\Imdb\Name>
+ * @phpstan-import-type NameNewsDef from \Lumiere\Vendor\Imdb\Name
+ * @phpstan-extends Parent_Module<'news', NameNewsDef, \Lumiere\Vendor\Imdb\Name>
+ * @phan-extends Parent_Module<'news', list<array{ id: string, title: string|null, author: string|null, date: string|null, extUrl: string|null, extHomepageUrl: string|null, extHomepageLabel: string|null, textHtml: string|null, textText: string|null, thumbnailUrl: string|null }>, \Lumiere\Vendor\Imdb\Name>
  */
 final class Person_News extends Parent_Module {
 
@@ -67,9 +69,11 @@ final class Person_News extends Parent_Module {
 			$output .= isset( $item_results[ $i ] ) && isset( $item_results[ $i ]['title'] ) && isset( $item_results[ $i ]['extUrl'] ) ? parent::get_external_url( $item_results[ $i ]['title'], $item_results[ $i ]['extUrl'] ) : $item_results[ $i ]['title'] ?? '';
 
 			// Date.
-			$date_time = strtotime( $item_results[ $i ]['date'] );
-			if ( isset( $item_results[ $i ]['date'] ) && strlen( $item_results[ $i ]['date'] ) > 0 && $date_time !== false ) {
-				$output .= ' (' . (string) wp_date( get_option( 'date_format' ), $date_time ) . ')';
+			if ( isset( $item_results[ $i ]['date'] ) && strlen( $item_results[ $i ]['date'] ) > 0 ) {
+				$date_time = strtotime( $item_results[ $i ]['date'] );
+				if ( $date_time !== false ) {
+					$output .= ' (' . (string) wp_date( get_option( 'date_format' ), $date_time ) . ')';
+				}
 			}
 
 			// Text, limited in words.

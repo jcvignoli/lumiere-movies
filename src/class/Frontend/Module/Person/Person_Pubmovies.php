@@ -26,8 +26,9 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.8.2 Using interface
  *
  * @phan-type PubList = array{title: string, id: string, year: int|null, seriesTitle: string|null, seriesSeason: int|null, seriesEpisode: int|null }
- * @phpstan-type PubList array{title: string, id: string, year: int|null, seriesTitle: string|null, seriesSeason: int|null, seriesEpisode: int|null }
- * @extends Parent_Module<'pubmovies', list<PubList>, \Lumiere\Vendor\Imdb\Name>
+ * @phpstan-import-type PubMovieDef from \Lumiere\Vendor\Imdb\Name
+ * @phpstan-extends Parent_Module<'pubmovies', PubMovieDef, \Lumiere\Vendor\Imdb\Name>
+ * @phan-extends Parent_Module<'pubmovies', list<PubList>, \Lumiere\Vendor\Imdb\Name>
  */
 final class Person_Pubmovies extends Parent_Module {
 
@@ -38,7 +39,8 @@ final class Person_Pubmovies extends Parent_Module {
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
 
-		/** @var list<PubList> $item_results */
+		/** @phpstan-var PubMovieDef $item_results */
+		/** @phan-var list<PubList> $item_results */
 		$item_results = $imdb_class->$item_name();
 		$nb_total_items = count( $item_results );
 		$nb_rows_click_more = $this->settings->get_person_option( 'number' )[ $item_name . '_number' ] !== null ? intval( $this->settings->get_person_option( 'number' )[ $item_name . '_number' ] ) : 5; /** max number of movies before breaking with "see all" */
@@ -58,7 +60,7 @@ final class Person_Pubmovies extends Parent_Module {
 
 		for ( $i = 0; $i < $nb_total_items; ++$i ) {
 
-			$output .= parent::get_popup_person( $item_results[ $i ]['id'], $item_results[ $i ]['title'] );
+			$output .= parent::get_popup_person( $item_results[ $i ]['id'], $item_results[ $i ]['title'] ?? '' );
 
 			if ( isset( $item_results[ $i ]['year'] ) && $item_results[ $i ]['year'] > 0 ) {
 				$output .= ' (' . strval( $item_results[ $i ]['year'] ) . ') ';
@@ -90,7 +92,7 @@ final class Person_Pubmovies extends Parent_Module {
 		);
 
 		for ( $i = 0; $i < $nb_total_items; ++$i ) {
-			$output .= parent::get_film_url( strval( $item_results[ $i ]['id'] ), $item_results[ $i ]['title'] );
+			$output .= parent::get_film_url( strval( $item_results[ $i ]['id'] ), $item_results[ $i ]['title'] ?? '' );
 			if ( isset( $item_results[ $i ]['year'] ) && $item_results[ $i ]['year'] > 0 ) {
 				$output .= ' (' . strval( $item_results[ $i ]['year'] ) . ') ';
 			}

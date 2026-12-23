@@ -26,7 +26,9 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.5 new class
  * @since 4.8.2 Using interface
  *
- * @extends Parent_Module<'trailer', list<array{id: array<string>|string|null, name: string, runtime: string, description: string, titleName: string, titleYear: int, playbackUrl: string|null, imageUrl: string|null}>, \Lumiere\Vendor\Imdb\Title>
+ * @phpstan-import-type TitleVideoDef from \Lumiere\Vendor\Imdb\Title
+ * @phpstan-extends Parent_Module<'trailer', value-of<TitleVideoDef>, \Lumiere\Vendor\Imdb\Title>
+ * @phan-extends Parent_Module<'trailer', list<array{id: array<string>|string|null, name: string, runtime: string, description: string, titleName: string, titleYear: int, playbackUrl: string|null, imageUrl: string|null}>, \Lumiere\Vendor\Imdb\Title>
  */
 final class Movie_Trailer extends Parent_Module {
 

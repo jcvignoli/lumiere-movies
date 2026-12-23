@@ -24,7 +24,9 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.6 new class
  * @since 4.8.2 Using interface
  *
- * @extends Parent_Module<'bio', array<array<string, string>>, \Lumiere\Vendor\Imdb\Name>
+ * @phpstan-import-type MiniBioDef from \Lumiere\Vendor\Imdb\Name
+ * @phpstan-extends Parent_Module<'bio', MiniBioDef, \Lumiere\Vendor\Imdb\Name>
+ * @phan-extends Parent_Module<'bio', array<array<string, string|null>>, \Lumiere\Vendor\Imdb\Name>
  */
 final class Person_Bio extends Parent_Module {
 

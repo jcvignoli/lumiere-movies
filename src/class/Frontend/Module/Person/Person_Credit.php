@@ -30,7 +30,9 @@ use Lumiere\Tools\Data;
  * @since 4.8.2 Using interface
  *
  * @phpstan-type SubCatList 'actor'|'actress'|'archiveFootage'|'artDepartment'|'assistantDirector'|'bio'|'born'|'cinematographer'| 'costume_department'|'costume_supervisor'|'died'|'director'|'editor'|'miscellaneous'|'pic'|'producer'|'self'|'showrunner'| 'soundtrack'|'stunts'|'thanks'|'title'|'writer'
- * @extends Parent_Module<SubCatList, array<string, list<array{ titleId: string, titleName: string, titleType: string, year: int|null, endYear: int|null, characters: list<string>|null, jobs: list<string>, titleFullImageUrl: string|null, titleThumbImageUrl: string|null }>>, \Lumiere\Vendor\Imdb\Name>
+ * @phpstan-import-type NameCreditsDef from \Lumiere\Vendor\Imdb\Name
+ * @phpstan-extends Parent_Module<SubCatList, NameCreditsDef, \Lumiere\Vendor\Imdb\Name>
+ * @phan-extends Parent_Module<SubCatList, array<string, list<array{ titleId: string, titleName: string|null, titleType: string|null, year: int|null, endYear: int|null, characters: list<string>|null, jobs: list<string>, titleFullImageUrl: string|null, titleThumbImageUrl: string|null }>>, \Lumiere\Vendor\Imdb\Name>
  */
 final class Person_Credit extends Parent_Module {
 
@@ -75,7 +77,7 @@ final class Person_Credit extends Parent_Module {
 					continue;
 				}
 
-				$output .= parent::get_popup_film_byid( $item_results[ $module ][ $i ]['titleName'], $item_results[ $module ][ $i ]['titleId'] );
+				$output .= parent::get_popup_film_byid( $item_results[ $module ][ $i ]['titleName'] ?? '', $item_results[ $module ][ $i ]['titleId'] );
 
 				if ( isset( $item_results[ $module ][ $i ]['year'] ) ) {
 					$output .= ' (' . strval( $item_results[ $module ][ $i ]['year'] ) . ') ';
@@ -127,7 +129,7 @@ final class Person_Credit extends Parent_Module {
 		}
 
 		for ( $i = 0; $i < $nb_total_items; $i++ ) {
-			$output .= parent::get_film_url( $item_results[ $item_name ][ $i ]['titleId'], $item_results[ $item_name ][ $i ]['titleName'] );
+			$output .= parent::get_film_url( $item_results[ $item_name ][ $i ]['titleId'], $item_results[ $item_name ][ $i ]['titleName'] ?? '' );
 
 			if ( isset( $item_results[ $item_name ][ $i ]['year'] ) ) {
 				$output .= ' (' . strval( $item_results[ $item_name ][ $i ]['year'] ) . ')';

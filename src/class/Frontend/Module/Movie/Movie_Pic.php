@@ -17,6 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use Lumiere\Config\Get_Options;
+use Lumiere\Frontend\Module\Interface_Module_Two_Columns;
 use Lumiere\Frontend\Module\Parent_Module;
 
 /**
@@ -27,8 +28,9 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.8.2 Using interface
  *
  * @extends Parent_Module<'pic', array<string, \Lumiere\Vendor\Imdb\Title>, \Lumiere\Vendor\Imdb\Title>
+ * @implements Interface_Module_Two_Columns<'pic'>
  */
-final class Movie_Pic extends Parent_Module {
+final class Movie_Pic extends Parent_Module implements Interface_Module_Two_Columns {
 
 	/**
 	 * Display the title and possibly the year
@@ -106,11 +108,12 @@ final class Movie_Pic extends Parent_Module {
 	/**
 	 * Wrapping method for Popup_Film
 	 *
-	 * @param \Lumiere\Vendor\Imdb\Title $movie IMDbPHP title class
+	 * @param \Lumiere\Vendor\Imdb\Title $imdb_class IMDbPHP title class
 	 * @param 'pic' $item_name The name of the item
 	 * @since 4.7.1
 	 */
-	public function get_module_popup_two_columns( \Lumiere\Vendor\Imdb\Title $movie, string $item_name ): string {
-		return $this->get_module( $movie, $item_name );
+	#[\Override]
+	public function get_module_popup_two_columns( \Lumiere\Vendor\Imdb\Title $imdb_class, string $item_name ): string {
+		return $this->get_module( $imdb_class, $item_name );
 	}
 }

@@ -20,6 +20,7 @@ use Lumiere\Config\Get_Options_Movie;
 use Lumiere\Config\Settings_Service;
 use Lumiere\Frontend\Link_Maker\Interface_Linkmaker;
 use Lumiere\Frontend\Module\Interface_Movie_Taxonomy;
+use Lumiere\Frontend\Module\Interface_Module_Two_Columns;
 use Lumiere\Frontend\Module\Parent_Module;
 use Lumiere\Frontend\Taxonomy\Add_Taxonomy;
 
@@ -33,8 +34,9 @@ use Lumiere\Frontend\Taxonomy\Add_Taxonomy;
  * @phpstan-extends Parent_Module<'producer', CreditsArrayDef, \Lumiere\Vendor\Imdb\Title>
  * @phan-type CreditsArrayDefPhan = array<int, array{imdb: string, name: string, jobs?: array<int, string>}>
  * @phan-extends Parent_Module<'producer', CreditsArrayDefPhan, \Lumiere\Vendor\Imdb\Title>
+ * @implements Interface_Module_Two_Columns<'producer'>
  */
-final class Movie_Producer extends Parent_Module implements Interface_Movie_Taxonomy {
+final class Movie_Producer extends Parent_Module implements Interface_Movie_Taxonomy, Interface_Module_Two_Columns {
 
 	/**
 	 * Constructor
@@ -123,12 +125,13 @@ final class Movie_Producer extends Parent_Module implements Interface_Movie_Taxo
 	/**
 	 * Display the Popup version of the module, displaying all results on two columns
 	 *
-	 * @param \Lumiere\Vendor\Imdb\Title $movie IMDbPHP title class
+	 * @param \Lumiere\Vendor\Imdb\Title $imdb_class IMDbPHP title class
 	 * @param 'producer' $item_name The name of the item
 	 */
-	public function get_module_popup_two_columns( \Lumiere\Vendor\Imdb\Title $movie, string $item_name ): string {
+	#[\Override]
+	public function get_module_popup_two_columns( \Lumiere\Vendor\Imdb\Title $imdb_class, string $item_name ): string {
 
-		$item_results = $movie->$item_name();
+		$item_results = $imdb_class->$item_name();
 		$nb_total_items = count( $item_results );
 
 		// if no result, exit.

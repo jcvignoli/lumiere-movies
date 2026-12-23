@@ -60,6 +60,7 @@
             "\"vendor/bin/mozart\" compose",
             "composer update --no-dev --no-scripts",
             "rm -rf vendor/monolog vendor/psr",
+            "rm -rf vendor/jcvignoli vendor/psr",
             "composer dump-autoload --no-dev --optimize"
         ],
         "post-install-cmd": [
