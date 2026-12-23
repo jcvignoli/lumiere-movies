@@ -27,8 +27,7 @@ use Lumiere\Frontend\Module\Parent_Module;
  *
  * @phpstan-import-type SpouseDef from \Lumiere\Vendor\Imdb\Name
  * @phpstan-extends Parent_Module<'spouse', list<SpouseDef>, \Lumiere\Vendor\Imdb\Name>
- * @phan-type DateDefPhan = array{ day: int|null, month: string|null, mon: int|null, year: int|null }
- * @phan-type SpouseDefPhan = array{ imdb: string|null, name: string|null, from: DateDefPhan, to: DateDefPhan, dateText: string|null, comment: list<string>, children: int, current: string }
+ * @phan-type SpouseDefPhan = array{ imdb: string|null, name: string|null, dateText: string|null, comment: list<string>, children: int, current: string }
  * @phan-extends Parent_Module<'spouse', list<SpouseDefPhan>, \Lumiere\Vendor\Imdb\Name>
  */
 final class Person_Spouse extends Parent_Module {

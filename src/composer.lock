@@ -12,12 +12,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/jcvignoli/imdbquery.git",
-                "reference": "5b1dc32ed20a0774371dc41cf3df73eef0878532"
+                "reference": "c02385dcbf179615687da7b8cfba1522f50a2486"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jcvignoli/imdbquery/zipball/5b1dc32ed20a0774371dc41cf3df73eef0878532",
-                "reference": "5b1dc32ed20a0774371dc41cf3df73eef0878532",
+                "url": "https://api.github.com/repos/jcvignoli/imdbquery/zipball/c02385dcbf179615687da7b8cfba1522f50a2486",
+                "reference": "c02385dcbf179615687da7b8cfba1522f50a2486",
                 "shasum": ""
             },
             "require": {
@@ -79,7 +79,7 @@
                 "source": "https://github.com/jcvignoli/imdbquery/tree/master",
                 "issues": "https://github.com/jcvignoli/imdbquery/issues"
             },
-            "time": "2026-12-23T12:32:08+00:00"
+            "time": "2026-12-23T17:34:59+00:00"
         },
         {
             "name": "monolog/monolog",
