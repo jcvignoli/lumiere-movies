@@ -251,7 +251,7 @@ class DataDetailsCest {
 		$I->waitPageLoad();
 		$I->scrollTo( '#imdb_imdbwidgetactor_yes' );
 		$I->CustomActivateCheckbox( '#imdb_imdbwidgetkeyword_yes', '#lumiere_update_data_movie_settings' );
-		$I->fillField( '#imdb_imdbwidgetgoofnumber', '2' );
+		$I->fillField( '#imdb_imdbwidgetgoofnumber', '5' );
 		# fourth row
 		$I->waitPageLoad();
 		$I->scrollTo( '#imdb_imdbwidgetactor_yes' );

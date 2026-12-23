@@ -8,10 +8,12 @@ PHPCBF_BIN=./vendor/bin/phpcbf
 PHPSTAN_BIN=./vendor/bin/phpstan
 PHAN_BIN=./vendor/bin/phan
 PSALM_BIN=./vendor/bin/psalm
+PHPUNIT_BIN="npm run codeception:unit"
 ALL_BINS=( "$PHPCS_BIN" "$PHPCBF_BIN" "$PHPSTAN_BIN" "$PHAN_BIN" "$PSALM_BIN" )
 PHPSTAN_ACTIVATED=1
 PHAN_ACTIVATED=1
 PSALM_ACTIVATED=1
+PHPUNIT_ACTIVATED=0
 
 # Check Analytics tools installation
 for bin in "${ALL_BINS[@]}";do
@@ -29,7 +31,7 @@ then
 fi
 SFILES=${SFILES:-$STAGED_FILES_CMD}
 
-echo -e "\n[Pre-commit] Checking PHP Lint..."
+echo -e "\n[Pre-commit] Ⓘ Checking PHP Lint..."
 for FILE in $SFILES; do
     php -l -d display_errors=0 "$PROJECT/$FILE"
     if [ $? != 0 ]; then
@@ -38,71 +40,85 @@ for FILE in $SFILES; do
     fi
     FILES="$FILES $PROJECT/$FILE"
 done
-
-echo -e "\n[Pre-commit] Running Codeception test unit..."
-npm run codeception:unit
+echo "[Pre-commit] ✓ PHP Lint ok"
 
 if [ "$FILES" != "" ];then
 
     if [[ "$PHPSTAN_ACTIVATED" == 1 ]]; then
-        echo "[Pre-commit] Running PHPStan on PHP files..."
+        echo "[Pre-commit] Ⓘ Running PHPStan..."
         PHPSTAN_ANALYSE=$($PHPSTAN_BIN analyze --error-format=raw --configuration phpstan.neon)
         if [ $? != 0 ];then
             echo -e "$PHPSTAN_ANALYSE\n\n"
-            echo -e "\033[1m\033[31m[Pre-commit] PHPStan has errors, fix them before uploading to git.\033[0m\n"
+            echo -e "\033[1m\033[31m[Pre-commit] PHPStan has errors, fix them before uploading to github.\033[0m\n"
             exit 1
-        fi 
+        fi
+        echo "[Pre-commit] ✓ PHPStan ok"
     fi
 
     if [[ "$PSALM_ACTIVATED" == 1 ]]; then
-        echo "[Pre-commit] Running Psalm on PHP files..."
+        echo "[Pre-commit] Ⓘ Running Psalm on PHP files..."
         PSALM_ANALYSE=$($PSALM_BIN --no-cache)
         if [ $? != 0 ];then
             echo -e "\n$PSALM_ANALYSE\n"
-            echo -e "\033[1m\033[31m[Pre-commit] Psalm has errors, fix them before uploading to git.\033[0m\n"
+            echo -e "\033[1m\033[31m[Pre-commit] Psalm has errors, fix them before uploading to github.\033[0m\n"
             exit 1
         fi 
+        echo "[Pre-commit] ✓ Psalm ok"
+    fi
+    
+    if [[ "$PHPUNIT_ACTIVATED" == 1 ]]; then
+        echo "[Pre-commit] Ⓘ Running PHPUnit..."
+        PHPUNIT_ANALYSE=$($PHPUNIT_BIN)
+        if [ $? != 0 ];then
+            echo -e "\n$PHPUNIT_ANALYSE\n"
+            echo -e "\033[1m\033[31m[Pre-commit] PHPUnit has errors, fix them before uploading to github.\033[0m\n"
+            exit 1
+        fi 
+        echo "[Pre-commit] ✓ PHPUnit ok"
     fi
     
     if [[ "$PHAN_ACTIVATED" == 1 ]]; then
-        echo "[Pre-commit] Running Phan on PHP files..."
+        echo "[Pre-commit] Ⓘ Running Phan..."
         PHAN_ANALYSE=$($PHAN_BIN --color --no-progress-bar)
         if [ $? != 0 ];then
             echo -e "\n$PHAN_ANALYSE\n"
-            echo -e "\033[1m\033[31m[Pre-commit] Phan has errors, fix them before uploading to git.\033[0m\n"
+            echo -e "\033[1m\033[31m[Pre-commit] Phan has errors, fix them before uploading to github.\033[0m\n"
             exit 1
-        fi 
+        fi
+        echo "[Pre-commit] ✓ Phan ok"
     fi
 
-    echo "[Pre-commit] Running PHPCS..."
+    echo "[Pre-commit] Ⓘ Running PHPCS..."
     $PHPCS_BIN -n -p $FILES
     
     #Errors have been found
     if [ $? != 0 ];then
     
-        echo -e "\033[1m\033[31m[Pre-commit] PHPCS errors found!\033[0m\n"
+        echo -e "\033[1m\033[31m[Pre-commit] ✘ PHPCS errors found!\033[0m\n"
         echo -e "[Pre-commit] Running $PHPCBF_BIN for automatic fixing..."
 
 	# Try to fix automatically errors
         $PHPCBF_BIN -n $FILES
 
-        echo "[Pre-commit] Checking PHPCS again..."
+        echo "[Pre-commit] Ⓘ Checking PHPCS again..."
 
         # Running phpcs again
         $PHPCS_BIN -n $FILES
         
         # Couldn't fix, exit
         if [ $? != 0 ];then
-            echo -e "[Pre-commit] PHP Code Beautifier and Fixer wasn't able to solve all problems."
+            echo -e "[Pre-commit] ✘ PHPCBF wasn't able to solve all problems."
             echo -e "\033[1m\033[31m[Pre-commit] Run PHPCS $PHPCBF_BIN manually to check and fix all errors.\033[0m\n"
             exit 1
         fi
         
-        echo -e "\033[32m[Pre-commit] Successfully fixed phpcs errors.\033[0m"
+        echo -e "\033[32m[Pre-commit] ✓ Successfully fixed phpcs errors.\033[0m"
         
         # Add modified files in git before commiting, otherwise would send the unmodified files
         git add $FILES
     fi
+
+    echo "[Pre-commit] ✓ PHPCS ok"
 fi
 
 exit $?
