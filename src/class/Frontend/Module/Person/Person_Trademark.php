@@ -25,7 +25,8 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.5 new class
  * @since 4.8.2 Using interface
  *
- * @extends Parent_Module<'trademark', array<array-key, string>, \Lumiere\Vendor\Imdb\Name>
+ * @phpstan-import-type TrademarkDef from \Lumiere\Vendor\Imdb\Name
+ * @phpstan-extends Parent_Module<'trademark', TrademarkDef, \Lumiere\Vendor\Imdb\Name>
  */
 final class Person_Trademark extends Parent_Module {
 
@@ -36,7 +37,7 @@ final class Person_Trademark extends Parent_Module {
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
 
-		/** @var array<array-key, string> $item_results */
+		/** @phpstan-var TrademarkDef $item_results */
 		$item_results = $imdb_class->$item_name();
 		$nb_total_items = count( $item_results );
 

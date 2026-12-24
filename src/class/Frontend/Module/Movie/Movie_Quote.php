@@ -25,7 +25,8 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.5 new class
  * @since 4.8.2 Using interface
  *
- * @extends Parent_Module<'quote', array<array<string>|string>, \Lumiere\Vendor\Imdb\Title>
+ * @phpstan-import-type QuoteDef from \Lumiere\Vendor\Imdb\Title
+ * @phpstan-extends Parent_Module<'quote', QuoteDef, \Lumiere\Vendor\Imdb\Title>
  */
 final class Movie_Quote extends Parent_Module {
 
@@ -36,7 +37,7 @@ final class Movie_Quote extends Parent_Module {
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
 
-		/** @var array<array<string>|string> $item_results */
+		/** @phpstan-var QuoteDef $item_results */
 		$item_results = $imdb_class->$item_name();
 		$nb_total_items = count( $item_results );
 		$admin_max_items = $this->settings->get_movie_option( 'imdbwidget' . $item_name . 'number' ) !== null ? intval( $this->settings->get_movie_option( 'imdbwidget' . $item_name . 'number' ) ) : 0;
@@ -56,16 +57,12 @@ final class Movie_Quote extends Parent_Module {
 		);
 
 		for ( $i = 0; $i < $admin_max_items && ( $i < $nb_total_items ); $i++ ) {
-			if ( is_array( $item_results[ $i ] ) ) {
-				foreach ( $item_results[ $i ] as $sub_quote ) {
-					$output .= str_starts_with( $sub_quote, '[' ) ? "\n\t\t\t" : "\n\t\t\t&laquo; ";
-					$output .= $sub_quote;
-					$output .= str_ends_with( $sub_quote, ']' ) ? "\n\t\t\t" : "\n\t\t\t&raquo; ";
-				}
-				$output .= "\n\t\t\t\t<br>";
-				continue;
+			foreach ( $item_results[ $i ] as $sub_quote ) {
+				$output .= str_starts_with( $sub_quote, '[' ) ? "\n\t\t\t" : "\n\t\t\t&laquo; ";
+				$output .= $sub_quote;
+				$output .= str_ends_with( $sub_quote, ']' ) ? "\n\t\t\t" : "\n\t\t\t&raquo; ";
 			}
-			$output .= "\n\t\t\t&laquo; " . $item_results[ $i ] . ' &raquo; ';
+			$output .= "\n\t\t\t\t<br>";
 		}
 		return $output;
 	}
@@ -83,16 +80,12 @@ final class Movie_Quote extends Parent_Module {
 		);
 
 		for ( $i = 0; $i < $nb_total_items; $i++ ) {
-			if ( is_array( $item_results[ $i ] ) ) {
-				foreach ( $item_results[ $i ] as $sub_quote ) {
-					$output .= str_starts_with( $sub_quote, '[' ) ? "\n\t\t\t" : "\n\t\t\t&laquo; ";
-					$output .= $sub_quote;
-					$output .= str_ends_with( $sub_quote, ']' ) ? "\n\t\t\t" : "\n\t\t\t&raquo; ";
-				}
-				$output .= "\n\t\t\t\t<br>";
-				continue;
+			foreach ( $item_results[ $i ] as $sub_quote ) {
+				$output .= str_starts_with( $sub_quote, '[' ) ? "\n\t\t\t" : "\n\t\t\t&laquo; ";
+				$output .= $sub_quote;
+				$output .= str_ends_with( $sub_quote, ']' ) ? "\n\t\t\t" : "\n\t\t\t&raquo; ";
 			}
-			$output .= "\n\t\t\t&laquo; " . $item_results[ $i ] . ' &raquo; ';
+			$output .= "\n\t\t\t\t<br>";
 		}
 		return $output;
 	}

@@ -25,7 +25,8 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.5 new class
  * @since 4.8.2 Using interface
  *
- * @extends Parent_Module<'tagline', array<array-key, string>, \Lumiere\Vendor\Imdb\Title>
+ * @phpstan-import-type TaglineDef from \Lumiere\Vendor\Imdb\Title
+ * @phpstan-extends Parent_Module<'tagline', TaglineDef, \Lumiere\Vendor\Imdb\Title>
  */
 final class Movie_Tagline extends Parent_Module {
 
@@ -36,7 +37,7 @@ final class Movie_Tagline extends Parent_Module {
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
 
-		/** @var array<array-key, string> $item_results */
+		/** @phpstan-var TaglineDef $item_results */
 		$item_results = $imdb_class->$item_name();
 		$nb_total_items = count( $item_results );
 		$admin_max_items = $this->settings->get_movie_option( 'imdbwidget' . $item_name . 'number' ) !== null ? intval( $this->settings->get_movie_option( 'imdbwidget' . $item_name . 'number' ) ) : 0;

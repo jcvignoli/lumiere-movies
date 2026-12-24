@@ -29,8 +29,9 @@ use Lumiere\Frontend\Taxonomy\Add_Taxonomy;
  * @since 4.5 new class
  * @since 4.8.2 Using interface
  *
- * @extends Parent_Module<'language', array<array-key, string>, \Lumiere\Vendor\Imdb\Title>
-  * @implements Interface_Movie_Taxonomy<'language'>
+ * @phpstan-import-type LanguageDef from \Lumiere\Vendor\Imdb\Title
+ * @phpstan-extends Parent_Module<'language', LanguageDef, \Lumiere\Vendor\Imdb\Title>
+ * @implements Interface_Movie_Taxonomy<'language'>
  */
 final class Movie_Language extends Parent_Module implements Interface_Movie_Taxonomy {
 
@@ -52,7 +53,7 @@ final class Movie_Language extends Parent_Module implements Interface_Movie_Taxo
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
 
-		/** @var array<array-key, string> $item_results */
+		/** @phpstan-var LanguageDef $item_results */
 		$item_results = $imdb_class->$item_name();
 		$nb_total_items = count( $item_results );
 
@@ -107,7 +108,7 @@ final class Movie_Language extends Parent_Module implements Interface_Movie_Taxo
 	#[\Override]
 	public function get_module_taxo( \Lumiere\Vendor\Imdb\Title $imdb_class, string $item_name ): string {
 
-		/** @var array<array-key, string> $item_results */
+		/** @phpstan-var LanguageDef $item_results */
 		$item_results = $imdb_class->$item_name();
 		$nb_total_items = count( $item_results );
 
