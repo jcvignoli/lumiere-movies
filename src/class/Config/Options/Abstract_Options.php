@@ -101,8 +101,8 @@ abstract class Abstract_Options {
 	 */
 	public function has( string $key ): bool {
 		if ( $key !== 'set_keys' && $key !== 'extra' && property_exists( $this, $key ) ) {
-			/** @phpstan-ignore property.dynamicName */
-			return isset( $this->$key ) || isset( $this->set_keys[ $key ] );
+			$vars = get_object_vars( $this );
+			return isset( $vars[ $key ] ) || isset( $this->set_keys[ $key ] );
 		}
 		return array_key_exists( $key, $this->extra );
 	}
@@ -115,8 +115,9 @@ abstract class Abstract_Options {
 	 */
 	public function get( string $key ): string|int|float|bool|array|null {
 		if ( $key !== 'set_keys' && $key !== 'extra' && property_exists( $this, $key ) ) {
-			/** @phpstan-ignore property.dynamicName */
-			return $this->$key;
+			$vars  = get_object_vars( $this );
+			$value = $vars[ $key ] ?? null;
+			return is_scalar( $value ) || is_array( $value ) ? $value : null;
 		}
 		return $this->extra[ $key ] ?? null;
 	}
@@ -130,9 +131,9 @@ abstract class Abstract_Options {
 	 */
 	public function set( string $key, string|int|float|bool|array|null $value ): void {
 		if ( $key !== 'set_keys' && $key !== 'extra' && property_exists( $this, $key ) ) {
-			$value = $this->normalize_value_for_property( $key, $value );
-			/** @phpstan-ignore property.dynamicName */
-			$this->$key = $value;
+			$reflection = new ReflectionProperty( $this, $key );
+			$value      = $this->normalize_value_for_property( $reflection, $value );
+			$reflection->setValue( $this, $value );
 			$this->set_keys[ $key ] = true;
 			return;
 		}
@@ -142,12 +143,11 @@ abstract class Abstract_Options {
 	/**
 	 * Coerce legacy WordPress option values (e.g. int/bool stored in wp_options) to match the declared property type.
 	 *
-	 * @param string                                             $property Property name on the concrete DTO.
-	 * @param string|int|float|bool|array<array-key, mixed>|null $value    Raw value from wp_options or caller.
+	 * @param ReflectionProperty                                 $reflection Reflection of the target property on the concrete DTO.
+	 * @param string|int|float|bool|array<array-key, mixed>|null $value      Raw value from wp_options or caller.
 	 * @return string|int|float|bool|array<array-key, mixed>|null
 	 */
-	private function normalize_value_for_property( string $property, string|int|float|bool|array|null $value ): string|int|float|bool|array|null {
-		$reflection = new ReflectionProperty( $this, $property );
+	private function normalize_value_for_property( ReflectionProperty $reflection, string|int|float|bool|array|null $value ): string|int|float|bool|array|null {
 		$type = $reflection->getType();
 		if ( ! $type instanceof ReflectionNamedType ) {
 			return $value;
@@ -178,10 +178,9 @@ abstract class Abstract_Options {
 	public function remove( string $key ): void {
 		if ( $key !== 'set_keys' && $key !== 'extra' && property_exists( $this, $key ) ) {
 			unset( $this->set_keys[ $key ] );
-			/** @phpstan-ignore property.dynamicName */
-			$current = $this->$key;
-			/** @phpstan-ignore property.dynamicName */
-			$this->$key = is_array( $current ) ? [] : null;
+			$reflection = new ReflectionProperty( $this, $key );
+			$current    = $reflection->isInitialized( $this ) ? $reflection->getValue( $this ) : null;
+			$reflection->setValue( $this, is_array( $current ) ? [] : null );
 			return;
 		}
 		unset( $this->extra[ $key ] );

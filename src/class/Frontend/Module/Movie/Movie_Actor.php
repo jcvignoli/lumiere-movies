@@ -34,6 +34,7 @@ use Lumiere\Frontend\Taxonomy\Add_Taxonomy;
  * @phpstan-extends Parent_Module<'actor', array<CastMemberDef>, \Lumiere\Vendor\Imdb\Title>
  * @phan-type ActorsArray = array{imdb: string|null, name: string|null, alias: string|null, credited: bool, character: list<string>, comment: list<string>, thumb: string|null }
  * @phan-extends Parent_Module<'actor', array<ActorsArray>, \Lumiere\Vendor\Imdb\Title>
+ * @implements Interface_Movie_Taxonomy<'actor'>
  * @implements Interface_Module_Two_Columns<'actor'>
  */
 final class Movie_Actor extends Parent_Module implements Interface_Movie_Taxonomy, Interface_Module_Two_Columns {

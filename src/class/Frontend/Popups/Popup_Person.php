@@ -305,6 +305,7 @@ final class Popup_Person extends Head_Popups implements Popup_Interface {
 	private function get_module_instance( string $module ): Parent_Module {
 		/** @var class-string<Parent_Module<string, array<mixed>, Name>> $class_name */
 		$class_name = Get_Options_Person::LUM_PERSON_MODULE_CLASS . ucfirst( $module );
+		/** @psalm-suppress UnsafeInstantiation */
 		return new $class_name( settings: $this->settings, link_maker: $this->link_maker );
 	}
 

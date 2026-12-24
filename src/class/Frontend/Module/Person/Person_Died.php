@@ -25,8 +25,8 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.8.2 Using interface
  *
  * @phpstan-import-type DeathDateDef from \Lumiere\Vendor\Imdb\Name
- * @phpstan-extends Parent_Module<'died', array<'death', DeathDateDef>|array{}, \Lumiere\Vendor\Imdb\Name>
- * @phan-extends Parent_Module<'died', array<'death', array{ day: int|null, month: string|null, mon: int|null, year: int|null, place: string|null, cause: string|null, status: 'ALIVE'|'DEAD'|'PRESUMED_DEAD'|null }>|array{}, \Lumiere\Vendor\Imdb\Name>
+ * @phpstan-extends Parent_Module<'died', array<'death', DeathDateDef>, \Lumiere\Vendor\Imdb\Name>
+ * @phan-extends Parent_Module<'died', array<'death', array{ day: int|null, month: string|null, mon: int|null, year: int|null, place: string|null, cause: string|null, status: 'ALIVE'|'DEAD'|'PRESUMED_DEAD'|null }>, \Lumiere\Vendor\Imdb\Name>
  */
 final class Person_Died extends Parent_Module {
 
@@ -38,10 +38,6 @@ final class Person_Died extends Parent_Module {
 	public function get_module( object $imdb_class, string $item_name ): string {
 
 		$death = $imdb_class->$item_name();
-
-		if ( $death === [] ) {
-			return '';
-		}
 
 		if ( $this->is_popup_page() === true ) { // Method in trait Main.
 			return $this->get_module_popup( $item_name, [ 'death' => $death ], 0 );

@@ -24,7 +24,7 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.5 new class
  * @since 4.8.2 Using interface
  *
- * @extends Parent_Module<'born', array{day: int|null, month: string|null, mon: int|null, year: int|null, place: string|null }|array{}, \Lumiere\Vendor\Imdb\Name>
+ * @extends Parent_Module<'born', array{day: int|null, month: string|null, mon: int|null, year: int|null, place: string|null }, \Lumiere\Vendor\Imdb\Name>
  */
 final class Person_Born extends Parent_Module {
 
@@ -37,7 +37,7 @@ final class Person_Born extends Parent_Module {
 
 		$birthday = $imdb_class->$item_name();
 
-		if ( ! isset( $birthday ) || $birthday === [] ) {
+		if ( array_filter( $birthday, static fn( int|string|null $value ): bool => $value !== null && $value !== '' ) === [] ) {
 			return '';
 		}
 
@@ -66,7 +66,7 @@ final class Person_Born extends Parent_Module {
 	public function get_module_popup( string $item_name, array $item_results, int $nb_total_items ): string {
 
 		$output = '';
-		$get_birthday = array_filter( $item_results, fn( $item_results ) => ( $item_results !== '' ) );
+		$get_birthday = array_filter( $item_results, static fn( int|string|null $value ): bool => $value !== null && $value !== '' );
 
 		if ( count( $get_birthday ) > 0 ) {
 			$output .= "\n\t\t\t\t" . '<div id="birth" class="lumiere_align_center lum_minus10">';

@@ -1,10 +1,10 @@
 <?php
 /**
- * Class to send variables to IMDbGraphqlPHP class.
+ * Class to send variables to IMDbQuery class.
  *
  * @copyright (c) 2021, Lost Highway
  *
- * @version       2.0
+ * @version       3.0
  * @package       lumieremovies
  */
 declare( strict_types = 1 );
@@ -29,26 +29,26 @@ use Lumiere\Vendor\Imdb\TitleSearch;
 use Lumiere\Vendor\Psr\Log\LoggerInterface;
 
 /**
- * Child class of \Imdb\Config
  * Get the settings and sends them to \Imdb\Config
- * Gather methods to call IMDB
+ * Provide wrapping methods to call main IMDbQuery classes
  *
- * Imdb\Title return definition
+ * Imdb\Title returns definition
  * @phpstan-import-type SearchArray from \Lumiere\Vendor\Imdb\TitleSearch as TITLESEARCH_RETURNSEARCH
  * @phpstan-import-type SearchArray from \Lumiere\Vendor\Imdb\NameSearch as NAMESEARCH_RETURNSEARCH
  *
  */
-final class Imdbphp extends Imdbphp_Config implements Plugins_Interface {
-// phpcs:disable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Can't change Imdbphp_Config snakeCase properties
+final class Imdbphp implements Plugins_Interface {
 
 	/**
 	 * Constructor
 	 * @param null|int $cache_expire_override Override the expiration time as saved in database @see Lumiere\Admin\Cache\Cache_Files_Management
 	 * @param Settings_Service $settings Settings service providing typed admin and cache options.
+	 * @param Imdbphp_Config $config IMDbPHP configuration instance.
 	 */
 	public function __construct(
 		?int $cache_expire_override = null,
 		private readonly Settings_Service $settings = new Settings_Service(),
+		private readonly Imdbphp_Config $config = new Imdbphp_Config(),
 	) {
 
 		$raw_language = $this->settings->get_admin_option( 'imdblanguage' );
@@ -62,27 +62,27 @@ final class Imdbphp extends Imdbphp_Config implements Plugins_Interface {
 		$raw_timeout = $this->settings->get_admin_option( 'imdbdelayimdbrequest' );
 
 		/**
-		 * Send Lumiere options to IMDbGraphqlPHP parent class
-		 * The values here will overwrite the properties in the parent class
+		 * Send Lumiere options to IMDbQuery config
+		 * The values here will overwrite the properties in the config instance
 		 *
-		 * @see \Lumiere\Vendor\Imdb\Config The parent class
+		 * @see \Lumiere\Vendor\Imdb\Config
 		 */
-		$this->throwHttpExceptions = false; // Not an option in Lumière!, prevent throwing Exceptions that stop the execution and prevent pages display
-		$this->useLocalization = true; // Not an option in Lumière!, always use localization
-		$this->language = $this->convert_lang( $imdb_language );
-		$this->country = $this->convert_lang_country( $imdb_language );
+		$this->config->throwHttpExceptions = false; // Not an option in Lumière!, prevent throwing Exceptions that stop the execution and prevent pages display
+		$this->config->useLocalization = true; // Not an option in Lumière!, always use localization
+		$this->config->language = $this->convert_lang( $imdb_language );
+		$this->config->country = $this->convert_lang_country( $imdb_language );
 
-		$this->photodir = is_string( $raw_photodir ) ? $raw_photodir : $this->photodir;
-		$this->photoroot = is_string( $raw_photoroot ) ? $raw_photoroot : $this->photoroot;
-		$this->apiUrl = is_string( $raw_api_url ) && $raw_api_url !== '' ? $raw_api_url : $this->apiUrl;
+		$this->config->photodir = is_string( $raw_photodir ) ? $raw_photodir : $this->config->photodir;
+		$this->config->photoroot = is_string( $raw_photoroot ) ? $raw_photoroot : $this->config->photoroot;
+		$this->config->apiUrl = is_string( $raw_api_url ) && $raw_api_url !== '' ? $raw_api_url : $this->config->apiUrl;
 
-		$this->cacheDir = is_string( $raw_cache_dir ) ? rtrim( $raw_cache_dir, '/' ) : $this->cacheDir; // get rid of last '/'
-		$this->cacheExpire = (int) $cache_expire_override;
-		$this->cacheUse = $raw_use_cache === '1';
-		$this->cacheStore = $this->cacheUse; // Not an option in Lumière!, don't store cache if cache is not used
-		$this->cacheUseZip = $this->cacheUse; // Not an option in Lumière!, not in admin interface, always true if using cache
-		$this->cacheConvertZip = $this->cacheUse; // Not an option in Lumière!, not in admin interface, always true if using cache
-		$this->curloptTimeout = is_scalar( $raw_timeout ) ? (int) $raw_timeout : $this->curloptTimeout;
+		$this->config->cacheDir = is_string( $raw_cache_dir ) ? rtrim( $raw_cache_dir, '/' ) : $this->config->cacheDir; // get rid of last '/'
+		$this->config->cacheExpire = (int) $cache_expire_override;
+		$this->config->cacheUse = $raw_use_cache === '1';
+		$this->config->cacheStore = $this->config->cacheUse; // Not an option in Lumière!, don't store cache if cache is not used
+		$this->config->cacheUseZip = $this->config->cacheUse; // Not an option in Lumière!, not in admin interface, always true if using cache
+		$this->config->cacheConvertZip = $this->config->cacheUse; // Not an option in Lumière!, not in admin interface, always true if using cache
+		$this->config->curloptTimeout = is_scalar( $raw_timeout ) ? (int) $raw_timeout : $this->config->curloptTimeout;
 	}
 
 	/**
@@ -110,9 +110,9 @@ final class Imdbphp extends Imdbphp_Config implements Plugins_Interface {
 	 * @see \Lumiere\Frontend\Popup\Head_Popups::add_metas_popups()
 	 */
 	public function activate_cache(): void {
-		$this->cacheUse = true;
-		$this->cacheStore = true;
-		$this->cacheUseZip = true;
+		$this->config->cacheUse = true;
+		$this->config->cacheStore = true;
+		$this->config->cacheUseZip = true;
 	}
 
 	/**
@@ -157,7 +157,7 @@ final class Imdbphp extends Imdbphp_Config implements Plugins_Interface {
 	 * @phpstan-return TITLESEARCH_RETURNSEARCH
 	 */
 	public function search_movie_title( string $title, ?LoggerInterface $logger = null ): array {
-		$search = new TitleSearch( $this, $logger );
+		$search = new TitleSearch( $this->config, $logger );
 		$return = $search->search( esc_html( $title ), Get_Options::get_type_search( $this->settings ) );
 		/** @psalm-var TITLESEARCH_RETURNSEARCH $return Dunno why it must be specified here again... */
 		return $return;
@@ -172,7 +172,7 @@ final class Imdbphp extends Imdbphp_Config implements Plugins_Interface {
 	 * @phpstan-return NAMESEARCH_RETURNSEARCH
 	 */
 	public function search_person_name( string $name, ?LoggerInterface $logger = null ): array {
-		$search = new NameSearch( $this, $logger );
+		$search = new NameSearch( $this->config, $logger );
 		/** @psalm-var NAMESEARCH_RETURNSEARCH $return Dunno why it must be specified here again... */
 		$return = $search->search( esc_html( $name ) );
 		return $return;
@@ -187,7 +187,7 @@ final class Imdbphp extends Imdbphp_Config implements Plugins_Interface {
 	 * @return \Lumiere\Vendor\Imdb\Title class instanciated with the movie's id
 	 */
 	public function get_title_class( string $movie_id, ?LoggerInterface $logger = null ): Title {
-		return new Title( $movie_id, $this, $logger );
+		return new Title( $movie_id, $this->config, $logger );
 	}
 
 	/**
@@ -199,6 +199,6 @@ final class Imdbphp extends Imdbphp_Config implements Plugins_Interface {
 	 * @return \Lumiere\Vendor\Imdb\Name class instanciated with the person's id
 	 */
 	public function get_name_class( string $person_id, ?LoggerInterface $logger = null ): Name {
-		return new Name( $person_id, $this, $logger );
+		return new Name( $person_id, $this->config, $logger );
 	}
 }

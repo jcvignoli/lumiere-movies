@@ -349,6 +349,7 @@ final class Popup_Film extends Head_Popups implements Popup_Interface {
 	private function get_module_instance( string $module ): Parent_Module {
 		/** @var class-string<Parent_Module<string, array<mixed>, Title>> $class_name */
 		$class_name = Get_Options_Movie::LUM_FILM_MODULE_CLASS . ucfirst( $module );
+		/** @psalm-suppress UnsafeInstantiation */
 		return new $class_name( settings: $this->settings, link_maker: $this->link_maker );
 	}
 

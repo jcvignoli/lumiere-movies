@@ -1,4 +1,7 @@
 #!/bin/bash
+## Pre-commit without shellcheck check, using npm run instead of vendor/bin/phpunit
+# SC2181: Check exit code directly with e.g. 'if ! mycmd;', not indirectly with $?.
+# shellcheck disable=SC2181
 
 PROJECT=$(php -r "echo dirname(dirname(dirname(realpath('$0'))));")
 STAGED_FILES_CMD=$(git diff --cached --name-only --diff-filter=d HEAD | grep \\\.php$) # 'd' to add all but Deleted files
@@ -13,12 +16,15 @@ ALL_BINS=( "$PHPCS_BIN" "$PHPCBF_BIN" "$PHPSTAN_BIN" "$PHAN_BIN" "$PSALM_BIN" )
 PHPSTAN_ACTIVATED=1
 PHAN_ACTIVATED=1
 PSALM_ACTIVATED=1
-PHPUNIT_ACTIVATED=0
+PHPUNIT_ACTIVATED=1
 
 # Check Analytics tools installation
 for bin in "${ALL_BINS[@]}";do
 	[ -x "$bin" ] || { echo -e "[Pre-commit] \e[01;31m✘\e[0m Please run 'composer install' or check the path: $bin"; exit 1; }
 done
+
+# make sure we are in root
+cd "$PROJECT" || { echo -e "[Pre-commit] \e[01;31m✘\e[0m Couldn't change directory to $PROJECT, exit"; exit 1; }
 
 # Determine if a file list is passed
 if [ "$#" -eq 1 ]
@@ -33,92 +39,93 @@ SFILES=${SFILES:-$STAGED_FILES_CMD}
 
 echo -e "\n[Pre-commit] Ⓘ Checking PHP Lint..."
 for FILE in $SFILES; do
-    php -l -d display_errors=0 "$PROJECT/$FILE"
-    if [ $? != 0 ]; then
-        echo "[Pre-commit] Fix the error before commit."
-        exit 1
-    fi
-    FILES="$FILES $PROJECT/$FILE"
+	php -l -d display_errors=0 "$PROJECT/$FILE"
+	if [ $? != 0 ]; then
+		echo "[Pre-commit] Fix the error before commit."
+		exit 1
+	fi
+	FILES="$FILES $PROJECT/$FILE"
 done
 echo "[Pre-commit] ✓ PHP Lint ok"
 
 if [ "$FILES" != "" ];then
 
-    if [[ "$PHPSTAN_ACTIVATED" == 1 ]]; then
-        echo "[Pre-commit] Ⓘ Running PHPStan..."
-        PHPSTAN_ANALYSE=$($PHPSTAN_BIN analyze --error-format=raw --configuration phpstan.neon)
-        if [ $? != 0 ];then
-            echo -e "$PHPSTAN_ANALYSE\n\n"
-            echo -e "\033[1m\033[31m[Pre-commit] PHPStan has errors, fix them before uploading to github.\033[0m\n"
-            exit 1
-        fi
-        echo "[Pre-commit] ✓ PHPStan ok"
-    fi
+	if [[ "$PHPSTAN_ACTIVATED" == 1 ]]; then
+		echo "[Pre-commit] Ⓘ Running PHPStan..."
+		PHPSTAN_ANALYSE=$($PHPSTAN_BIN analyze --error-format=raw --configuration phpstan.neon)
+		if [ $? != 0 ];then
+			echo -e "$PHPSTAN_ANALYSE\n\n"
+			echo -e "\033[1m\033[31m[Pre-commit] ✘ PHPStan has errors, fix them before uploading to github.\033[0m\n"
+			exit 1
+		fi
+		echo "[Pre-commit] ✓ PHPStan ok"
+	fi
 
-    if [[ "$PSALM_ACTIVATED" == 1 ]]; then
-        echo "[Pre-commit] Ⓘ Running Psalm on PHP files..."
-        PSALM_ANALYSE=$($PSALM_BIN --no-cache)
-        if [ $? != 0 ];then
-            echo -e "\n$PSALM_ANALYSE\n"
-            echo -e "\033[1m\033[31m[Pre-commit] Psalm has errors, fix them before uploading to github.\033[0m\n"
-            exit 1
-        fi 
-        echo "[Pre-commit] ✓ Psalm ok"
-    fi
+	if [[ "$PSALM_ACTIVATED" == 1 ]]; then
+		echo "[Pre-commit] Ⓘ Running Psalm on PHP files..."
+		PSALM_ANALYSE=$($PSALM_BIN --no-cache)
+		if [ $? != 0 ];then
+			echo -e "\n$PSALM_ANALYSE\n"
+			echo -e "\033[1m\033[31m[Pre-commit] ✘ Psalm has errors, fix them before uploading to github.\033[0m\n"
+			exit 1
+		fi 
+		echo "[Pre-commit] ✓ Psalm ok"
+	fi
     
-    if [[ "$PHPUNIT_ACTIVATED" == 1 ]]; then
-        echo "[Pre-commit] Ⓘ Running PHPUnit..."
-        PHPUNIT_ANALYSE=$($PHPUNIT_BIN)
-        if [ $? != 0 ];then
-            echo -e "\n$PHPUNIT_ANALYSE\n"
-            echo -e "\033[1m\033[31m[Pre-commit] PHPUnit has errors, fix them before uploading to github.\033[0m\n"
-            exit 1
-        fi 
-        echo "[Pre-commit] ✓ PHPUnit ok"
-    fi
+	if [[ "$PHPUNIT_ACTIVATED" == 1 ]]; then
+		echo "[Pre-commit] Ⓘ Running PHPUnit..."
+		PHPUNIT_ANALYSE=$($PHPUNIT_BIN)
+		if [ $? != 0 ];then
+			echo -e "\n$PHPUNIT_ANALYSE\n"
+			echo -e "\033[1m\033[31m[Pre-commit] PHPUnit has errors, fix them before uploading to github.\033[0m\n"
+			exit 1
+		fi 
+		echo "[Pre-commit] ✓ PHPUnit ok"
+	fi
     
-    if [[ "$PHAN_ACTIVATED" == 1 ]]; then
-        echo "[Pre-commit] Ⓘ Running Phan..."
-        PHAN_ANALYSE=$($PHAN_BIN --color --no-progress-bar)
-        if [ $? != 0 ];then
-            echo -e "\n$PHAN_ANALYSE\n"
-            echo -e "\033[1m\033[31m[Pre-commit] Phan has errors, fix them before uploading to github.\033[0m\n"
-            exit 1
-        fi
-        echo "[Pre-commit] ✓ Phan ok"
-    fi
+	if [[ "$PHAN_ACTIVATED" == 1 ]]; then
+		echo "[Pre-commit] Ⓘ Running Phan..."
+		PHAN_ANALYSE=$($PHAN_BIN --color --no-progress-bar)
+		if [ $? != 0 ];then
+			echo -e "\n$PHAN_ANALYSE\n"
+			echo -e "\033[1m\033[31m[Pre-commit] ✘ Phan has errors, fix them before uploading to github.\033[0m\n"
+			exit 1
+		fi
+		echo "[Pre-commit] ✓ Phan ok"
+	fi
 
-    echo "[Pre-commit] Ⓘ Running PHPCS..."
-    $PHPCS_BIN -n -p $FILES
-    
-    #Errors have been found
-    if [ $? != 0 ];then
-    
-        echo -e "\033[1m\033[31m[Pre-commit] ✘ PHPCS errors found!\033[0m\n"
-        echo -e "[Pre-commit] Running $PHPCBF_BIN for automatic fixing..."
+	echo "[Pre-commit] Ⓘ Running PHPCS..."
+	# shellcheck disable=SC2086 # can't use double quotes here, make it fail
+	$PHPCS_BIN -n -p $FILES
+	#Errors have been found
+	if [ $? != 0 ];then
+		echo -e "\033[1m\033[31m[Pre-commit] ✘ PHPCS errors found!\033[0m\n"
+		echo -e "[Pre-commit] Running $PHPCBF_BIN for automatic fixing..."
 
-	# Try to fix automatically errors
-        $PHPCBF_BIN -n $FILES
+		# Try to fix automatically errors
+		# shellcheck disable=SC2086 # can't use double quotes here, make it fail
+		$PHPCBF_BIN -n $FILES
 
-        echo "[Pre-commit] Ⓘ Checking PHPCS again..."
+		echo "[Pre-commit] Ⓘ Checking PHPCS again..."
 
-        # Running phpcs again
-        $PHPCS_BIN -n $FILES
-        
-        # Couldn't fix, exit
-        if [ $? != 0 ];then
-            echo -e "[Pre-commit] ✘ PHPCBF wasn't able to solve all problems."
-            echo -e "\033[1m\033[31m[Pre-commit] Run PHPCS $PHPCBF_BIN manually to check and fix all errors.\033[0m\n"
-            exit 1
-        fi
-        
-        echo -e "\033[32m[Pre-commit] ✓ Successfully fixed phpcs errors.\033[0m"
-        
-        # Add modified files in git before commiting, otherwise would send the unmodified files
-        git add $FILES
-    fi
+		# Running phpcs again
+		# shellcheck disable=SC2086 # can't use double quotes here, make it fail
+		$PHPCS_BIN -n $FILES
 
-    echo "[Pre-commit] ✓ PHPCS ok"
+		# Couldn't fix, exit
+		if [ $? != 0 ];then
+		    echo -e "[Pre-commit] ✘ PHPCBF wasn't able to solve all problems."
+		    echo -e "\033[1m\033[31m[Pre-commit] Run PHPCS $PHPCBF_BIN manually to check and fix all errors.\033[0m\n"
+		    exit 1
+		fi
+
+		echo -e "\033[32m[Pre-commit] ✓ Successfully fixed phpcs errors.\033[0m"
+
+		# Add modified files in git before commiting, otherwise would send the unmodified files
+		# shellcheck disable=SC2086 # can't use double quotes here, make it fail
+		git add $FILES
+	fi
+	echo "[Pre-commit] ✓ PHPCS ok"
 fi
 
 exit $?

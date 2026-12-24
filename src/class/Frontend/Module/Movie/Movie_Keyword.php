@@ -30,6 +30,7 @@ use Lumiere\Frontend\Taxonomy\Add_Taxonomy;
  * @since 4.8.2 Using interface
  *
  * @extends Parent_Module<'keyword', array<array-key, string>, \Lumiere\Vendor\Imdb\Title>
+ * @implements Interface_Movie_Taxonomy<'keyword'>
  */
 final class Movie_Keyword extends Parent_Module implements Interface_Movie_Taxonomy {
 

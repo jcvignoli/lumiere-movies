@@ -38,7 +38,7 @@ final class Person_Title extends Parent_Module {
 		$perso_name = $imdb_class->name() ?? '';
 		$born = $imdb_class->born();
 		/** Translators: 'born in' is followed by a year */
-		$year_born_txt = isset( $born ) && isset( $born['year'] ) ? ' (' . esc_html__( 'born in', 'lumiere-movies' ) . '&nbsp;' . strval( $born['year'] ) . ')' : '';
+		$year_born_txt = isset( $born['year'] ) ? ' (' . esc_html__( 'born in', 'lumiere-movies' ) . '&nbsp;' . strval( $born['year'] ) . ')' : '';
 
 		if ( $this->is_popup_page() === true ) { // Method in trait Main.
 			return $this->get_module_popup(

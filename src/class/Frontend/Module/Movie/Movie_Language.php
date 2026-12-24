@@ -30,6 +30,7 @@ use Lumiere\Frontend\Taxonomy\Add_Taxonomy;
  * @since 4.8.2 Using interface
  *
  * @extends Parent_Module<'language', array<array-key, string>, \Lumiere\Vendor\Imdb\Title>
+  * @implements Interface_Movie_Taxonomy<'language'>
  */
 final class Movie_Language extends Parent_Module implements Interface_Movie_Taxonomy {
 
@@ -79,7 +80,6 @@ final class Movie_Language extends Parent_Module implements Interface_Movie_Taxo
 	/**
 	 * Display the Popup version of the module
 	 * Array of results is sorted by column
-	 *
 	 * {@inheritDoc}
 	 */
 	#[\Override]

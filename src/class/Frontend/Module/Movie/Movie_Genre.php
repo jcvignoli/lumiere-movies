@@ -32,6 +32,7 @@ use Lumiere\Frontend\Taxonomy\Add_Taxonomy;
  * @phpstan-import-type GenreDef from \Lumiere\Vendor\Imdb\Title
  * @phpstan-extends Parent_Module<'genre', GenreDef, \Lumiere\Vendor\Imdb\Title>
  * @phan-extends Parent_Module<'genre', array<array-key, array{mainGenre: string|null, subGenre: list<string>}>, \Lumiere\Vendor\Imdb\Title>
+ * @implements Interface_Movie_Taxonomy<'genre'>
  */
 final class Movie_Genre extends Parent_Module implements Interface_Movie_Taxonomy {
 
