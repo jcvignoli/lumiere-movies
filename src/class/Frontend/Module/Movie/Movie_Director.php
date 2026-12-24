@@ -32,8 +32,6 @@ use Lumiere\Frontend\Taxonomy\Add_Taxonomy;
  *
  * @phpstan-import-type CreditsArrayDef from \Lumiere\Vendor\Imdb\Title
  * @phpstan-extends Parent_Module<'director', CreditsArrayDef, \Lumiere\Vendor\Imdb\Title>
- * @phan-type CreditsArrayDefPhan = array<int, array{imdb: string, name: string, jobs?: array<int, string>}>
- * @phan-extends Parent_Module<'director', CreditsArrayDefPhan, \Lumiere\Vendor\Imdb\Title>
  * @implements Interface_Movie_Taxonomy<'director'>
  * @implements Interface_Module_Two_Columns<'director'>
  */
@@ -57,6 +55,7 @@ final class Movie_Director extends Parent_Module implements Interface_Movie_Taxo
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
 
+		/** @phpstan-var CreditsArrayDef $item_results */
 		$item_results = $imdb_class->$item_name();
 		$nbtotalitems = count( $item_results );
 
@@ -113,6 +112,7 @@ final class Movie_Director extends Parent_Module implements Interface_Movie_Taxo
 	#[\Override]
 	public function get_module_popup_two_columns( \Lumiere\Vendor\Imdb\Title $imdb_class, string $item_name ): string {
 
+		/** @phpstan-var CreditsArrayDef $item_results */
 		$item_results = $imdb_class->$item_name();
 		$nbtotalitems = count( $item_results );
 
@@ -143,6 +143,7 @@ final class Movie_Director extends Parent_Module implements Interface_Movie_Taxo
 	#[\Override]
 	public function get_module_taxo( \Lumiere\Vendor\Imdb\Title $imdb_class, string $item_name ): string {
 
+		/** @phpstan-var CreditsArrayDef $item_results */
 		$item_results = $imdb_class->$item_name();
 		$nbtotalitems = count( $item_results );
 

@@ -27,8 +27,6 @@ use Lumiere\Frontend\Module\Parent_Module;
  *
  * @phpstan-import-type SpouseDef from \Lumiere\Vendor\Imdb\Name
  * @phpstan-extends Parent_Module<'spouse', list<SpouseDef>, \Lumiere\Vendor\Imdb\Name>
- * @phan-type SpouseDefPhan = array{ imdb: string|null, name: string|null, dateText: string|null, comment: list<string>, children: int, current: string }
- * @phan-extends Parent_Module<'spouse', list<SpouseDefPhan>, \Lumiere\Vendor\Imdb\Name>
  */
 final class Person_Spouse extends Parent_Module {
 
@@ -39,6 +37,7 @@ final class Person_Spouse extends Parent_Module {
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
 
+		/** @phpstan-var list<SpouseDef> $item_results */
 		$item_results = $imdb_class->$item_name();
 		$nb_total_items = count( $item_results );
 

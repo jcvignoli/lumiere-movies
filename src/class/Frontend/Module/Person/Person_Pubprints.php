@@ -27,8 +27,6 @@ use Lumiere\Frontend\Module\Parent_Module;
  *
  * @phpstan-import-type PubPrintDef from \Lumiere\Vendor\Imdb\Name
  * @phpstan-extends Parent_Module<'pubprints', PubPrintDef, \Lumiere\Vendor\Imdb\Name>
- * @phan-type PubprintsPhan = array{title: string|null, author: list<string>|null, publisher: string|null, isbn: string|null}
- * @phan-extends Parent_Module<'pubprints', list<PubprintsPhan>, \Lumiere\Vendor\Imdb\Name>
  */
 final class Person_Pubprints extends Parent_Module {
 
@@ -39,6 +37,7 @@ final class Person_Pubprints extends Parent_Module {
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
 
+		/** @phpstan-var PubPrintDef $item_results */
 		$item_results = $imdb_class->$item_name();
 		$nb_total_items = count( $item_results );
 

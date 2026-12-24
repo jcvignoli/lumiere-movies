@@ -37,6 +37,7 @@ final class Person_Died extends Parent_Module {
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
 
+		/** @phpstan-var DeathDateDef $death */
 		$death = $imdb_class->$item_name();
 
 		if ( $this->is_popup_page() === true ) { // Method in trait Main.

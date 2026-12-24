@@ -27,8 +27,6 @@ use Lumiere\Frontend\Module\Parent_Module;
  *
  * @phpstan-import-type PublicityDef from \Lumiere\Vendor\Imdb\Name
  * @phpstan-extends Parent_Module<'pubinterview', list<PublicityDef>, \Lumiere\Vendor\Imdb\Name>
- * @phan-type PublicityDefPhan = array{ publication: string|null, regionId: string|null, title: string|null, date: array{ day: int, month: int, year: int|null }, reference: string, authors: list<string> }
- * @phan-extends Parent_Module<'pubinterview', list<PublicityDefPhan>, \Lumiere\Vendor\Imdb\Name>
  */
 final class Person_Pubinterview extends Parent_Module {
 
@@ -39,6 +37,7 @@ final class Person_Pubinterview extends Parent_Module {
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
 
+		/** @phpstan-var list<PublicityDef> $item_results */
 		$item_results = $imdb_class->$item_name();
 		$nb_total_items = count( $item_results );
 		$nb_rows_click_more = $this->settings->get_person_option( 'number' )[ $item_name . '_number' ] !== null ? intval( $this->settings->get_person_option( 'number' )[ $item_name . '_number' ] ) : 5; /** max number of movies before breaking with "see all" */

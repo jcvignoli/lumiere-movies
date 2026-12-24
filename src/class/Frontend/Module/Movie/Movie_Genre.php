@@ -54,6 +54,7 @@ final class Movie_Genre extends Parent_Module implements Interface_Movie_Taxonom
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
 
+		/** @phpstan-var GenreDef $item_results */
 		$item_results = $imdb_class->$item_name();
 		$nb_total_items = count( $item_results );
 

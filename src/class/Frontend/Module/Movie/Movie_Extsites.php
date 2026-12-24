@@ -38,6 +38,7 @@ final class Movie_Extsites extends Parent_Module {
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
 
+		/** @phpstan-var TitleExtSitesDef $item_results */
 		$item_results = $imdb_class->$item_name();
 		$external_sites = $item_results['official'] ?? $item_results['misc'] ?? [];
 		$nb_total_items = count( $external_sites );

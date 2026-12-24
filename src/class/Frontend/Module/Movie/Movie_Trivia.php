@@ -27,8 +27,6 @@ use Lumiere\Frontend\Module\Parent_Module;
  *
  * @phpstan-import-type TriviaArrayDef from \Lumiere\Vendor\Imdb\Title
  * @phpstan-extends Parent_Module<'trivia', TriviaArrayDef, \Lumiere\Vendor\Imdb\Title>
- * @phan-type TriviaArrayDefPhan = array<string, list<array{content: string|null, names: list<array{name: string|null, id: string|null}>, trademark: string|null, isSpoiler: bool}>>
- * @phan-extends Parent_Module<'trivia', TriviaArrayDefPhan, \Lumiere\Vendor\Imdb\Title>
  */
 final class Movie_Trivia extends Parent_Module {
 
@@ -39,6 +37,7 @@ final class Movie_Trivia extends Parent_Module {
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
 
+		/** @phpstan-var TriviaArrayDef $item_results */
 		$item_results = $imdb_class->$item_name();
 		$nb_total_items = 0;
 		$admin_total_items = $this->settings->get_movie_option( 'imdbwidget' . $item_name . 'number' ) !== null ? intval( $this->settings->get_movie_option( 'imdbwidget' . $item_name . 'number' ) ) : 0;

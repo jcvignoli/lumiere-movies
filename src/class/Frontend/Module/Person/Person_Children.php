@@ -27,8 +27,6 @@ use Lumiere\Frontend\Module\Parent_Module;
  *
  * @phpstan-import-type RelativeDef from \Lumiere\Vendor\Imdb\Name
  * @phpstan-extends Parent_Module<'children', list<RelativeDef>, \Lumiere\Vendor\Imdb\Name>
- * @phan-type RelativeDefPhan = array{ imdb: string|null, name: string|null, relType: string|null }
- * @phan-extends Parent_Module<'children', list<RelativeDefPhan>, \Lumiere\Vendor\Imdb\Name>
  */
 final class Person_Children extends Parent_Module {
 
@@ -39,6 +37,7 @@ final class Person_Children extends Parent_Module {
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
 
+		/** @phpstan-var list<RelativeDef> $item_results */
 		$item_results = $imdb_class->$item_name();
 		$nb_total_items = count( $item_results );
 		$nb_total_items_bugged = $item_results[0]['name'] ?? ''; // Sometimes return an array even if name is empty, but name is always empty if no children are found

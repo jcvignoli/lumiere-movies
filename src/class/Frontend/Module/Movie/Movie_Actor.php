@@ -32,8 +32,6 @@ use Lumiere\Frontend\Taxonomy\Add_Taxonomy;
  *
  * @phpstan-import-type CastMemberDef from \Lumiere\Vendor\Imdb\Title
  * @phpstan-extends Parent_Module<'actor', array<CastMemberDef>, \Lumiere\Vendor\Imdb\Title>
- * @phan-type ActorsArray = array{imdb: string|null, name: string|null, alias: string|null, credited: bool, character: list<string>, comment: list<string>, thumb: string|null }
- * @phan-extends Parent_Module<'actor', array<ActorsArray>, \Lumiere\Vendor\Imdb\Title>
  * @implements Interface_Movie_Taxonomy<'actor'>
  * @implements Interface_Module_Two_Columns<'actor'>
  */
@@ -58,7 +56,6 @@ final class Movie_Actor extends Parent_Module implements Interface_Movie_Taxonom
 	public function get_module( object $imdb_class, string $item_name ): string {
 
 		/** @phpstan-var array<CastMemberDef> $item_results */
-		/** @phan-var array<ActorsArray> $item_results */
 		$item_results = $imdb_class->cast();
 		$admin_total_items = $this->settings->get_movie_option( 'imdbwidget' . $item_name . 'number' ) !== null ? intval( $this->settings->get_movie_option( 'imdbwidget' . $item_name . 'number' ) ) : 0;
 		$nb_total_items = count( $item_results );

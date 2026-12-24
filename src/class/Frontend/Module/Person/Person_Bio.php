@@ -36,6 +36,7 @@ final class Person_Bio extends Parent_Module {
 	 */
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
+		/** @phpstan-var MiniBioDef $bio */
 		$bio = $imdb_class->$item_name();
 		if ( $this->is_popup_page() === true ) { // Method in trait Main.
 			return $this->get_module_popup( 'bio', $bio, 0 );

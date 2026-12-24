@@ -25,15 +25,11 @@ use Lumiere\Frontend\Module\Parent_Module;
  * @since 4.5 new class
  * @since 4.8.2 Using interface, refactored
  *
- * @phan-type AwardsTitlesPhan = array{ titleId: string, titleName: string, titleNote: string|null, titleFullImageUrl: string|null, titleThumbImageUrl: string|null }
- * @phan-type AwardsShortPhan = array{ awardYear: int|null, awardWinner: bool, awardCategory: string|null, awardName: string|null, awardTitles: list<AwardsTitlesPhan>, awardNotes: string|null, awardOutcome: string|null }
- * @phan-type AwardsAllPhan = array<string, list<AwardsShortPhan>|array{win?: int, nom?: int}>
  * @phpstan-import-type AwardsShort from \Lumiere\Vendor\Imdb\Name
  * @phpstan-import-type AwardsWins from \Lumiere\Vendor\Imdb\Name
  * @phpstan-type AwardsTitles array{ titleId: string, titleName: string|null, titleNote: string|null, titleFullImageUrl: string|null, titleThumbImageUrl: string|null }
  * @phpstan-type AwardsAll array<string, list<AwardsShort>|AwardsWins>
  * @phpstan-extends Parent_Module<'award', AwardsAll, \Lumiere\Vendor\Imdb\Name>
- * @phan-extends Parent_Module<'award', AwardsAllPhan, \Lumiere\Vendor\Imdb\Name>
  */
 final class Person_Award extends Parent_Module {
 

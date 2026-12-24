@@ -38,6 +38,7 @@ final class Movie_Goof extends Parent_Module {
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
 
+		/** @phpstan-var GoofDef $item_results */
 		$item_results = $imdb_class->$item_name();
 		$filter_nbtotal_items = array_filter( $item_results, fn( array $item_results ) => ( count( array_values( $item_results ) ) > 0 ) ); // counts the actual goofs, not their categories
 
