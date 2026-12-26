@@ -31,5 +31,5 @@
 **PSALM** by [Vimeo](https://github.com/vimeo/psalm "Psalm GIT")
 
 # History of core IMDbPHP libraries
-Originally, this WordPress plugin originated from an IMDBPHP library created by [Andreas Itzchak Rehberg](https://izzy.rehbergs.info/ "Personal Website"). A few years later, when Andreas got tired, T. Boothman took over [IMDbPHP](https://github.com/tboothman/imdbphp/ "IMDbPHP GIT"). When Boothman got tired, [Duck700](https://github.com/duck7000/imdbGraphQLPHP "IMDbGraphQLPHP GIT") took over.
+Originally, this WordPress plugin originated from an IMDBPHP library created by [Andreas Itzchak Rehberg](https://izzy.rehbergs.info/ "Personal Website"). A few years later, when Andreas got tired, T. Boothman took over [IMDbPHP](https://github.com/tboothman/imdbphp/ "IMDbPHP GIT"). When Boothman got tired, [Duck700](https://github.com/duck7000/imdbGraphQLPHP "IMDbGraphQLPHP GIT") took over. Finally, I got tired of Duck, and started developping my own library [IMDbQuery](https://github.com/jcvignoli/imdbquery "IMDbQuery GIT").
 Lumiere WordPress plugin has been actively developped and maintained for 20 years.

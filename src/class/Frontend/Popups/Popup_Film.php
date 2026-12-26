@@ -184,10 +184,7 @@ final class Popup_Film extends Head_Popups implements Popup_Interface {
 			$this->logger->debug( '[Popup_Movie] Movie title provided in URL: ' . esc_html( $movie_title ) );
 
 			// Search the movie's ID according to the title.
-			$search = $this->imdb_plugin->search_movie_title(
-				esc_html( $movie_title ),
-				$this->logger,
-			);
+			$search = $this->imdb_plugin->search_movie_title( esc_html( $movie_title ) );
 
 			// Keep the first occurrence.
 			$first_imdb_id = $search[0]['imdbid'] ?? null;
@@ -211,7 +208,12 @@ final class Popup_Film extends Head_Popups implements Popup_Interface {
 	 * @return Title The movie Title object
 	 */
 	private function get_title_class( string $movieid ): Title {
-		$movie_class = $this->imdb_plugin->get_title_class( $movieid, $this->logger );
+		try {
+			$movie_class = $this->imdb_plugin->get_title_class( $movieid );
+		} catch ( \InvalidArgumentException ) {
+			$this->exit_movie_not_found();
+		}
+
 		$movie_title = $movie_class->title();
 
 		// Exit if no movie was found on IMDb for this ID.

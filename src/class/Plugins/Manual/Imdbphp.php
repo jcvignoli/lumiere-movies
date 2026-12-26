@@ -19,13 +19,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 use Lumiere\Config\Get_Options;
 use Lumiere\Config\Settings_Service;
 use Lumiere\Plugins\Plugins_Interface;
+use Lumiere\Plugins\Logger;
 
 // Vendor
 use Lumiere\Vendor\Imdb\Config as Imdbphp_Config;
+use Lumiere\Vendor\Imdb\ImdbClient;
 use Lumiere\Vendor\Imdb\Name;
-use Lumiere\Vendor\Imdb\NameSearch;
 use Lumiere\Vendor\Imdb\Title;
-use Lumiere\Vendor\Imdb\TitleSearch;
 use Lumiere\Vendor\Psr\Log\LoggerInterface;
 
 /**
@@ -39,16 +39,20 @@ use Lumiere\Vendor\Psr\Log\LoggerInterface;
  */
 final class Imdbphp implements Plugins_Interface {
 
+	private ImdbClient $imdb_client;
+
 	/**
 	 * Constructor
 	 * @param null|int $cache_expire_override Override the expiration time as saved in database @see Lumiere\Admin\Cache\Cache_Files_Management
-	 * @param Settings_Service $settings Settings service providing typed admin and cache options.
-	 * @param Imdbphp_Config $config IMDbPHP configuration instance.
+	 * @param Settings_Service $settings Settings service providing typed admin and cache options
+	 * @param Imdbphp_Config $config IMDbPHP configuration instance
+	 * @param LoggerInterface $logger
 	 */
 	public function __construct(
 		?int $cache_expire_override = null,
 		private readonly Settings_Service $settings = new Settings_Service(),
 		private readonly Imdbphp_Config $config = new Imdbphp_Config(),
+		private readonly LoggerInterface $logger = new Logger(),
 	) {
 
 		$raw_language = $this->settings->get_admin_option( 'imdblanguage' );
@@ -83,6 +87,11 @@ final class Imdbphp implements Plugins_Interface {
 		$this->config->cacheUseZip = $this->config->cacheUse; // Not an option in Lumière!, not in admin interface, always true if using cache
 		$this->config->cacheConvertZip = $this->config->cacheUse; // Not an option in Lumière!, not in admin interface, always true if using cache
 		$this->config->curloptTimeout = is_scalar( $raw_timeout ) ? (int) $raw_timeout : $this->config->curloptTimeout;
+
+		/**
+		 * Send to the client
+		 */
+		$this->imdb_client = new ImdbClient( $this->config, $this->logger );
 	}
 
 	/**
@@ -152,12 +161,11 @@ final class Imdbphp implements Plugins_Interface {
 	 * Search a film according to its title, return an array of results
 	 *
 	 * @param string $title Movie's name
-	 * @param LoggerInterface|null $logger
 	 * @return list<array<string, string|null|\Lumiere\Vendor\Imdb\Title>>
 	 * @phpstan-return TITLESEARCH_RETURNSEARCH
 	 */
-	public function search_movie_title( string $title, ?LoggerInterface $logger = null ): array {
-		$search = new TitleSearch( $this->config, $logger );
+	public function search_movie_title( string $title ): array {
+		$search = $this->imdb_client->titleSearch();
 		$return = $search->search( esc_html( $title ), Get_Options::get_type_search( $this->settings ) );
 		/** @psalm-var TITLESEARCH_RETURNSEARCH $return Dunno why it must be specified here again... */
 		return $return;
@@ -167,12 +175,11 @@ final class Imdbphp implements Plugins_Interface {
 	 * Search a Person according to its name, return an array of results
 	 *
 	 * @param string $name Person's name
-	 * @param LoggerInterface|null $logger
 	 * @return list<array<string, string|null|\Lumiere\Vendor\Imdb\Name>>
 	 * @phpstan-return NAMESEARCH_RETURNSEARCH
 	 */
-	public function search_person_name( string $name, ?LoggerInterface $logger = null ): array {
-		$search = new NameSearch( $this->config, $logger );
+	public function search_person_name( string $name ): array {
+		$search = $this->imdb_client->nameSearch();
 		/** @psalm-var NAMESEARCH_RETURNSEARCH $return Dunno why it must be specified here again... */
 		$return = $search->search( esc_html( $name ) );
 		return $return;
@@ -183,11 +190,10 @@ final class Imdbphp implements Plugins_Interface {
 	 * Can execute all methods of the class Title, fits perfectly in a class property
 	 *
 	 * @param string $movie_id Movie's id to do the Title's query
-	 * @param LoggerInterface|null $logger
 	 * @return \Lumiere\Vendor\Imdb\Title class instanciated with the movie's id
 	 */
-	public function get_title_class( string $movie_id, ?LoggerInterface $logger = null ): Title {
-		return new Title( $movie_id, $this->config, $logger );
+	public function get_title_class( string $movie_id ): Title {
+		return $this->imdb_client->title( $movie_id );
 	}
 
 	/**
@@ -195,10 +201,9 @@ final class Imdbphp implements Plugins_Interface {
 	 * Can execute all methods of the class Title, fits perfectly in a class property
 	 *
 	 * @param string $person_id Person's id to do the Name's query
-	 * @param LoggerInterface|null $logger
 	 * @return \Lumiere\Vendor\Imdb\Name class instanciated with the person's id
 	 */
-	public function get_name_class( string $person_id, ?LoggerInterface $logger = null ): Name {
-		return new Name( $person_id, $this->config, $logger );
+	public function get_name_class( string $person_id ): Name {
+		return $this->imdb_client->name( $person_id );
 	}
 }

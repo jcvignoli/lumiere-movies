@@ -12,12 +12,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/jcvignoli/imdbquery.git",
-                "reference": "7ca18fd4fc33cbc200e069602a763d28574746b5"
+                "reference": "7f97947921be644b8666f2bc287e73853da4beb1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jcvignoli/imdbquery/zipball/7ca18fd4fc33cbc200e069602a763d28574746b5",
-                "reference": "7ca18fd4fc33cbc200e069602a763d28574746b5",
+                "url": "https://api.github.com/repos/jcvignoli/imdbquery/zipball/7f97947921be644b8666f2bc287e73853da4beb1",
+                "reference": "7f97947921be644b8666f2bc287e73853da4beb1",
                 "shasum": ""
             },
             "require": {
@@ -32,6 +32,7 @@
             },
             "require-dev": {
                 "lipemat/phpstan-wordpress": "@stable",
+                "monolog/monolog": "@stable",
                 "phan/phan": "@stable",
                 "phpstan/phpstan": "@stable",
                 "phpstan/phpstan-phpunit": "@stable",
@@ -60,8 +61,11 @@
                 "phpstan": [
                     "vendor/bin/phpstan analyse"
                 ],
-                "phanci": [
+                "phan": [
                     "vendor/bin/phan"
+                ],
+                "psalm": [
+                    "vendor/bin/psalm --no-progress"
                 ],
                 "phpdd": [
                     "vendor/bin/phpdd ./src"
@@ -82,7 +86,7 @@
                 "source": "https://github.com/jcvignoli/imdbquery/tree/master",
                 "issues": "https://github.com/jcvignoli/imdbquery/issues"
             },
-            "time": "2026-12-24T22:40:53+00:00"
+            "time": "2026-12-26T10:03:03+00:00"
         },
         {
             "name": "monolog/monolog",

@@ -273,7 +273,7 @@ final class Taxonomy_Items_Standard {
 }
 // Run on taxonomy pages only.
 if ( is_tax() === true ) {
-	$lumiere_item_standard_class = new Taxonomy_Items_Standard( new Plugins_Start( [ 'imdbphp' ] ) ); // always start imdbphp plugin.
+	$lumiere_item_standard_class = new Taxonomy_Items_Standard( new Plugins_Start() ); // always start imdbphp plugin.
 	// Display the page. Must not be included into an add_action(), as should be displayed directly, since it's a template.
 	$lumiere_item_standard_class->lum_select_layout();
 }

@@ -23,7 +23,7 @@ use Lumiere\Frontend\Module\Parent_Module;
  * Method to display Source for movies
  * @since 4.8.2 Using interface
  *
- * @extends Parent_Module<'source', array{}, \Lumiere\Vendor\Imdb\Title>
+ * @extends Parent_Module<'source', array<string, string>, \Lumiere\Vendor\Imdb\Title>
  */
 final class Movie_Source extends Parent_Module {
 
@@ -34,14 +34,14 @@ final class Movie_Source extends Parent_Module {
 	#[\Override]
 	public function get_module( object $imdb_class, string $item_name ): string {
 
-		$get_mid = (int) $imdb_class->imdbid();
+		$get_mid = $imdb_class->imdbid();
 
-		if ( $get_mid === 0 ) {
+		if ( strlen( $get_mid ) === 0 ) {
 			return '';
 		}
 
 		if ( $this->is_popup_page() === true ) { // Method in trait Main.
-			return $this->get_module_popup( $item_name, [], $get_mid );
+			return $this->get_module_popup( $item_name, [ 'imdb_id' => $get_mid ], 0 );
 		}
 
 		$output = $this->output_class->misc_layout(
@@ -49,7 +49,7 @@ final class Movie_Source extends Parent_Module {
 			ucfirst( Get_Options_Movie::get_all_fields( /* no number because no plural here */ )[ $item_name ] )
 		);
 
-		$output .= $this->link_maker->get_source( (string) $get_mid );
+		$output .= $this->link_maker->get_source( $get_mid );
 
 		return $output;
 	}
@@ -66,7 +66,7 @@ final class Movie_Source extends Parent_Module {
 			ucfirst( Get_Options_Movie::get_all_fields( /* no number because no plural here */ )[ $item_name ] )
 		);
 
-		$output .= $this->link_maker->get_source( (string) $nb_total_items );
+		$output .= $this->link_maker->get_source( $item_results['imdb_id'] );
 
 		return $output;
 	}

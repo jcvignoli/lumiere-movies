@@ -53,7 +53,7 @@ class CacheFilesManagementTest extends \Codeception\Test\Unit {
 
 		$cache = new Cache_Files_Management(
 			new \Lumiere\Plugins\Logger( 'testLogger' ),
-			new \Lumiere\Plugins\Manual\Imdbphp( 0 )
+			new \Lumiere\Config\Settings_Service(),
 		);
 
 		// Execute cron refresh for batch_limit = 1
@@ -75,12 +75,9 @@ class CacheFilesManagementTest extends \Codeception\Test\Unit {
 		// Create dummy cache file for tt1234567
 		file_put_contents( $testDir . 'gql.TitleYear.{.id...tt1234567.}.json', '{}' );
 
-		// Instantiating standard Imdbphp with dummy API URL causes Title queries to return empty stdClass / empty title
-		$imdb = new \Lumiere\Plugins\Manual\Imdbphp();
-
 		$cache = new Cache_Files_Management(
 			new \Lumiere\Plugins\Logger( 'test' ),
-			$imdb
+			new \Lumiere\Config\Settings_Service(),
 		);
 
 		$objects = $cache->get_imdb_object_per_cat( \Lumiere\Enums\Item_Type::MOVIE );

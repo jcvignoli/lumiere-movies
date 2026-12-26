@@ -55,7 +55,7 @@ class Front_Parser {
 	/**
 	 * Imdb plugin is needed by child classes
 	 *
-	 * @var \Lumiere\Plugins\Manual\Imdbphp
+	 * @var Imdbphp
 	 */
 	protected readonly Imdbphp $imdb_plugin;
 
@@ -64,18 +64,14 @@ class Front_Parser {
 	 */
 	public function __construct(
 		protected Settings_Service $settings,
-		protected readonly Plugins_Start $plugins = new Plugins_Start( [ 'imdbphp' ] ),
+		protected readonly Plugins_Start $plugins = new Plugins_Start(),
 		protected readonly Output $output_class = new Output(),
 		protected Logger $logger = new Logger( __CLASS__ ),
 	) {
 		$this->link_maker = ( new Link_Factory( $this->settings ) )->select_link_maker();
 		$this->plugins_classes_active = $this->plugins->get_active_plugins();
 
-		$imdb_plug = $this->plugins_classes_active['imdbphp'];
-		if ( ! $imdb_plug instanceof Imdbphp ) {
-			throw new \Exception( 'Plugin imdbphp was not loaded' );
-		}
-		$this->imdb_plugin = $imdb_plug;
+		$this->imdb_plugin = new Imdbphp( logger: $this->logger );
 	}
 
 	/**

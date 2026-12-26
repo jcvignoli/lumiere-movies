@@ -40,7 +40,7 @@ final class Front_Parser_Obsolete {
 	 */
 	public function __construct(
 		protected Settings_Service $settings,
-		protected readonly Plugins_Start $plugins = new Plugins_Start( [ 'imdbphp' ] ),
+		protected readonly Plugins_Start $plugins = new Plugins_Start(),
 		protected Logger $logger = new Logger( __CLASS__ ),
 	) {
 		$this->plugins_classes_active = $this->plugins->get_active_plugins();

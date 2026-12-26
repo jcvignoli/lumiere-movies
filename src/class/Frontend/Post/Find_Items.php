@@ -95,10 +95,8 @@ final class Find_Items extends Front_Parser {
 
 			$this->logger->debug( '[Find_Items] Searching ' . esc_html( $movie_name ) );
 
-			/** @var \Lumiere\Plugins\Manual\Imdbphp $imdb_plugin */
-			$imdb_plugin = $this->plugins_classes_active['imdbphp'];
 			$results = strlen( $movie_name ) > 0
-				? $imdb_plugin->search_movie_title( $movie_name, $this->logger )
+				? $this->imdb_plugin->search_movie_title( $movie_name )
 				: null;
 
 			// No results were found in imdbphp query.
@@ -160,10 +158,8 @@ final class Find_Items extends Front_Parser {
 
 			$this->logger->debug( '[Find_Items] Searching ' . esc_html( $name_nm ) );
 
-			/** @var \Lumiere\Plugins\Manual\Imdbphp $imdb_plugin */
-			$imdb_plugin = $this->plugins_classes_active['imdbphp'];
 			$results = strlen( $name_nm ) > 0
-				? $imdb_plugin->search_person_name( $name_nm, $this->logger )
+				? $this->imdb_plugin->search_person_name( $name_nm )
 				: null;
 
 			// No results were found in imdbphp query.

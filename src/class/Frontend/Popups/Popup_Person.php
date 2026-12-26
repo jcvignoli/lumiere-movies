@@ -161,18 +161,31 @@ final class Popup_Person extends Head_Popups implements Popup_Interface {
 	 */
 	private function get_result( string $person_id ): Name {
 
-		$person_class = $this->imdb_plugin->get_name_class( $person_id, $this->logger );
+		try {
+			$person_class = $this->imdb_plugin->get_name_class( $person_id );
+		} catch ( \InvalidArgumentException ) {
+			$this->exit_person_not_found();
+		}
 
 		// if neither film nor mid are set, throw a 404 error
 		if ( $person_class->name() === null ) {
-			status_header( 404 );
-			$text = __( 'Could not find any IMDb person with this query.', 'lumiere-movies' );
-			$this->logger->error( '[Popup_Person] ' . esc_html( $text ) );
-			wp_die( esc_html( $text ) );
+			$this->exit_person_not_found();
 		}
 
 		$this->logger->debug( ' Movie person IMDb ID provided in URL: ' . esc_html( $person_id ) );
 		return $person_class;
+	}
+
+	/**
+	 * Send a 404 header, log an error, and terminate when no person is found
+	 *
+	 * @return never
+	 */
+	private function exit_person_not_found(): never {
+		status_header( 404 );
+		$text = __( 'Could not find any IMDb person with this query.', 'lumiere-movies' );
+		$this->logger->error( '[Popup_Person] ' . esc_html( $text ) );
+		wp_die( esc_html( $text ) );
 	}
 
 	/**

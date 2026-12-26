@@ -54,10 +54,7 @@ final class Movie_Factory extends Front_Parser {
 		$outputfinal = '';
 
 		// Find the Title based on $mid_premier_resultat.
-		$movie_object = $this->imdb_plugin->get_title_class(
-			esc_html( $mid_premier_resultat ),
-			$this->logger,
-		);
+		$movie_object = $this->imdb_plugin->get_title_class( esc_html( $mid_premier_resultat ) );
 
 		$all_fieds = array_keys( Get_Options_Movie::get_list_all_items() );
 

@@ -64,7 +64,7 @@ class Head_Popups {
 		protected Interface_Linkmaker $link_maker,
 		protected Output_Popup $output_popup_class = new Output_Popup(),
 		protected Logger $logger = new Logger(),
-		protected readonly Plugins_Start $plugins = new Plugins_Start( [ 'imdbphp' ] ),
+		protected readonly Plugins_Start $plugins = new Plugins_Start(),
 	) {
 
 		// Is a popup or exit.
@@ -77,12 +77,7 @@ class Head_Popups {
 
 		$this->plugins_classes_active = $this->plugins->get_active_plugins();
 
-		/** @var \Lumiere\Plugins\Manual\Imdbphp|null $imdb_plug */
-		$imdb_plug = $this->plugins_classes_active['imdbphp'] ?? null;
-		if ( ! $imdb_plug instanceof Imdbphp ) {
-			throw new \Exception( 'Plugin imdbphp was not loaded' );
-		}
-		$this->imdb_plugin = $imdb_plug;
+		$this->imdb_plugin = new Imdbphp( logger: $this->logger );
 
 		/**
 		 * Ban bots
@@ -180,10 +175,14 @@ class Head_Popups {
 
 			echo "\n" . '<link rel="canonical" href="' . esc_url_raw( $my_canon ) . '" />';
 
-			$person = $this->imdb_plugin->get_name_class( $sanitized_mid, $this->logger );
-			$name = $person->name();
-			if ( $name !== null && strlen( $name ) > 0 ) {
-				echo "\n" . '<meta property="article:tag" content="' . esc_attr( $name ) . '" />';
+			try {
+				$person = $this->imdb_plugin->get_name_class( $sanitized_mid );
+				$name = $person->name();
+				if ( $name !== null && strlen( $name ) > 0 ) {
+					echo "\n" . '<meta property="article:tag" content="' . esc_attr( $name ) . '" />';
+				}
+			} catch ( \InvalidArgumentException ) {
+				$this->logger->debug( '[Head_Popups] Invalid IMDb person ID: ' . esc_html( $sanitized_mid ) );
 			}
 		}
 

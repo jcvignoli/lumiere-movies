@@ -49,16 +49,22 @@ final class Cache_Files_Management {
 	 * Cache options
 	 */
 	private Cache_Options $imdb_cache_values;
+	private Imdbphp $imdbphp_class;
 
 	/**
 	 * Constructor
 	 */
 	public function __construct(
 		private Logger $logger = new Logger( 'cacheFilesManagement' ),
-		private Imdbphp $imdbphp_class = new Imdbphp( 0 /* make sure it is not refreshed automatically, time expire infinite here */ ),
 		private readonly Settings_Service $settings = new Settings_Service(),
 	) {
 		$this->imdb_cache_values = $this->settings->get_cache_options();
+		$this->imdbphp_class = new Imdbphp(
+			/** make sure it is not refreshed automatically, time expire infinite here */
+			0,
+			/* keep it quiet, no logger */
+			logger: $this->logger->log_null(),
+		);
 	}
 
 	/**
@@ -283,7 +289,7 @@ final class Cache_Files_Management {
 	 */
 	private function create_movie_file( string $id ): void {
 
-		$movie = $this->imdbphp_class->get_title_class( $id, $this->logger->log_null() /* keep it quiet, no logger */ );
+		$movie = $this->imdbphp_class->get_title_class( $id );
 
 		// create cache for everything.
 		$all_fields = Get_Options_Movie::get_list_all_items();
@@ -322,7 +328,7 @@ final class Cache_Files_Management {
 	private function create_people_file( string $id ): void {
 
 		// Get again the person.
-		$person = $this->imdbphp_class->get_name_class( $id, $this->logger->log_null() /* keep it quiet, no logger */ );
+		$person = $this->imdbphp_class->get_name_class( $id );
 
 		// Create cache for everything.
 		$all_methods = Get_Options_Person::get_all_person_fields();
@@ -579,7 +585,7 @@ final class Cache_Files_Management {
 
 				// Do a query using imdb id but the method will depend on the category.
 				$method = $patterns[ $movie_or_people_enum->value ]['imdbphpmethod'];
-				$results[] = $this->imdbphp_class->$method( $imdb_id, $this->logger->log_null() /* keep it quiet, no logger */ );
+				$results[] = $this->imdbphp_class->$method( $imdb_id );
 			}
 		}
 		return $results;
@@ -685,12 +691,12 @@ final class Cache_Files_Management {
 	private function is_item_found( string|Item_Type $movie_or_people, string $imdb_id ): bool {
 		$movie_or_people_enum = $movie_or_people instanceof Item_Type ? $movie_or_people : Item_Type::from_string( $movie_or_people );
 		if ( $movie_or_people_enum === Item_Type::PERSON ) {
-			$person = $this->imdbphp_class->get_name_class( $imdb_id, $this->logger->log_null() );
+			$person = $this->imdbphp_class->get_name_class( $imdb_id );
 			$name = $person->name();
 			return is_string( $name ) && trim( $name ) !== '';
 		}
 
-		$movie = $this->imdbphp_class->get_title_class( $imdb_id, $this->logger->log_null() );
+		$movie = $this->imdbphp_class->get_title_class( $imdb_id );
 		$title = $movie->title();
 		return is_string( $title ) && trim( $title ) !== '';
 	}

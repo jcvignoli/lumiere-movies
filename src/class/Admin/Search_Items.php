@@ -26,7 +26,7 @@ use Lumiere\Tools\Validate_Get;
 /**
  * Display search results related to a movie or person to get their IMDbID
  * Can be called to display a full page for searching movies/people
- * Is available at wp-admin/lumiere/search/, and in edit post interface. Also in Help admin section.
+ * Is available at wp-admin/lumiere/search-items/, and in edit post interface. Also in Help admin section.
  *
  * @see \Lumiere\Admin Call this page in add_filter( 'template_include' )
  * @phpstan-import-type SearchArray from \Lumiere\Vendor\Imdb\TitleSearch as TITLESEARCH_RETURNSEARCH
@@ -38,13 +38,13 @@ final class Search_Items {
 	 * Name of the movie/person queried
 	 */
 	private ?string $item_searched;
+	private Imdbphp $imdbphp_class;
 
 	/**
 	 * Constructor
 	 */
 	public function __construct(
 		private Logger $logger = new Logger( 'admin search' ),
-		private Imdbphp $imdbphp_class = new Imdbphp(),
 		private Settings_Service $settings = new Settings_Service()
 	) {
 
@@ -53,6 +53,8 @@ final class Search_Items {
 
 		// GET_[]
 		$this->item_searched = Validate_Get::sanitize_url( Get_Options::LUM_SEARCH_ITEMS_QUERY_STRING );
+
+		$this->imdbphp_class = new Imdbphp( logger: $this->logger );
 	}
 
 	/**
@@ -233,14 +235,8 @@ final class Search_Items {
 
 		/** @phpstan-var TITLESEARCH_RETURNSEARCH|NAMESEARCH_RETURNSEARCH $results */
 		$results = match ( $select_search_type ) {
-			Item_Type::MOVIE => $this->imdbphp_class->search_movie_title(
-				$this->item_searched ?? '',
-				$this->logger,
-			),
-			Item_Type::PERSON => $this->imdbphp_class->search_person_name(
-				$this->item_searched ?? '',
-				$this->logger,
-			),
+			Item_Type::MOVIE => $this->imdbphp_class->search_movie_title( $this->item_searched ?? '' ),
+			Item_Type::PERSON => $this->imdbphp_class->search_person_name( $this->item_searched ?? '' ),
 		};
 		$first_column_header = $select_search_type === Item_Type::PERSON ? 'name' : 'title';
 		$second_column_header = $select_search_type === Item_Type::PERSON ? 'id' : 'imdbid';

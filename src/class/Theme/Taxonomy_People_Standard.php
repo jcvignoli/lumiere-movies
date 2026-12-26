@@ -29,6 +29,7 @@ use Lumiere\Frontend\Module\Person\Person_Bio;
 use Lumiere\Frontend\Module\Person\Person_Born;
 use Lumiere\Frontend\Module\Person\Person_Died;
 use Lumiere\Plugins\Logger;
+use Lumiere\Plugins\Manual\Imdbphp;
 use Lumiere\Plugins\Plugins_Start;
 use Lumiere\Plugins\Auto\Polylang;
 
@@ -98,7 +99,7 @@ final class Taxonomy_People_Standard {
 	 * Constructor
 	 */
 	public function __construct(
-		private readonly Plugins_Start $plugins_start = new Plugins_Start( [ 'imdbphp' ] ),
+		private readonly Plugins_Start $plugins_start = new Plugins_Start(),
 		private readonly Output $output_class = new Output(),
 		private readonly Settings_Service $settings = new Settings_Service(),
 		private readonly Logger $logger = new Logger(),
@@ -142,14 +143,10 @@ final class Taxonomy_People_Standard {
 		$get_title = sanitize_title( single_tag_title( '', false ) ?? '' );
 
 		// If we are in a WP taxonomy page, the info from imdbphp libraries.
-		/** @var \Lumiere\Plugins\Manual\Imdbphp|null $imdb_plug */
-		$imdb_plug = $this->plugins_start->get_plugin( 'imdbphp' ) ?? null;
-		if ( ! $imdb_plug instanceof \Lumiere\Plugins\Manual\Imdbphp ) {
-			throw new \Exception( 'Plugin imdbphp was not loaded' );
-		}
-		$results = $imdb_plug->search_person_name( $get_title, $this->logger->log_null() ); // no log, breaks layout, executed too early.
+		$imdb_plug = new Imdbphp( logger: $this->logger->log_null() ); // no log, breaks layout, executed too early.
+		$results = $imdb_plug->search_person_name( $get_title );
 		if ( array_key_exists( 0, $results ) ) {
-			return $imdb_plug->get_name_class( esc_html( $results[0]['id'] ), $this->logger->log_null() ); // no log, breaks layout, executed too early. => search the class Name using the first result found earlier.
+			return $imdb_plug->get_name_class( esc_html( $results[0]['id'] ) ); // no log, breaks layout, executed too early. => search the class Name using the first result found earlier.
 		}
 		return null;
 	}

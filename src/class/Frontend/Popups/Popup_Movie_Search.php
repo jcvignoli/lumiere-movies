@@ -121,13 +121,8 @@ final class Popup_Movie_Search extends Head_Popups implements Popup_Interface {
 	 * @phpstan-return TITLESEARCH_RETURNSEARCH
 	 */
 	private function get_result( string $title_name ): array {
-
 		$this->logger->debug( '[Popup_Movie_Search] Movie title name provided in URL: ' . esc_html( $title_name ) );
-
-		return $this->imdb_plugin->search_movie_title(
-			esc_html( $title_name ),
-			$this->logger,
-		);
+		return $this->imdb_plugin->search_movie_title( esc_html( $title_name ) );
 	}
 
 	/**
