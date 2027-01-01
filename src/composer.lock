@@ -83,7 +83,7 @@
                 "PHP"
             ],
             "support": {
-                "source": "https://github.com/jcvignoli/imdbquery/tree/master",
+                "source": "https://github.com/jcvignoli/imdbquery/tree/v3.1",
                 "issues": "https://github.com/jcvignoli/imdbquery/issues"
             },
             "time": "2026-12-26T10:03:03+00:00"

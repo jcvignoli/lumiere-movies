@@ -2,12 +2,12 @@ name: "PHPStan and other Static tools"
 on:
   push:
     branches: "*"
-  pull_request:
+  pull_request: null
 permissions: read-all
 env:
   cache-version: 1
 jobs:
-   standard:
+  standard:
     runs-on: ${{ matrix.operating-system }}
     strategy:
       matrix:
@@ -17,7 +17,7 @@ jobs:
       php-extensions: ast
     steps:
       - name: "Checkout"
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: "Setup PHP extension caching"
         id: extcache
@@ -25,14 +25,16 @@ jobs:
         with:
           php-version: ${{ matrix.php-versions }}
           extensions: ${{ env.php-extensions }}
-          key: php-extensions-${{ runner.os }}-foov4-${{ env.cache-version }}
+          key: ext-${{ runner.os }}-${{ runner.arch }}-php${{ matrix.php-versions }}-v${{ env.cache-version }}
 
       - name: "Cache extensions"
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ${{ steps.extcache.outputs.dir }}
-          key: ${{ steps.extcache.outputs.key }}-foov4
-          restore-keys: ${{ steps.extcache.outputs.key }}-foov4
+          key: ext-${{ runner.os }}-${{ runner.arch }}-php${{ matrix.php-versions }}-${{ env.php-extensions }}-v${{ env.cache-version }}-${{ hashFiles('.github/workflows/static-analytics.yml') }}
+          restore-keys: |
+            ext-${{ runner.os }}-${{ runner.arch }}-php${{ matrix.php-versions }}-${{ env.php-extensions }}-v${{ env.cache-version }}-
+            ext-${{ runner.os }}-${{ runner.arch }}-php${{ matrix.php-versions }}-
 
       - name: "Setup PHP"
         uses: shivammathur/setup-php@v2
@@ -43,14 +45,15 @@ jobs:
 
       - name: "Cache Composer dependencies"
         id: composer-dependencies
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
-          path: "~/.composer/cache"
-          key: composer-dependencies-${{ runner.os }}-foov4-${{ env.cache-version }}-${{ hashFiles('composer.json') }}
+          path: |
+            vendor
+            src/vendor
+          key: composer-${{ runner.os }}-${{ runner.arch }}-php${{ matrix.php-versions }}-v${{ env.cache-version }}-${{ hashFiles('composer.lock', 'src/composer.lock') }}
           restore-keys: |
-            composer-dependencies-${{ runner.os }}-foov4-${{ env.cache-version }}-${{ hashFiles('composer.json') }}
-            composer-dependencies-${{ runner.os }}-foov4-${{ env.cache-version }}-
-            composer-dependencies-${{ runner.os }}-
+            composer-${{ runner.os }}-${{ runner.arch }}-php${{ matrix.php-versions }}-v${{ env.cache-version }}-
+            composer-${{ runner.os }}-${{ runner.arch }}-php${{ matrix.php-versions }}-
 
       - name: "Install Composer dependencies"
         run: |
